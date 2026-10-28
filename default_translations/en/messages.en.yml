@@ -335,6 +335,21 @@ delete:
   cancel: Cancel
   confirm: Delete
   confirm-title: Confirm deletion
+roles:
+  user:
+    label: User
+  admin:
+    label: Admin
+  domain_admin:
+    label: Domain admin
+  permanent:
+    label: Permanent
+  multiplier:
+    label: Multiplier
+  spam:
+    label: Spam
+  suspicious:
+    label: Suspicious
 recovery-token:
   download: Download as text file
   store-hint: Store it in a password manager or print it. Without your password and this token, your encrypted e-mails are lost.

@@ -89,6 +89,7 @@ final class UserAdminType extends AbstractType
 
         $builder->add('roles', ChoiceType::class, [
             'choices' => $availableRoleChoices,
+            'choice_label' => Roles::labelKey(...),
             'multiple' => true,
             'expanded' => true,
             'constraints' => [

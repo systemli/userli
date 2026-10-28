@@ -333,6 +333,21 @@ delete:
   cancel: Abbrechen
   confirm: Löschen
   confirm-title: Löschen bestätigen
+roles:
+  user:
+    label: Benutzer:in
+  admin:
+    label: Admin
+  domain_admin:
+    label: Domain-Admin
+  permanent:
+    label: Permanent
+  multiplier:
+    label: Multiplikator:in
+  spam:
+    label: Spam
+  suspicious:
+    label: Verdächtig
 recovery-token:
   download: Als Textdatei herunterladen
   store-hint: Speichere ihn in einem Passwort-Manager oder drucke ihn aus. Ohne Passwort und Code sind deine verschlüsselten E-Mails verloren.
