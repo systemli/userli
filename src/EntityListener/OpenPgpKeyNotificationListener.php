@@ -16,20 +16,20 @@ use Doctrine\ORM\Events;
 final readonly class OpenPgpKeyNotificationListener
 {
     public function __construct(private UserNotificationRepository $userNotificationRepository,
-                                private OpenPgpKeyManager $openPgpKeyManager)
+        private OpenPgpKeyManager $openPgpKeyManager)
     {
     }
 
     public function onOpenPgpKeyUpdated(OpenPgpKey $openPgpKey): void
     {
-        $email= $openPgpKey->getEmail();
+        $email = $openPgpKey->getEmail();
         $users = $this->openPgpKeyManager->findUsersByEmail($email);
         $notifications = $this->userNotificationRepository->findNotificationsByUsersAndType($users, UserNotificationType::OPEN_PGP_KEY_EXPIRED);
 
         $notificationIdsToDelete = [];
         foreach ($notifications as $notification) {
             $metadata = $notification->getMetadata();
-            if ( ($metadata['email'] ?? null) === $email ) {
+            if (($metadata['email'] ?? null) === $email) {
                 $notificationIdsToDelete[] = $notification->getId();
             }
         }

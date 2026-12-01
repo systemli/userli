@@ -12,12 +12,12 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
-final class UserKeyExpiredNotificationHandler
+final readonly class UserKeyExpiredNotificationHandler
 {
     public function __construct(
-        private readonly UserKeyExpiredMailer $userKeyExpiredMailer,
-        private readonly LoggerInterface $logger,
-        private readonly UserNotificationRateLimiter $userNotificationRateLimiter,
+        private UserKeyExpiredMailer $userKeyExpiredMailer,
+        private LoggerInterface $logger,
+        private UserNotificationRateLimiter $userNotificationRateLimiter,
     ) {
     }
 

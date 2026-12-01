@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace App\MessageHandler;
 
-use App\Entity\OpenPgpKey;
 use App\Enum\UserNotificationType;
-use App\Repository\OpenPgpKeyRepository;
-use App\Repository\UserNotificationRepository;
 use App\Message\ScanExpiringOpenPgpKeys;
 use App\Message\UserKeyExpiredNotification;
+use App\Repository\OpenPgpKeyRepository;
+use App\Repository\UserNotificationRepository;
 use App\Service\OpenPgpKeyManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -36,18 +35,19 @@ final readonly class ScanExpiringOpenPgpKeysHandler
         $dispatched = 0;
 
         foreach ($expiringKeys as $expiringKey) {
-            $email= $expiringKey->getEmail();
+            $email = $expiringKey->getEmail();
             $emailWasNotified = $this->userNotificationRepository->emailHasExpiryNotification($email, UserNotificationType::OPEN_PGP_KEY_EXPIRED);
             if ($emailWasNotified) {
                 continue;
-            } else {
-                $users = $this->openPgpKeyManager->findUsersByEmail($email);
-                foreach ($users as $user) {
-                    $this->messageBus->dispatch(new UserKeyExpiredNotification($user, $expiringKey));
-                    ++$dispatched;
-                }
+            }
+
+            $users = $this->openPgpKeyManager->findUsersByEmail($email);
+            foreach ($users as $user) {
+                $this->messageBus->dispatch(new UserKeyExpiredNotification($user, $expiringKey));
+                ++$dispatched;
             }
         }
+
         $this->logger->info('Dispatched user notifications', ['dispatched' => $dispatched]);
     }
 }

@@ -98,30 +98,30 @@ class ScanExpiringOpenPgpKeysMessageHandlerTest extends TestCase
         array $users,
         array $alreadyNotifiedEmails,
         array &$logged,
-        array &$dispatched = []
+        array &$dispatched = [],
     ): ScanExpiringOpenPgpKeysHandler {
         $keyRepo = $this->createStub(OpenPgpKeyRepository::class);
         $keyRepo->method('findKeysByExpiry')->willReturn($expiringKeys);
 
         $notificationRepo = $this->createStub(UserNotificationRepository::class);
         $notificationRepo->method('emailHasExpiryNotification')
-            ->willReturnCallback(fn (string $email): bool => in_array($email, $alreadyNotifiedEmails, true));
+            ->willReturnCallback(static fn (string $email): bool => in_array($email, $alreadyNotifiedEmails, true));
 
         $keyManager = $this->createStub(OpenPgpKeyManager::class);
         $keyManager->method('findUsersByEmail')->willReturnCallback(
-            fn (string $email): array => array_values(
-                array_filter($users, fn (User $user): bool => $user->getEmail() === $email)
+            static fn (string $email): array => array_values(
+                array_filter($users, static fn (User $user): bool => $user->getEmail() === $email)
             )
         );
 
         $logger = $this->createStub(LoggerInterface::class);
-        $logger->method('info')->willReturnCallback(function (string $message, array $context = []) use (&$logged): void {
+        $logger->method('info')->willReturnCallback(static function (string $message, array $context = []) use (&$logged): void {
             $logged[] = $context;
         });
 
         $bus = $this->createStub(MessageBusInterface::class);
         $bus->method('dispatch')->willReturnCallback(
-            function (object $message) use (&$dispatched): Envelope {
+            static function (object $message) use (&$dispatched): Envelope {
                 $dispatched[] = $message;
 
                 return new Envelope($message);

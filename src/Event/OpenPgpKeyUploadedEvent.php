@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Event;
 
-use App\Entity\UserNotification;
 use Symfony\Contracts\EventDispatcher\Event;
 
 final class OpenPgpKeyUploadedEvent extends Event

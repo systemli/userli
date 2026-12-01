@@ -50,7 +50,7 @@ final class UserNotificationRepository extends ServiceEntityRepository
         return (int) $result > 0;
     }
 
-    public function emailHasExpiryNotification(string $email, UserNotificationType $type) :bool
+    public function emailHasExpiryNotification(string $email, UserNotificationType $type): bool
     {
         $result = $this->createQueryBuilder('un')
             ->select('COUNT(un.id)')
@@ -60,10 +60,9 @@ final class UserNotificationRepository extends ServiceEntityRepository
             ->setParameter('email', $email)
             ->getQuery()
             ->getSingleScalarResult();
-        
+
         return $result > 0;
     }
-
 
     /**
      * Save a new notification record.
@@ -96,7 +95,8 @@ final class UserNotificationRepository extends ServiceEntityRepository
             ->execute();
     }
 
-    public function findNotificationsByUsersAndType(array $users, UserNotificationType $type) {
+    public function findNotificationsByUsersAndType(array $users, UserNotificationType $type)
+    {
         if ($users === []) {
             return [];
         }
@@ -106,9 +106,8 @@ final class UserNotificationRepository extends ServiceEntityRepository
             ->andWhere('un.type = :type')
             ->setParameter('users', $users)
             ->setParameter('type', $type->value);
-            
-            return (array) $qb->getQuery()->getResult();
-            
+
+        return (array) $qb->getQuery()->getResult();
     }
 
     public function countByFilters(string $email = '', string $type = ''): int
