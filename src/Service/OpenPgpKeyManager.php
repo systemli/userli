@@ -16,7 +16,6 @@ use App\Repository\OpenPgpKeyRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use RuntimeException;
 use Tuupola\Base32;
-use function PHPUnit\Framework\throwException;
 
 final readonly class OpenPgpKeyManager
 {
@@ -119,9 +118,10 @@ final readonly class OpenPgpKeyManager
         if ($user !== null) {
             $users[] = $user;
         }
+
         foreach ($aliasUsers as $aliasUser) {
             if ($aliasUser !== null && ($aliasUser->getId() !== $user->getId() || $user === null)) {
-                    $users[] = $aliasUser;
+                $users[] = $aliasUser;
             }
         }
 
