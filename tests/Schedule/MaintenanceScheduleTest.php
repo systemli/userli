@@ -31,7 +31,7 @@ class MaintenanceScheduleTest extends TestCase
             $recurringMessages,
         );
 
-        self::assertCount(8, $recurringMessages);
+        self::assertCount(9, $recurringMessages);
         self::assertContains(PruneExpiredAppPasswords::class, $messageTypes);
         self::assertContains(PruneExpiredWebauthnChallenges::class, $messageTypes);
         self::assertContains(PruneWebhookDeliveries::class, $messageTypes);

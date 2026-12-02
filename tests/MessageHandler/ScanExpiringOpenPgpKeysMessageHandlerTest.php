@@ -11,7 +11,7 @@ use App\MessageHandler\ScanExpiringOpenPgpKeysHandler;
 use App\Repository\OpenPgpKeyRepository;
 use App\Repository\UserNotificationRepository;
 use App\Service\OpenPgpKeyManager;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -81,7 +81,7 @@ class ScanExpiringOpenPgpKeysMessageHandlerTest extends TestCase
     {
         $key = new OpenPgpKey();
         $key->setEmail($email);
-        $key->setExpiresAt(new DateTime());
+        $key->setKeyExpireTime(new DateTimeImmutable());
 
         return $key;
     }
