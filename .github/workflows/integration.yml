@@ -164,4 +164,4 @@ jobs:
         if: ${{ github.actor == 'systemli[bot]' }}
         env:
           GH_TOKEN: ${{ steps.acces_token.outputs.token }}
-        run: gh pr merge --squash --delete-branch "${{ github.event.pull_request.html_url }}"
+        run: gh pr merge --admin --squash --delete-branch "${{ github.event.pull_request.html_url }}"
