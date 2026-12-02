@@ -6,6 +6,7 @@ namespace App\Tests\Service;
 
 use App\Entity\AppPassword;
 use App\Entity\User;
+use App\Entity\WebauthnCredential;
 use App\Event\UserEvent;
 use App\Handler\MailCryptKeyHandler;
 use App\Handler\RecoveryTokenHandler;
@@ -110,6 +111,17 @@ class UserResetServiceTest extends TestCase
         self::assertNull($user->getTotpSecret());
         self::assertEmpty($user->getTotpBackupCodes());
         self::assertFalse($user->isTotpAuthenticationEnabled());
+    }
+
+    public function testResetUserRemovesSecurityKeys(): void
+    {
+        $user = new User('user@example.org');
+        $user->getWebauthnCredentials()->add(new WebauthnCredential($user, 'YubiKey', 'credential-id', 'public-key', 'user-handle', 0, ['usb'], '00000000-0000-0000-0000-000000000000', 'none', false, false, false));
+
+        $this->createService(0)->resetUser($user, 'password123');
+
+        self::assertCount(0, $user->getWebauthnCredentials());
+        self::assertFalse($user->isTwofactorEnabled());
     }
 
     public function testResetUserWithMailCryptRegeneratesKeysAndRecoveryToken(): void

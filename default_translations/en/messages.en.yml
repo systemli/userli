@@ -700,6 +700,7 @@ admin:
     users: Users
     openpgp-keys: OpenPGP Keys
     app-passwords: App Passwords
+    security-keys: Security Keys
     domain_settings: Domain Settings
     group:
       management: Management
@@ -1212,6 +1213,7 @@ admin:
       vouchers_redeemed: "%count% redeemed"
       openpgp_keys: OpenPGP Keys
       app_passwords: App Passwords
+      security_keys: Security Keys
       enabled: Enabled
       disabled: Disabled
       deleted: Deleted
@@ -1378,6 +1380,25 @@ admin:
       empty-description: No app passwords have been generated yet.
     pagination:
       total: "%count% app passwords total"
+      newer: Newer
+      older: Older
+      page: "Page %page% of %totalPages%"
+
+  security-key:
+    title: Security Keys
+    heading: Security Keys
+    description: View security keys registered by users
+    search:
+      placeholder: Search by email...
+      submit: Search
+    table:
+      email: Email
+      created: Created
+      last-used: Last Used
+      empty-title: No security keys
+      empty-description: No security keys have been registered yet.
+    pagination:
+      total: "%count% security keys total"
       newer: Newer
       older: Older
       page: "Page %page% of %totalPages%"

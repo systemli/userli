@@ -194,6 +194,54 @@ Feature: Settings (Users)
     Then I should see "User has been updated successfully"
     And the user "totp@example.org" should not have totpConfirmed
 
+  @settings-users
+  Scenario: Admin can disable 2FA for a user with a security key
+    Given the User "user@example.org" has the security key "YubiKey"
+    And I am authenticated as "admin@example.org"
+    And I set the placeholder "__user_id__" with property "id" for "user@example.org"
+    When I am on "/admin/users/edit/__user_id__"
+
+    When I uncheck "user_admin_totpConfirmed"
+    And I press "Save"
+
+    Then I should see "User has been updated successfully"
+    And the User "user@example.org" should have 0 security keys
+
+  @settings-users
+  Scenario: Admin password change turns off 2FA and removes security keys
+    Given the following User exists:
+      | email            | password | roles     | totpConfirmed | totpSecret       |
+      | totp@example.org | asdasd   | ROLE_USER | true          | JBSWY3DPEHPK3PXP |
+    And the User "totp@example.org" has the security key "YubiKey"
+    And I am authenticated as "admin@example.org"
+    And I set the placeholder "__user_id__" with property "id" for "totp@example.org"
+    When I am on "/admin/users/edit/__user_id__"
+
+    When I fill in "user_admin_plainPassword_first" with "newSecurePassword123!"
+    And I fill in "user_admin_plainPassword_second" with "newSecurePassword123!"
+    And I press "Save"
+
+    Then I should see "User has been updated successfully"
+    And the user "totp@example.org" should not have totpConfirmed
+    And the User "totp@example.org" should have 0 security keys
+
+  @settings-users
+  Scenario: Admin reset of a MailCrypt user removes security keys
+    Given the following User exists:
+      | email                 | password | roles     | mailCryptPublicKey | mailCryptSecretBox                                                                                   |
+      | mailcrypt@example.org | asdasd   | ROLE_USER | public-key         | gCBP1rDKiqKk5FKPSZIXjFT4QP19GNwBWdAT6WujwCsQPLwocCpWBwa91udyJuM2BklX2ZSbGvIGUFA4J/XI1hPE+acItA== |
+    And the User "mailcrypt@example.org" has the security key "YubiKey"
+    And I am authenticated as "admin@example.org"
+    And I set the placeholder "__user_id__" with property "id" for "mailcrypt@example.org"
+    When I am on "/admin/users/edit/__user_id__"
+
+    When I fill in "user_admin_plainPassword_first" with "newSecurePassword123!"
+    And I fill in "user_admin_plainPassword_second" with "newSecurePassword123!"
+    And I press "Save"
+
+    Then I should see "User has been updated successfully"
+    And the User "mailcrypt@example.org" should have 0 security keys
+
   @javascript @settings-users @delete-modal
   Scenario: Admin can delete a user via modal
     Given I am authenticated as "admin@example.org"

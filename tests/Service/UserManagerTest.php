@@ -9,6 +9,7 @@ use App\Entity\Alias;
 use App\Entity\AppPassword;
 use App\Entity\Domain;
 use App\Entity\User;
+use App\Entity\WebauthnCredential;
 use App\Enum\Roles;
 use App\Event\UserEvent;
 use App\Exception\AliasConversionException;
@@ -364,16 +365,25 @@ class UserManagerTest extends TestCase
         );
 
         $user = new User('user@example.org');
+        $user->setTotpSecret('totp-secret');
+        $user->setTotpConfirmed(true);
+        $user->setTotpBackupCodes(['code1', 'code2']);
+        $user->getWebauthnCredentials()->add(new WebauthnCredential($user, 'YubiKey', 'credential-id', 'public-key', 'user-handle', 0, ['usb'], '00000000-0000-0000-0000-000000000000', 'none', false, false, false));
 
         $model = new UserAdminModel();
         $model->setRoles([Roles::USER]);
         $model->setPlainPassword('newPassword123');
-        $model->setTotpConfirmed(false);
+        // The 2FA checkbox stays checked, a new password turns off 2FA anyway
+        $model->setTotpConfirmed(true);
 
         $recoveryToken = $manager->update($user, $model);
 
         self::assertNull($recoveryToken);
         self::assertTrue($user->isPasswordChangeRequired());
+        self::assertFalse($user->isTwofactorEnabled());
+        self::assertNull($user->getTotpSecret());
+        self::assertEmpty($user->getTotpBackupCodes());
+        self::assertCount(0, $user->getWebauthnCredentials());
     }
 
     public function testUpdateDeactivates2fa(): void
@@ -401,6 +411,7 @@ class UserManagerTest extends TestCase
         $user->setTotpSecret('totp-secret');
         $user->setTotpConfirmed(true);
         $user->setTotpBackupCodes(['code1', 'code2']);
+        $user->getWebauthnCredentials()->add(new WebauthnCredential($user, 'YubiKey', 'credential-id', 'public-key', 'user-handle', 0, ['usb'], '00000000-0000-0000-0000-000000000000', 'none', false, false, false));
 
         $model = new UserAdminModel();
         $model->setRoles([Roles::USER]);
@@ -411,6 +422,7 @@ class UserManagerTest extends TestCase
         self::assertNull($user->getTotpSecret());
         self::assertFalse($user->isTotpAuthenticationEnabled());
         self::assertEmpty($user->getTotpBackupCodes());
+        self::assertCount(0, $user->getWebauthnCredentials());
     }
 
     public function testGetUserStatsCountsOpenPgpKeysOfUserAddresses(): void
@@ -457,6 +469,33 @@ class UserManagerTest extends TestCase
         );
 
         self::assertSame(2, $manager->getUserStats($user)['openpgp_keys']);
+    }
+
+    public function testGetUserStatsCountsSecurityKeys(): void
+    {
+        $user = new User('user@example.org');
+        $user->getWebauthnCredentials()->add(new WebauthnCredential($user, 'YubiKey', 'credential-id', 'public-key', 'user-handle', 0, ['usb'], '00000000-0000-0000-0000-000000000000', 'none', false, false, false));
+
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('getRepository')->willReturn($this->createStub(AppPasswordRepository::class));
+
+        $manager = new UserManager(
+            $entityManager,
+            $this->repository,
+            $this->passwordUpdater,
+            $this->mailCryptKeyHandler,
+            $this->settingsService,
+            $this->domainGuesser,
+            $this->userResetService,
+            $this->deleteHandler,
+            $this->aliasRepository,
+            $this->voucherRepository,
+            $this->openPgpKeyRepository,
+            $this->userNotificationRepository,
+            $this->eventDispatcher,
+        );
+
+        self::assertSame(1, $manager->getUserStats($user)['security_keys']);
     }
 
     public function testDelete(): void

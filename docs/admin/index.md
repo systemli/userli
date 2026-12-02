@@ -16,7 +16,7 @@ The sidebar groups all pages:
 
 | Group             | Pages                                                        | Admin | Domain admin |
 |-------------------|--------------------------------------------------------------|:-----:|:------------:|
-| **Management**    | Dashboard, [Users](users.md), [Aliases](aliases.md), [Invite Codes](invite-codes.md), App Passwords, OpenPGP Keys | ✓ | ✓ (own domain) |
+| **Management**    | Dashboard, [Users](users.md), [Aliases](aliases.md), [Invite Codes](invite-codes.md), App Passwords, Security Keys, OpenPGP Keys | ✓ | ✓ (own domain) |
 |                   | Domain settings ([own domain](domains.md#domain-admins))     |       | ✓            |
 | **Configuration** | [Domains](domains.md), [Reserved Names](reserved-names.md), [Notifications](notifications.md) | ✓ |  |
 | **System**        | [Settings](settings.md), [API Tokens](api-tokens.md), [Webhooks](webhooks.md), [Maintenance](maintenance.md) | ✓ |  |
@@ -52,6 +52,16 @@ email address or domain. Users manage their app passwords themselves, see
 [App passwords](../user/app-passwords.md) in the User Guide.
 
 ![App passwords](../assets/images/admin-app-passwords.png){class="screenshot"}
+
+## Security keys
+
+**Management → Security Keys** is a read-only list of the security keys users
+have added as second factor, with name, creation date and last use. Use the
+search to find them by email address or domain. Users manage their security
+keys themselves, see [Add a security key](../user/security.md#add-a-security-key)
+in the User Guide.
+
+![Security keys](../assets/images/admin-security-keys.png){class="screenshot"}
 
 ## Common tasks
 
