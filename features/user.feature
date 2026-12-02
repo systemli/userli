@@ -60,6 +60,32 @@ Feature: User
     And I should see text matching "Your new alias address was created."
     And the response status code should be 200
 
+  @fail-to-create-random-alias-without-csrf-token
+  Scenario: Fail to create random alias without CSRF token
+    When I am authenticated as "user@example.org"
+    And I am on "/account/alias"
+    And I have the request params for "create_alias":
+      | note | no-token |
+    And I request "POST /account/alias/create"
+
+    Then I should be on "/account/alias"
+    And I should not see "Your new alias address was created."
+    And I should see "The CSRF token is invalid. Please try to resubmit the form."
+
+  @fail-to-create-random-alias-with-long-note
+  Scenario: Fail to create random alias with a note longer than 40 characters
+    When I am authenticated as "user@example.org"
+    And I am on "/account/alias"
+    And I set the placeholder "__token__" from field "create_alias__token"
+    And I have the request params for "create_alias":
+      | note   | 12345678901234567890123456789012345678901 |
+      | _token | __token__                                 |
+    And I request "POST /account/alias/create"
+
+    Then I should be on "/account/alias"
+    And I should not see "Your new alias address was created."
+    And I should see "This value is too long. It should have 40 characters or less."
+
   @create-custom-alias
   Scenario: Create custom alias
     When I am authenticated as "user@example.org"
@@ -252,18 +278,21 @@ Feature: User
   @twofactor-auth
   Scenario: Enable two-factor authentication #1 and enter wrong password
     When I am authenticated as "user@example.org"
-    And I am on "/account/twofactor"
+    And I am on "/account/twofactor/totp"
     And I fill in the following:
       | password_confirmation_password | wrong-password |
     And I press "Set up"
 
-    Then I should be on "/account/twofactor"
+    Then I should be on "/account/twofactor/totp"
     And I should see text matching "Wrong password"
 
   @twofactor-auth
   Scenario: Enable two-factor authentication
     When I am authenticated as "user@example.org"
     And I am on "/account/twofactor"
+    And I should see "Two-factor authentication is not active"
+    And I follow "Set up"
+    Then I should be on "/account/twofactor/totp"
     And I fill in the following:
       | password_confirmation_password | asdasd |
     And I press "Set up"
@@ -281,12 +310,81 @@ Feature: User
     And I generate a TOTP code from "totpCode" and fill to field "twofactor_confirm_code"
     And I press "Verify"
 
-    Then I should be on "/account/twofactor/backup-codes"
+    Then I should be on "/account/twofactor/backup-codes/new"
     And I should see text matching "Backup codes"
     And I check "twofactor_backup_confirm_confirm"
     And I press "Verify"
 
     Then I should be on "/account/twofactor"
+    And I should see "Two-factor authentication is active"
+    And I should see "6 codes left"
+
+  @twofactor-auth
+  Scenario: Enable two-factor authentication app with a security key keeps backup codes
+    Given the User "user@example.org" has the security key "YubiKey"
+    And the User "user@example.org" has TOTP backup codes "111111,222222"
+    When I am authenticated as "user@example.org"
+    And I am on "/account/twofactor/totp"
+    And I fill in the following:
+      | password_confirmation_password | asdasd |
+    And I press "Set up"
+    Then I should be on "/account/twofactor/confirm"
+    And I set the placeholder "totpCode" from html element "code#totp-secret"
+    And I generate a TOTP code from "totpCode" and fill to field "twofactor_confirm_code"
+    And I press "Verify"
+    Then I should be on "/account/twofactor"
+    And I should see "2 codes left"
+
+  @twofactor-auth
+  Scenario: Two-factor overview shows security keys
+    Given the User "user@example.org" has the security key "YubiKey"
+    And the User "user@example.org" has TOTP backup codes "111111,222222"
+    When I am authenticated as "user@example.org"
+    And I am on "/account/twofactor"
+    Then I should see "Two-factor authentication is active"
+    And I should see "One security key"
+    And I should not see "YubiKey"
+    And I should see "2 codes left"
+    When I follow "Manage"
+    Then I should be on "/account/webauthn"
+    When I follow "Back to two-factor authentication"
+    Then I should be on "/account/twofactor"
+
+  @twofactor-auth
+  Scenario: Backup codes are not shown again
+    Given the User "user@example.org" has the security key "YubiKey"
+    And the User "user@example.org" has TOTP backup codes "111111,222222"
+    When I am authenticated as "user@example.org"
+    And I am on "/account/twofactor/backup-codes/new"
+    Then I should be on "/account/twofactor"
+    And I should not see "111111"
+
+  @twofactor-auth
+  Scenario: Regenerate backup codes
+    Given the User "user@example.org" has the security key "YubiKey"
+    And the User "user@example.org" has TOTP backup codes "111111,222222"
+    When I am authenticated as "user@example.org"
+    And I am on "/account/twofactor"
+    And I fill in "password_confirmation[password]" with "wrong-password"
+    And I press "Generate"
+    Then I should be on "/account/twofactor"
+    And I should see "The password you entered is incorrect."
+    And I should see "2 codes left"
+    When I fill in "password_confirmation[password]" with "asdasd"
+    And I press "Generate"
+    Then I should be on "/account/twofactor/backup-codes/new"
+    And I should not see "111111"
+    When I check "twofactor_backup_confirm_confirm"
+    And I press "Verify"
+    Then I should be on "/account/twofactor"
+    And I should see "6 codes left"
+
+  @twofactor-auth
+  Scenario: Backup codes cannot be regenerated without a second factor
+    When I am authenticated as "user@example.org"
+    And I am on "/account/twofactor"
+    Then I should see "Created when you set up your first second factor."
+    And I should not see "Regenerate"
 
   @twofactor-auth
   Scenario: Two-factor page links to app passwords when they are required
@@ -298,11 +396,14 @@ Feature: User
     Then I should be on "/account/app-passwords"
 
   @twofactor-auth
-  Scenario: Two-factor page does not mention app passwords when they are not required
+  Scenario: Two-factor page recommends app passwords when they are not required
     Given the setting "twofactor_app_passwords_required" is "0"
     When I am authenticated as "user@example.org"
     And I am on "/account/twofactor"
     Then I should not see text matching "only work with app passwords"
+    And I should see text matching "Tip: Use app passwords in email programs."
+    When I follow "Create app passwords"
+    Then I should be on "/account/app-passwords"
 
   @password-compromised
   Scenario: User sees password compromised message

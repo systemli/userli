@@ -4,11 +4,11 @@
 # Base images are pinned by multi-arch manifest digest. The output is
 # architecture independent (amd64 and arm64 builds are bit-identical).
 
-FROM docker.io/library/composer:2.10@sha256:2cf275428757e5435a667bfc0d038b14520ca02be2b1b70d44a05c8c19e2de48 AS composer
+FROM docker.io/library/composer:2.11@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 AS composer
 
 FROM docker.io/library/node:26-trixie-slim@sha256:e4db4c914bf8ad241bd24804fc25d272d89bad97e68cdc8a1414862790a02c39 AS node
 
-FROM docker.io/library/php:8.4-cli-trixie@sha256:7e7413ed31b8c42b31c939cc83b3758b1cd618f7bf3803f5a0c39f98d4adcbee
+FROM docker.io/library/php:8.4-cli-trixie@sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends gzip make perl tar unzip && \

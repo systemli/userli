@@ -12,7 +12,9 @@ use App\Enum\ApiScope;
 use App\Exception\DecryptionFailedException;
 use App\Handler\UserAuthenticationHandler;
 use App\Security\RequireApiScope;
+use App\Security\TwofactorRateLimiter;
 use App\Service\AppPasswordManager;
+use App\Service\WebauthnService;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Backup\BackupCodeManagerInterface;
@@ -35,17 +37,22 @@ final class RoundcubeController extends AbstractController
 
     private const string MESSAGE_USER_PASSWORD_CHANGE_REQUIRED = 'user password change required';
 
+    private const string MESSAGE_TOO_MANY_ATTEMPTS = 'too many attempts';
+
     public function __construct(
         private readonly EntityManagerInterface $manager,
         private readonly UserAuthenticationHandler $userAuthenticationHandler,
         private readonly AppPasswordManager $appPasswordManager,
         private readonly TotpAuthenticatorInterface $totpAuthenticator,
         private readonly BackupCodeManagerInterface $backupCodeManager,
+        private readonly WebauthnService $webauthnService,
+        private readonly TwofactorRateLimiter $twofactorRateLimiter,
     ) {
     }
 
     /**
-     * Checks the main password and 2FA code and returns a webmail credential, which Roundcube uses for IMAP and SMTP.
+     * Checks the main password and the second factor (TOTP code, backup code or security key) and returns
+     * a webmail credential, which Roundcube uses for IMAP and SMTP.
      *
      * @throws Exception
      */
@@ -57,30 +64,57 @@ final class RoundcubeController extends AbstractController
             return $this->json(['message' => self::MESSAGE_AUTHENTICATION_FAILED], Response::HTTP_UNAUTHORIZED);
         }
 
-        $rejection = $this->checkLogin($user, $data);
-        if (null !== $rejection) {
-            return $this->json(['message' => $rejection[0]], $rejection[1]);
+        // Password first, so the account state isn't revealed without it. verifyPassword() dispatches no login event.
+        if (!$this->userAuthenticationHandler->verifyPassword($user, $data->getPassword())) {
+            return $this->json(['message' => self::MESSAGE_AUTHENTICATION_FAILED], Response::HTTP_UNAUTHORIZED);
+        }
+
+        if ($user->isPasswordChangeRequired()) {
+            return $this->json(['message' => self::MESSAGE_USER_PASSWORD_CHANGE_REQUIRED], Response::HTTP_FORBIDDEN);
+        }
+
+        $missing = '' === $data->getCode() && null === $data->getWebauthn();
+        $twofactorLimiter = $this->twofactorRateLimiter->create($user);
+        // Shares the limit of the web login. Consumed before the check, so concurrent attempts count too.
+        if ($user->isTwofactorEnabled() && !$missing && !$twofactorLimiter->consume()->isAccepted()) {
+            return $this->json(['message' => self::MESSAGE_TOO_MANY_ATTEMPTS], Response::HTTP_TOO_MANY_REQUESTS);
+        }
+
+        if ($user->isTwofactorEnabled() && !$this->checkSecondFactor($user, $data)) {
+            $body = ['message' => $missing ? self::MESSAGE_TWOFACTOR_REQUIRED : self::MESSAGE_AUTHENTICATION_FAILED];
+            // Only after the password, so the keys of a user aren't revealed without it. A new challenge for each attempt.
+            if ($user->isWebauthnAuthenticationEnabled()) {
+                $body['webauthn'] = $this->webauthnService->createExternalAuthenticationOptions($user);
+            }
+
+            return $this->json($body, Response::HTTP_UNAUTHORIZED);
+        }
+
+        if ($user->isTwofactorEnabled()) {
+            $twofactorLimiter->reset();
         }
 
         return $this->issueWebmailCredential($user, $data);
     }
 
-    /**
-     * @return array{string, int}|null message and status code, or null if the login is valid
-     */
-    private function checkLogin(User $user, RoundcubeLoginDto $data): ?array
+    private function checkSecondFactor(User $user, RoundcubeLoginDto $data): bool
     {
+        $assertion = $data->getWebauthn();
+        if (null !== $assertion) {
+            return $user->isWebauthnAuthenticationEnabled() && $this->webauthnService->verifyExternalAssertion(
+                $user,
+                $assertion->getChallenge(),
+                $assertion->getCredentialId(),
+                $assertion->getClientDataJSON(),
+                $assertion->getAuthenticatorData(),
+                $assertion->getSignature(),
+                $assertion->getUserHandle(),
+            );
+        }
+
         $code = $data->getCode();
 
-        // Password first, so the account state isn't revealed without it. verifyPassword() dispatches no login event.
-        return match (true) {
-            !$this->userAuthenticationHandler->verifyPassword($user, $data->getPassword()) => [self::MESSAGE_AUTHENTICATION_FAILED, Response::HTTP_UNAUTHORIZED],
-            $user->isPasswordChangeRequired() => [self::MESSAGE_USER_PASSWORD_CHANGE_REQUIRED, Response::HTTP_FORBIDDEN],
-            !$user->isTotpAuthenticationEnabled() => null,
-            '' === $code => [self::MESSAGE_TWOFACTOR_REQUIRED, Response::HTTP_UNAUTHORIZED],
-            !$this->totpAuthenticator->checkCode($user, $code) && !$this->backupCodeManager->isBackupCode($user, $code) => [self::MESSAGE_AUTHENTICATION_FAILED, Response::HTTP_UNAUTHORIZED],
-            default => null,
-        };
+        return '' !== $code && (($user->isTotpAuthenticationEnabled() && $this->totpAuthenticator->checkCode($user, $code)) || $this->backupCodeManager->isBackupCode($user, $code));
     }
 
     /**
@@ -98,8 +132,8 @@ final class RoundcubeController extends AbstractController
             return $this->json(['error' => $decryptionFailedException->getMessage()], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 
-        // Only now, so a failure above does not use up a backup code. A no-op for TOTP codes.
-        if ($user->isTotpAuthenticationEnabled()) {
+        // Only now, so a failure above does not use up a backup code. A no-op for TOTP codes and security keys.
+        if ($user->isTwofactorEnabled() && '' !== $data->getCode()) {
             $this->backupCodeManager->invalidateBackupCode($user, $data->getCode());
         }
 

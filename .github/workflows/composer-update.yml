@@ -35,6 +35,14 @@ jobs:
       - name: Update dependencies
         run: composer update --no-scripts
 
+      - name: Warmup Symfony container cache
+        env:
+          DATABASE_URL: sqlite:///%kernel.project_dir%/var/test.db
+        run: bin/console cache:warmup --env=dev
+
+      - name: Apply Rector changes
+        run: bin/rector process --no-ansi
+
       - name: Generate update summary
         run: |
           composer global config allow-plugins.ion-bazan/composer-diff true
@@ -46,7 +54,7 @@ jobs:
           } > /tmp/composer-diff.md
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           token: ${{ steps.access_token.outputs.token }}
           commit-message: "⬆️ Update composer dependencies"
