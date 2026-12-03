@@ -680,6 +680,7 @@ admin:
     users: Benutzer:innen
     openpgp-keys: OpenPGP-Schlüssel
     app-passwords: App-Passwörter
+    security-keys: Sicherheitsschlüssel
     domain_settings: Domain-Einstellungen
     group:
       management: Verwaltung
@@ -1215,6 +1216,7 @@ admin:
       vouchers_redeemed: "%count% eingelöst"
       openpgp_keys: OpenPGP-Schlüssel
       app_passwords: App-Passwörter
+      security_keys: Sicherheitsschlüssel
       enabled: Aktiviert
       disabled: Deaktiviert
       deleted: Gelöscht
@@ -1381,6 +1383,25 @@ admin:
       empty-description: Es wurden noch keine App-Passwörter generiert.
     pagination:
       total: "%count% App-Passwörter insgesamt"
+      newer: Neuer
+      older: Älter
+      page: "Seite %page% von %totalPages%"
+
+  security-key:
+    title: Sicherheitsschlüssel
+    heading: Sicherheitsschlüssel
+    description: Von Benutzer:innen registrierte Sicherheitsschlüssel anzeigen
+    search:
+      placeholder: Nach E-Mail suchen...
+      submit: Suchen
+    table:
+      email: E-Mail
+      created: Erstellt
+      last-used: Zuletzt verwendet
+      empty-title: Keine Sicherheitsschlüssel
+      empty-description: Es wurden noch keine Sicherheitsschlüssel registriert.
+    pagination:
+      total: "%count% Sicherheitsschlüssel insgesamt"
       newer: Neuer
       older: Älter
       page: "Seite %page% von %totalPages%"

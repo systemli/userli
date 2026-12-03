@@ -62,6 +62,10 @@ The same fields as above, except the email address. Additionally:
 Enter a password only if the user can't help themselves – they lost both their
 password and their [recovery token](../user/recovery.md).
 
+Setting a new password always turns off two-factor authentication, removes all
+security keys and deletes all app passwords. The user has to change the
+password at the next sign-in.
+
 !!! danger "Encrypted emails are lost"
 
     If the user has MailCrypt keys, setting a new password **resets** the
@@ -71,11 +75,7 @@ password and their [recovery token](../user/recovery.md).
       unreadable,
     * a new recovery token is created and shown to you once – pass it on to
       the user securely,
-    * two-factor authentication is turned off and all security keys are removed,
-    * all app passwords are deleted,
     * the `user.reset` [webhook](webhooks.md) is sent.
-
-    The user has to change the password at the next sign-in.
 
 ## Delete a user
 

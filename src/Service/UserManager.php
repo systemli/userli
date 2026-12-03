@@ -173,6 +173,9 @@ final readonly class UserManager
     /**
      * Update an existing user from the admin form model.
      *
+     * Setting a password removes all app passwords and turns off two-factor authentication,
+     * including security keys.
+     *
      * Returns a recovery token string if the password was changed and MailCrypt is active,
      * or null otherwise.
      */
@@ -192,6 +195,8 @@ final readonly class UserManager
             } else {
                 $this->passwordUpdater->updatePassword($user, $plainPassword);
                 $this->em->getRepository(AppPassword::class)->removeByUser($user);
+                // Like a reset with MailCrypt: whoever had the account must not keep a second factor
+                $user->resetTwofactor();
             }
 
             $user->setPasswordChangeRequired(true);
@@ -216,7 +221,7 @@ final readonly class UserManager
     }
 
     /**
-     * @return array{aliases: int, vouchers: int, vouchers_redeemed: int, openpgp_keys: int, app_passwords: int, password_compromised: bool}
+     * @return array{aliases: int, vouchers: int, vouchers_redeemed: int, openpgp_keys: int, app_passwords: int, security_keys: int, password_compromised: bool}
      */
     public function getUserStats(User $user): array
     {
@@ -226,6 +231,7 @@ final readonly class UserManager
             'vouchers_redeemed' => $this->voucherRepository->countVouchersByUser($user, true),
             'openpgp_keys' => $this->openPgpKeyRepository->countByEmails($this->getOpenPgpAddresses($user)),
             'app_passwords' => $this->em->getRepository(AppPassword::class)->count(['user' => $user, 'expiresAt' => null]),
+            'security_keys' => $user->getWebauthnCredentials()->count(),
             'password_compromised' => $this->userNotificationRepository->hasRecentNotification($user, UserNotificationType::PASSWORD_COMPROMISED, 24 * 365),
         ];
     }
