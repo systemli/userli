@@ -36,7 +36,7 @@ Feature: Admin (Security Keys)
     Then the response status code should be 200
     And I should see "YubiKey"
     And I should see "Nitrokey"
-    And I should see "Last Used"
+    And I should see "Last used"
     And I should see "Never"
 
   @security-keys
@@ -56,7 +56,7 @@ Feature: Admin (Security Keys)
     And I am authenticated as "louis@example.org"
     And I set the placeholder "__user_id__" with property "id" for "user@example.org"
     When I am on "/admin/users/__user_id__"
-    And I follow "Security Keys"
+    And I follow "Security keys"
 
     Then the response status code should be 200
     And I should see "Nitrokey"

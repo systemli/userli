@@ -7,7 +7,7 @@
 Open the web address of your provider and click **Sign in** (or use the form on
 the start page). Enter
 
-* **E-mail:** your full email address. On most services, the part before the
+* **Email:** your full email address. On most services, the part before the
   `@` is enough for addresses on the main domain.
 * **Password:** your password.
 

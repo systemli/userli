@@ -6,7 +6,7 @@ new account is created in the domain of the code.
 
 ![Invite codes](../assets/images/admin-vouchers.png){class="screenshot"}
 
-**Management → Invite Codes** lists all codes with owner, domain and whether
+**Management → Invite codes** lists all codes with owner, domain and whether
 they were redeemed.
 
 ## How users get invite codes

@@ -27,9 +27,7 @@
                             {{ 'admin.user.form.title.create'|trans }}
                         {% endif %}
                     </h3>
-                    {% if not is_edit %}
-                        <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">{{ 'admin.user.form.description.create'|trans }}</p>
-                    {% endif %}
+                    <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">{{ (is_edit ? 'admin.user.form.description.edit' : 'admin.user.form.description.create')|trans }}</p>
                 </div>
             </div>
 

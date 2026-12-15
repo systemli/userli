@@ -26,7 +26,7 @@ Feature: Settings (Invite Codes)
     When I am on "/admin/vouchers/"
 
     Then the response status code should be 200
-    And I should see "Invite Codes"
+    And I should see "Invite codes"
 
   @vouchers
   Scenario: Admin can access create voucher page
@@ -34,7 +34,7 @@ Feature: Settings (Invite Codes)
     When I am on "/admin/vouchers/create"
 
     Then the response status code should be 200
-    And I should see "Create Invite Code"
+    And I should see "Create invite code"
 
   @vouchers
   Scenario: Admin can filter vouchers by status
@@ -42,7 +42,7 @@ Feature: Settings (Invite Codes)
     When I am on "/admin/vouchers/?status=unredeemed"
 
     Then the response status code should be 200
-    And I should see "Invite Codes"
+    And I should see "Invite codes"
 
   @vouchers
   Scenario: Admin can create a voucher
@@ -69,7 +69,7 @@ Feature: Settings (Invite Codes)
     And I press "Create"
 
     Then the response status code should be 422
-    And I should see "Create Invite Code"
+    And I should see "Create invite code"
 
   @vouchers
   Scenario: Admin can list existing vouchers
@@ -115,7 +115,7 @@ Feature: Settings (Invite Codes)
     When I am on "/admin/vouchers/"
 
     Then the response status code should be 200
-    And I should see "Invite Codes"
+    And I should see "Invite codes"
 
   @vouchers
   Scenario: Domain admin can access create voucher page
@@ -123,7 +123,7 @@ Feature: Settings (Invite Codes)
     When I am on "/admin/vouchers/create"
 
     Then the response status code should be 200
-    And I should see "Create Invite Code"
+    And I should see "Create invite code"
 
   @vouchers
   Scenario: Domain admin can create voucher in own domain

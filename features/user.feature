@@ -107,7 +107,7 @@ Feature: User
     And I press "Add"
 
     Then I should be on "/account/alias"
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
     And the response status code should be 200
 
   @fail-to-create-deleted-custom-alias
@@ -119,7 +119,7 @@ Feature: User
     And I press "Add"
 
     Then I should be on "/account/alias"
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
     And the response status code should be 200
 
   @fail-to-create-custom-alias-with-domain
@@ -205,7 +205,7 @@ Feature: User
     When I am authenticated as "user@example.org"
     And I am on "/account/settings"
 
-    When I press "Delete Account"
+    When I press "delete-account-button"
     And I wait for the modal to appear
     And I fill in "password_confirmation[password]" with "asdasd" in the modal
     And I click "Delete account" in the modal
@@ -443,7 +443,7 @@ Feature: User
     When I am authenticated as "user@example.org"
     And I am on "/account"
     Then the response status code should be 200
-    And I should see "Manage your e-mail account"
+    And I should see "Manage your email account"
 
   @account-access
   Scenario: Spammer sees restricted message on account page
@@ -460,7 +460,7 @@ Feature: User
     When I am authenticated as "spam@example.org"
     And I am on "/account"
     Then the response status code should be 200
-    And I should see "To do so, send an e-mail to:"
+    And I should see "To do so, send an email to:"
     And I should see "support@example.org"
 
   @account-settings-access
@@ -485,7 +485,7 @@ Feature: User
     When I am authenticated as "user@example.org"
     And I am on "/account/alias"
     Then the response status code should be 200
-    And I should see "Custom Aliases"
+    And I should see "Custom aliases"
 
   @alias-access
   Scenario: Spammer does not see the alias link in the navigation

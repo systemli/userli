@@ -37,4 +37,4 @@ Feature: Start Page
         Given I am authenticated as "user@example.org"
         When I am on "/account"
         Then the response status code should be 200
-        And I should see "Manage your e-mail account"
+        And I should see "Manage your email account"
