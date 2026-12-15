@@ -56,6 +56,7 @@ its own stylesheet. You only need to include the variables you want to change:
 :root {
   --primary: #0f766e;
   --primary-hover: #115e59;
+  --brand: #0f766e;
   --ring: #14b8a6;
   --background: #f8f7f4;
   --radius: 0.125rem;
@@ -66,6 +67,7 @@ its own stylesheet. You only need to include the variables you want to change:
 .dark {
   --primary: #2dd4bf;
   --primary-hover: #5eead4;
+  --brand: #2dd4bf;
   --background: #0b1514;
 }
 
@@ -86,18 +88,68 @@ Main variables:
 
 | Variable | Used for |
 |----------|----------|
-| `--background`, `--foreground` | Page background and text |
-| `--card`, `--card-foreground` | Cards and panels |
-| `--primary`, `--primary-foreground`, `--primary-hover` | Main buttons, links and highlights |
-| `--muted`, `--muted-foreground` | Subtle backgrounds and secondary text |
+| `--background`, `--foreground` | Page background and main text |
+| `--card`, `--card-foreground` | Cards, panels and dropdowns |
+| `--subtle`, `--subtle-border` | Boxes inside cards |
+| `--muted`, `--accent` | Subtle backgrounds and hover states |
+| `--label`, `--description`, `--caption`, `--muted-foreground` | Secondary text, from strong to faint |
+| `--primary`, `--primary-foreground`, `--primary-hover` | Main buttons |
+| `--brand`, `--brand-soft`, `--brand-subtle` | Icons and highlights, with their backgrounds |
+| `--link` | Links (defaults to `--brand`) |
 | `--border`, `--input`, `--ring` | Borders, form field borders and focus rings |
-| `--label`, `--input-background`, `--placeholder` | Form labels and fields |
+| `--input-background`, `--placeholder` | Form fields |
+| `--navbar`, `--navbar-foreground`, `--navbar-muted-foreground`, `--navbar-accent`, `--navbar-active` | Top navigation bar |
+| `--sidebar`, `--sidebar-border`, `--sidebar-accent` | Admin sidebar |
 | `--destructive`, `--success`, `--warning`, `--info` | Status colors |
+| `--destructive-soft`, `--success-soft`, `--warning-soft` | Status badges and icon backgrounds |
+| `--info-subtle`, `--success-subtle`, `--destructive-subtle` (each with `-border` and `-foreground`) | Notice boxes |
 | `--radius` | Base corner radius. Larger radii are multiples of it. |
 | `--font-sans`, `--font-mono` | Fonts |
 
 The full list with the default values is at the top of
 [`assets/css/app.css`](https://github.com/systemli/userli/blob/main/assets/css/app.css).
+
+### Color palettes
+
+The variables above are built from Tailwind's color palettes, which are CSS
+variables as well (`--color-gray-50` to `--color-gray-950`, `--color-blue-*`,
+`--color-red-*` and so on). Overriding a palette changes every place that uses
+it, including the defaults of the variables above and the less common accents
+that have no variable of their own. The interface uses `gray` for neutral tones
+and `blue` for the brand color:
+
+```css title="public/theme/theme.css"
+:root {
+  /* Teal instead of blue */
+  --color-blue-50: oklch(98.4% 0.014 180.72);
+  --color-blue-100: oklch(95.3% 0.051 180.801);
+  /* ... */
+  --color-blue-950: oklch(27.7% 0.046 192.524);
+}
+```
+
+Overriding a palette is the quickest way to restyle the whole interface. The
+variables above are for fine-tuning single roles.
+
+### Styling single elements
+
+The theme stylesheet can contain any CSS. For changes beyond colors, some
+elements carry classes without styles of their own that you can target:
+
+| Class | Element |
+|-------|---------|
+| `navbar-item` | Main links in the top navigation bar (the current page has `aria-current="page"`) |
+| `navbar-action` | Icon buttons and account menu on the right of the navigation bar |
+
+```css title="public/theme/theme.css"
+.navbar-item {
+  border-radius: 0;
+  background: transparent;
+}
+.navbar-item[aria-current="page"] {
+  text-decoration: underline;
+}
+```
 
 !!! note
 
@@ -108,9 +160,8 @@ The full list with the default values is at the top of
 
 !!! warning "Work in progress"
 
-    Not all pages use the design tokens yet. Forms and components follow the
-    theme. Other parts of the interface still use fixed colors and move over
-    step by step.
+    The variables are new and may still change. Check your theme after
+    updating Userli.
 
 ## Languages
 

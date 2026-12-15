@@ -2,7 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.announcement.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:megaphone',
@@ -13,7 +13,7 @@
 
             <div class="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
                 <a href="{{ path('admin_announcement_create') }}"
-                   class="inline-flex items-center justify-center px-4 py-2 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors">
+                   class="inline-flex items-center justify-center px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
                     {{ ux_icon('heroicons:plus', {class: 'w-4 h-4 mr-2'}) }}
                     {{ 'admin.announcement.create.button'|trans }}
                 </a>
@@ -44,17 +44,17 @@
                 } %}
                     {% block table_body %}
                         {% for announcement in pagination.items %}
-                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                                <td class="px-4 py-3 text-sm font-medium text-gray-900 dark:text-gray-100">
+                            <tr class="hover:bg-subtle">
+                                <td class="px-4 py-3 text-sm font-medium text-foreground">
                                     <details>
                                         <summary class="cursor-pointer">{{ announcement.subject }}</summary>
-                                        <pre class="mt-2 whitespace-pre-wrap break-words font-mono text-xs text-gray-700 dark:text-gray-300">{{ announcement.body }}</pre>
+                                        <pre class="mt-2 whitespace-pre-wrap break-words font-mono text-xs text-label">{{ announcement.body }}</pre>
                                     </details>
                                 </td>
-                                <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ announcement.domain.name }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-gray-900 dark:text-gray-100">{{ announcement.author ? announcement.author.email : '–' }}</td>
-                                <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ announcement.recipientCount }}</td>
-                                <td class="px-4 py-3 text-sm text-gray-500 dark:text-gray-300 whitespace-nowrap">
+                                <td class="px-4 py-3 text-sm text-foreground">{{ announcement.domain.name }}</td>
+                                <td class="px-4 py-3 text-sm font-mono text-foreground">{{ announcement.author ? announcement.author.email : '–' }}</td>
+                                <td class="px-4 py-3 text-sm text-foreground">{{ announcement.recipientCount }}</td>
+                                <td class="px-4 py-3 text-sm text-caption whitespace-nowrap">
                                     {% if announcement.status.value == 'queued' %}
                                         –
                                     {% else %}
@@ -70,14 +70,14 @@
                                 <td class="px-4 py-3">
                                     {% set display_status = announcement.status.value in ['queued', 'failed'] ? announcement.status.value : (announcement.delivered ? 'sent' : 'delivering') %}
                                     {% set status_classes = {
-                                        sent: 'bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200',
-                                        failed: 'bg-red-100 dark:bg-red-900/50 text-red-800 dark:text-red-200',
+                                        sent: 'bg-success-soft text-success-subtle-foreground',
+                                        failed: 'bg-destructive-soft text-destructive-subtle-foreground',
                                     } %}
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ status_classes[display_status] ?? 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200' }}">
                                         {{ ('admin.announcement.status.' ~ display_status)|trans }}
                                     </span>
                                 </td>
-                                <td class="px-4 py-3 text-sm text-gray-500 dark:text-gray-300">
+                                <td class="px-4 py-3 text-sm text-caption">
                                     {{ announcement.creationTime|format_datetime('short', 'short') }}
                                 </td>
                             </tr>

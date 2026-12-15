@@ -2,7 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.user-notification.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:bell-alert',
@@ -17,7 +17,7 @@
                     <select id="type-filter"
                             data-controller="navigate"
                             data-action="change->navigate#go"
-                            class="px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            class="px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                         <option value="{{ path('admin_user_notification_index', {search: search}|filter(v => v)) }}"{% if type == '' %} selected{% endif %}>{{ 'admin.user-notification.filter.all'|trans }}</option>
                         {% for notificationType in notificationTypes %}
                             <option value="{{ path('admin_user_notification_index', {search: search, type: notificationType.value}|filter(v => v)) }}"{% if type == notificationType.value %} selected{% endif %}>{{ notificationType.value }}</option>
@@ -32,18 +32,18 @@
                     <div class="relative">
                         <input type="text" name="search" value="{{ search }}"
                                placeholder="{{ 'admin.user-notification.search.placeholder'|trans }}"
-                               class="pl-10 pr-4 py-2 text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                               class="pl-10 pr-4 py-2 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                             {{ ux_icon('heroicons:magnifying-glass', {class: 'w-4 h-4 text-gray-400'}) }}
                         </div>
                     </div>
                     <button type="submit"
-                            class="inline-flex items-center px-3 py-2 text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors">
+                            class="inline-flex items-center px-3 py-2 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover transition-colors">
                         {{ 'admin.user-notification.search.submit'|trans }}
                     </button>
                     {% if search %}
                         <a href="{{ path('admin_user_notification_index', {type: type}|filter(v => v)) }}"
-                           class="inline-flex items-center px-3 py-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+                           class="inline-flex items-center px-3 py-2 text-sm text-muted-foreground hover:text-label transition-colors">
                             {{ ux_icon('heroicons:x-mark', {class: 'w-4 h-4'}) }}
                         </a>
                     {% endif %}
@@ -67,13 +67,13 @@
                 } %}
                     {% block table_body %}
                         {% for notification in pagination.items %}
-                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                                <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">{{ notification.id }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-gray-900 dark:text-gray-100">{{ notification.user }}</td>
+                            <tr class="hover:bg-subtle">
+                                <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ notification.id }}</td>
+                                <td class="px-4 py-3 text-sm font-mono text-foreground">{{ notification.user }}</td>
                                 <td class="px-4 py-3">
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200">{{ notification.type.value }}</span>
                                 </td>
-                                <td class="px-4 py-3 text-sm text-gray-500 dark:text-gray-300">
+                                <td class="px-4 py-3 text-sm text-caption">
                                     {{ notification.creationTime|format_datetime('short', 'short') }}
                                 </td>
                             </tr>
@@ -82,23 +82,23 @@
                 {% endembed %}
 
                 {% if pagination.totalPages > 1 %}
-                    <div class="mt-6 flex items-center justify-between border-t border-gray-200 dark:border-gray-700 pt-4">
-                        <div class="text-sm text-gray-500 dark:text-gray-400">
+                    <div class="mt-6 flex items-center justify-between border-t border-border pt-4">
+                        <div class="text-sm text-muted-foreground">
                             {{ 'admin.user-notification.pagination.total'|trans({'%count%': pagination.total}) }}
                         </div>
                         <div class="flex gap-2">
                             {% if pagination.page > 1 %}
                                 <a href="{{ path('admin_user_notification_index', {page: pagination.page - 1, search: search, type: type}|filter(v => v)) }}"
-                                   class="inline-flex items-center px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600">
+                                   class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
                                     {{ ux_icon('heroicons:chevron-left', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user-notification.pagination.newer'|trans }}
                                 </a>
                             {% endif %}
-                            <span class="inline-flex items-center px-3 py-1.5 text-sm text-gray-500 dark:text-gray-400">
+                            <span class="inline-flex items-center px-3 py-1.5 text-sm text-muted-foreground">
                                 {{ 'admin.user-notification.pagination.page'|trans({'%page%': pagination.page, '%totalPages%': pagination.totalPages}) }}
                             </span>
                             {% if pagination.page < pagination.totalPages %}
                                 <a href="{{ path('admin_user_notification_index', {page: pagination.page + 1, search: search, type: type}|filter(v => v)) }}"
-                                   class="inline-flex items-center px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600">
+                                   class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
                                     {{ 'admin.user-notification.pagination.older'|trans }} {{ ux_icon('heroicons:chevron-right', {class: 'w-4 h-4 ml-1'}) }}
                                 </a>
                             {% endif %}

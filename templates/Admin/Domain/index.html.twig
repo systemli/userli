@@ -3,7 +3,7 @@
 {% block title %}{{ setting('app_name') }} - {{ 'admin.domain.title'|trans }}{% endblock %}
 {% block admin_content %}
     <div data-controller="modal">
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:globe-alt',
@@ -15,7 +15,7 @@
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2">
                     <a href="{{ path('admin_domain_create') }}"
-                       class="inline-flex items-center px-4 py-2 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors">
+                       class="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
                         {{ ux_icon('heroicons:plus', {class: 'w-4 h-4 mr-2'}) }}
                         {{ 'admin.domain.create.button'|trans }}
                     </a>
@@ -46,10 +46,10 @@
                 } %}
                     {% block table_body %}
                         {% for domain in pagination.items %}
-                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                                <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">{{ domain.id }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-gray-900 dark:text-gray-100">{{ domain.name }}</td>
-                                <td class="px-4 py-3 text-sm text-gray-500 dark:text-gray-300">
+                            <tr class="hover:bg-subtle">
+                                <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ domain.id }}</td>
+                                <td class="px-4 py-3 text-sm font-mono text-foreground">{{ domain.name }}</td>
+                                <td class="px-4 py-3 text-sm text-caption">
                                     {{ domain.creationTime|format_datetime('short', 'short') }}
                                 </td>
                                 <td class="px-4 py-3 text-right">
@@ -57,14 +57,14 @@
                                         <a href="{{ path('admin_domain_show', {id: domain.id}) }}"
                                            title="{{ 'admin.domain.actions.show'|trans }}"
                                            data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg transition-colors">
+                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                             {{ ux_icon('heroicons:eye', {class: 'w-4 h-4'}) }}
                                             <span class="sr-only">{{ 'admin.domain.actions.show'|trans }}</span>
                                         </a>
                                         <a href="{{ path('admin_domain_edit', {id: domain.id}) }}"
                                            title="{{ 'admin.domain.actions.edit'|trans }}"
                                            data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg transition-colors">
+                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                             {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4'}) }}
                                             <span class="sr-only">{{ 'admin.domain.actions.edit'|trans }}</span>
                                         </a>
@@ -75,7 +75,7 @@
                                                 title="{{ 'admin.domain.actions.delete'|trans }}"
                                                 aria-label="{{ 'admin.domain.actions.delete'|trans }} {{ domain.name }}"
                                                 data-controller="tooltip"
-                                                class="inline-flex items-center justify-center p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg transition-colors">
+                                                class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                             {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
                                             <span class="sr-only">{{ 'admin.domain.actions.delete'|trans }}</span>
                                         </button>

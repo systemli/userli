@@ -5,11 +5,11 @@
 
 {% block title %}{{ setting('app_name') }} - {{ 'admin.announcement.create.title'|trans }}{% endblock %}
 
-{% set button_secondary = 'inline-flex items-center px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors' %}
-{% set button_primary = 'inline-flex items-center px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors' %}
+{% set button_secondary = 'inline-flex items-center px-6 py-3 text-sm font-medium text-label bg-input-background border border-input rounded-lg hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors' %}
+{% set button_primary = 'inline-flex items-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors' %}
 
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:megaphone',
@@ -27,7 +27,7 @@
                     {{ form_label(form.domain, 'admin.announcement.form.domain.label') }}
                     {{ form_errors(form.domain) }}
                     {{ form_widget(form.domain) }}
-                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-300">
+                    <p class="mt-2 text-sm text-caption">
                         {{ 'admin.announcement.form.domain.help'|trans }}
                     </p>
                 </div>
@@ -43,7 +43,7 @@
                     {{ form_label(form.body, 'admin.announcement.form.body.label') }}
                     {{ form_errors(form.body) }}
                     {{ form_widget(form.body, {attr: {rows: 12}}) }}
-                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-300">
+                    <p class="mt-2 text-sm text-caption">
                         {{ 'admin.announcement.form.body.help'|trans }}
                     </p>
                 </div>
@@ -52,20 +52,20 @@
                 {{ form_widget(form.sendToken, {value: preview ? preview.sendToken : ''}) }}
 
                 {% if preview %}
-                    <section class="rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50 p-4 sm:p-6"
+                    <section class="rounded-lg border border-border bg-gray-50 dark:bg-gray-900/50 p-4 sm:p-6"
                              aria-labelledby="announcement-preview-heading">
-                        <h4 id="announcement-preview-heading" class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">
+                        <h4 id="announcement-preview-heading" class="text-lg font-medium text-foreground mb-4">
                             {{ 'admin.announcement.preview.heading'|trans }}
                         </h4>
                         <dl class="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm mb-4">
-                            <dt class="font-medium text-gray-500 dark:text-gray-400">{{ 'admin.announcement.preview.domain'|trans }}</dt>
-                            <dd class="text-gray-900 dark:text-gray-100">{{ preview.domain.name }}</dd>
-                            <dt class="font-medium text-gray-500 dark:text-gray-400">{{ 'admin.announcement.preview.recipients'|trans }}</dt>
-                            <dd class="text-gray-900 dark:text-gray-100" data-test="recipient-count">{{ 'admin.announcement.preview.recipient-count'|trans({'%count%': preview.recipientCount}) }}</dd>
-                            <dt class="font-medium text-gray-500 dark:text-gray-400">{{ 'admin.announcement.preview.subject'|trans }}</dt>
-                            <dd class="text-gray-900 dark:text-gray-100">{{ preview.subject }}</dd>
+                            <dt class="font-medium text-muted-foreground">{{ 'admin.announcement.preview.domain'|trans }}</dt>
+                            <dd class="text-foreground">{{ preview.domain.name }}</dd>
+                            <dt class="font-medium text-muted-foreground">{{ 'admin.announcement.preview.recipients'|trans }}</dt>
+                            <dd class="text-foreground" data-test="recipient-count">{{ 'admin.announcement.preview.recipient-count'|trans({'%count%': preview.recipientCount}) }}</dd>
+                            <dt class="font-medium text-muted-foreground">{{ 'admin.announcement.preview.subject'|trans }}</dt>
+                            <dd class="text-foreground">{{ preview.subject }}</dd>
                         </dl>
-                        <pre class="whitespace-pre-wrap break-words font-mono text-sm text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4">{{ preview.body }}</pre>
+                        <pre class="whitespace-pre-wrap break-words font-mono text-sm text-gray-800 dark:text-gray-200 bg-card border border-border rounded-lg p-4">{{ preview.body }}</pre>
                         <p class="mt-4 text-sm text-amber-700 dark:text-amber-300">
                             {{ 'admin.announcement.preview.warning'|trans }}
                         </p>

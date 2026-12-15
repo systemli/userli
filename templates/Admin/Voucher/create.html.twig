@@ -6,17 +6,17 @@
 {% block title %}{{ setting('app_name') }} - {{ 'admin.voucher.create.title'|trans }}{% endblock %}
 
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
             <div class="flex items-center mb-6">
-                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/50 rounded-xl flex items-center justify-center mr-4">
-                    {{ ux_icon('heroicons:plus', {class: 'w-6 h-6 text-blue-600 dark:text-blue-400'}) }}
+                <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
+                    {{ ux_icon('heroicons:plus', {class: 'w-6 h-6 text-brand'}) }}
                 </div>
                 <div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100">
+                    <h3 class="text-xl font-semibold text-foreground">
                         {{ 'admin.voucher.create.heading'|trans }}
                     </h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">{{ 'admin.voucher.create.description'|trans }}</p>
+                    <p class="text-sm text-caption mt-1">{{ 'admin.voucher.create.description'|trans }}</p>
                 </div>
             </div>
 
@@ -25,10 +25,10 @@
 
             <div class="space-y-6">
                 <div>
-                    {{ form_label(form.code, 'admin.voucher.form.code.label', {'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'}}) }}
+                    {{ form_label(form.code, 'admin.voucher.form.code.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
                     {{ form_errors(form.code) }}
                     {{ form_widget(form.code) }}
-                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-300">
+                    <p class="mt-2 text-sm text-caption">
                         {{ 'admin.voucher.form.code.help'|trans }}
                     </p>
                 </div>
@@ -37,7 +37,7 @@
                     {{ form_label(form.user, 'admin.voucher.form.user.label') }}
                     {{ form_errors(form.user) }}
                     {{ form_widget(form.user) }}
-                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-300">
+                    <p class="mt-2 text-sm text-caption">
                         {{ 'admin.voucher.form.user.help'|trans }}
                     </p>
                 </div>
@@ -47,7 +47,7 @@
                     {{ form_label(form.domain, 'admin.voucher.form.domain.label') }}
                     {{ form_errors(form.domain) }}
                     {{ form_widget(form.domain) }}
-                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-300">
+                    <p class="mt-2 text-sm text-caption">
                         {{ 'admin.voucher.form.domain.help'|trans }}
                     </p>
                 </div>
@@ -55,14 +55,14 @@
 
                 <div class="flex items-center justify-between pt-6">
                     <a href="{{ path('admin_voucher_index') }}"
-                       class="inline-flex items-center px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors">
+                       class="inline-flex items-center px-6 py-3 text-sm font-medium text-label bg-input-background border border-input rounded-lg hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
                         {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-2'}) }}
                         {{ 'admin.voucher.form.cancel'|trans }}
                     </a>
                     {{ form_widget(form.submit, {
                         label: 'admin.voucher.form.submit.create',
                         attr: {
-                            class: 'inline-flex items-center px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors'
+                            class: 'inline-flex items-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors'
                         }
                     }) }}
                 </div>

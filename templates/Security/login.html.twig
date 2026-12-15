@@ -3,15 +3,15 @@
 {% block title %}{{ setting('app_name') }} - {{ "form.signin-header"|trans }}{% endblock %}
 
 {% block step_icon %}
-    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/50 rounded-xl flex items-center justify-center">
-        {{ ux_icon('heroicons:arrow-right-on-rectangle', {'class': 'w-6 h-6 text-blue-600 dark:text-blue-400'}) }}
+    <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center">
+        {{ ux_icon('heroicons:arrow-right-on-rectangle', {'class': 'w-6 h-6 text-brand'}) }}
     </div>
 {% endblock %}
 
 {% block step_title %}{{ "form.signin-header"|trans }}{% endblock %}
 
 {% block step_description %}
-    <p class="text-gray-600 dark:text-gray-300">
+    <p class="text-description">
         {{ "form.signin-subtitle"|trans }}
     </p>
 {% endblock %}
@@ -19,11 +19,11 @@
 {% block step_content %}
     {# Error message with improved accessibility #}
     {% if error %}
-        <div class="mb-6 p-4 rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800" role="alert" aria-live="polite">
+        <div class="mb-6 p-4 rounded-lg bg-destructive-subtle border border-destructive-subtle-border" role="alert" aria-live="polite">
             <div class="flex items-start">
-                {{ ux_icon('heroicons:x-circle', {'class': 'w-5 h-5 text-red-400 dark:text-red-500 mt-0.5 mr-3 flex-shrink-0'}) }}
+                {{ ux_icon('heroicons:x-circle', {'class': 'w-5 h-5 text-destructive-icon mt-0.5 mr-3 flex-shrink-0'}) }}
                 <div>
-                    <h3 class="text-sm font-medium text-red-800 dark:text-red-200 mb-1">{{ "form.auth-failed"|trans }}</h3>
+                    <h3 class="text-sm font-medium text-destructive-subtle-foreground mb-1">{{ "form.auth-failed"|trans }}</h3>
                     <p class="text-sm text-red-700 dark:text-red-300">{{ error.message|trans }}</p>
                 </div>
             </div>
@@ -36,7 +36,7 @@
 
         <div class="flex items-center justify-end">
             <div class="text-sm">
-                <a href="{{ path('recovery') }}" class="text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 focus:outline-none focus:underline transition-colors duration-200">
+                <a href="{{ path('recovery') }}" class="text-link hover:text-blue-500 dark:hover:text-blue-300 focus:outline-none focus:underline transition-colors duration-200">
                     {{ "form.recovery-link"|trans }}
                 </a>
             </div>

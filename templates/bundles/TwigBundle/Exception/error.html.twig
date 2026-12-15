@@ -22,29 +22,29 @@
             {# Error icon and title #}
             <div class="mb-8">
                 {# Heroicons: exclamation-triangle #}
-                <div class="w-24 h-24 mx-auto mb-6 bg-red-100 dark:bg-red-900/50 rounded-xl flex items-center justify-center">
-                    {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-12 h-12 text-red-600 dark:text-red-400'}) }}
+                <div class="w-24 h-24 mx-auto mb-6 bg-destructive-soft rounded-xl flex items-center justify-center">
+                    {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-12 h-12 text-destructive'}) }}
                 </div>
-                <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                <h1 class="text-4xl font-bold text-foreground mb-4">
                     {{ "error.title"|trans|default("Oops, an error occurred.") }}
                 </h1>
             </div>
 
             {# Error message #}
-            <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+            <p class="text-lg text-description mb-8">
                 {{ "error.generic_error"|trans|default("An error occurred. We're sorry.") }}
             </p>
 
             {# Status code display if available #}
             {% if status_code is defined and status_code %}
-                <p class="text-sm text-gray-500 dark:text-gray-300 mb-8">
+                <p class="text-sm text-caption mb-8">
                     Error {{ status_code }}
                 </p>
             {% endif %}
 
             {# Back to home button #}
             <a href="/"
-               class="inline-flex items-center px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors duration-200">
+               class="inline-flex items-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover transition-colors duration-200">
                 {# Heroicons: arrow-left #}
                 {{ ux_icon('heroicons:arrow-left', {'class': 'w-5 h-5 mr-2'}) }}
                 {{ "error.back_link"|trans|default("Back to home") }}

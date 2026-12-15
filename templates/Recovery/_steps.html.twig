@@ -25,11 +25,11 @@
                         {{ ux_icon('heroicons:check', {'class': 'w-4 h-4', 'aria-hidden': 'true'}) }}
                     </span>
                 {% elseif step == current_step %}
-                    <span class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-blue-600 dark:bg-blue-500 text-white text-sm font-semibold" aria-hidden="true">{{ step }}</span>
+                    <span class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-primary text-primary-foreground text-sm font-semibold" aria-hidden="true">{{ step }}</span>
                 {% else %}
-                    <span class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-sm" aria-hidden="true">{{ step }}</span>
+                    <span class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center border border-input bg-card text-muted-foreground text-sm" aria-hidden="true">{{ step }}</span>
                 {% endif %}
-                <span class="mt-2 text-xs {% if step == current_step %}font-semibold text-gray-900 dark:text-gray-100{% else %}text-gray-500 dark:text-gray-400{% endif %}">
+                <span class="mt-2 text-xs {% if step == current_step %}font-semibold text-foreground{% else %}text-muted-foreground{% endif %}">
                     {{ label|trans }}
                     {% if step < current_step %}<span class="sr-only">({{ 'recovery.steps.done'|trans }})</span>{% endif %}
                 </span>

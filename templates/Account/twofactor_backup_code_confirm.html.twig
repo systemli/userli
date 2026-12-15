@@ -12,26 +12,26 @@
     <div class="max-w-5xl mx-auto">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Left column: Backup Codes and Acknowledgment Form -->
-                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+                <div class="bg-card rounded-xl shadow-sm border border-border p-6 sm:p-8">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900/50 rounded-xl flex items-center justify-center mr-4">
+                        <div class="w-12 h-12 bg-success-soft rounded-xl flex items-center justify-center mr-4">
                             <!-- Heroicon name: outline/key -->
-                            {{ ux_icon('heroicons:key', {'class': 'w-6 h-6 text-green-600 dark:text-green-400'}) }}
+                            {{ ux_icon('heroicons:key', {'class': 'w-6 h-6 text-success'}) }}
                         </div>
-                        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100">
+                        <h2 class="text-xl font-semibold text-foreground">
                             {{ "account.twofactor.backup-ack-lead"|trans }}
                         </h2>
                     </div>
 
-                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                    <p class="text-description mb-6">
                         {{ "account.twofactor.backup-ack-description"|trans }}
                     </p>
 
                     <!-- Backup Codes Display -->
-                    <div class="bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg p-6 mb-8">
+                    <div class="bg-subtle border border-subtle-border rounded-lg p-6 mb-8">
                         <div class="mb-4 flex items-center justify-start">
                             <button type="button"
-                                    class="inline-flex items-center p-2 text-xs font-medium text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-md hover:bg-gray-50 dark:hover:bg-gray-500 hover:text-gray-900 dark:hover:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-700 transition-colors duration-200"
+                                    class="inline-flex items-center p-2 text-xs font-medium text-description bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-md hover:bg-gray-50 dark:hover:bg-gray-500 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 dark:focus:ring-offset-gray-700 transition-colors duration-200"
                                     data-controller="clipboard tooltip"
                                     data-clipboard-content-value="{% for value in backup_codes %}{{ value }}{{ not loop.last ? '\n' : '' }}{% endfor %}"
                                     data-action="clipboard#copy"
@@ -42,7 +42,7 @@
                         </div>
                         <div class="grid grid-cols-2 gap-2 font-mono text-sm">
                             {% for value in backup_codes %}
-                                <div class="bg-white dark:bg-gray-600 px-3 py-2 rounded border dark:border-gray-500 text-center tracking-wider text-gray-900 dark:text-gray-100">
+                                <div class="bg-white dark:bg-gray-600 px-3 py-2 rounded border dark:border-gray-500 text-center tracking-wider text-foreground">
                                     {{ value }}
                                 </div>
                             {% endfor %}
@@ -62,7 +62,7 @@
                         <div class="flex-1">
                             {{ form_label(form.confirm, null, {
                                 'label_attr': {
-                                    'class': 'text-sm text-gray-700 dark:text-gray-300 cursor-pointer leading-5'
+                                    'class': 'text-sm text-label cursor-pointer leading-5'
                                 }
                             }) }}
                             {{ form_errors(form.confirm) }}
@@ -72,7 +72,7 @@
                     <div class="pt-4">
                         {{ form_widget(form.submit, {
                             'attr': {
-                                'class': 'w-full px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors duration-200'
+                                'class': 'w-full px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200'
                             }
                         }) }}
                     </div>
