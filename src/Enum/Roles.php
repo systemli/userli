@@ -42,6 +42,33 @@ final class Roles
     public const string ADMIN = 'ROLE_ADMIN';
 
     /**
+     * Returns the translation key of the human readable label of a role.
+     *
+     * Example: ROLE_DOMAIN_ADMIN -> roles.domain_admin.label
+     */
+    public static function labelKey(string $role): string
+    {
+        return sprintf('roles.%s.label', self::slug($role));
+    }
+
+    /**
+     * Returns the translation key of the description of a role, or null if the role has none.
+     */
+    public static function descriptionKey(string $role): ?string
+    {
+        $slug = self::slug($role);
+
+        return in_array($slug, ['admin', 'domain_admin', 'permanent', 'multiplier', 'suspicious', 'spam'], true)
+            ? sprintf('admin.user.roles_info.%s', $slug)
+            : null;
+    }
+
+    private static function slug(string $role): string
+    {
+        return strtolower(preg_replace('/^ROLE_/', '', $role) ?? $role);
+    }
+
+    /**
      * Returns a canonical list of all defined roles.
      *
      * The array is associative and maps each role name to itself. This shape is convenient

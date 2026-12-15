@@ -91,14 +91,14 @@
                     {{ form_errors(form.roles) }}
                     <div class="space-y-3">
                         {% for child in form.roles %}
-                            {% set role_key = child.vars.value|replace({'ROLE_': ''})|lower %}
+                            {% set role_info = role_description(child.vars.value) %}
                             <div>
                                 <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
                                     {{ form_widget(child) }}
-                                    {{ child.vars.label }}
+                                    {{ child.vars.label|trans }}
                                 </label>
-                                {% if role_key in ['admin', 'domain_admin', 'permanent', 'multiplier', 'suspicious', 'spam'] %}
-                                    <p class="mt-0.5 ml-6 text-xs text-gray-500 dark:text-gray-400">{{ ('admin.user.roles_info.' ~ role_key)|trans }}</p>
+                                {% if role_info %}
+                                    <p class="mt-0.5 ml-6 text-xs text-gray-500 dark:text-gray-400">{{ role_info }}</p>
                                 {% endif %}
                             </div>
                         {% endfor %}
