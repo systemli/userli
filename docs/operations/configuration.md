@@ -34,6 +34,7 @@ both files.
 | `MESSENGER_TRANSPORT_DSN` | Queue for asynchronous messages. The default in `.env` uses the database; Redis or AMQP are possible, see [Symfony Messenger](https://symfony.com/doc/current/messenger.html#transport-configuration). | `redis://localhost:6379/messages` |
 | `REDIS_URL`               | Enables [Redis as cache](#cache). | `redis://localhost:6379` |
 | `SYMFONY_TRUSTED_PROXIES` | IP addresses or ranges of reverse proxies in front of Userli, see [Security](security.md#reverse-proxies). | `127.0.0.1,REMOTE_ADDR` |
+| `APP_THEME_STYLESHEET`    | Optional stylesheet that overrides colors, fonts and radius, see [Customization](customization.md#theme). | `/theme/theme.css` |
 
 !!! warning "Changing `APP_SECRET`"
 

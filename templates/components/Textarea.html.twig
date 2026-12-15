@@ -2,6 +2,6 @@
 {# lg is the form field look used by the form theme #}
 {% set sizes = {
     default: 'min-h-16 px-3 py-2 text-base md:text-sm',
-    lg: 'rounded-lg px-4 py-3 text-base shadow-none bg-card dark:bg-muted text-foreground placeholder:text-gray-400 dark:placeholder:text-gray-500 duration-200 focus:border-ring focus:ring-2 focus:ring-ring focus-visible:ring-ring',
+    lg: 'rounded-lg px-4 py-3 text-base shadow-none bg-input-background text-foreground placeholder:text-placeholder duration-200 focus:border-ring focus:ring-2 focus:ring-ring focus-visible:ring-ring',
 } %}
 <textarea class="{{ ('flex w-full rounded-md border border-input bg-transparent shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 ' ~ sizes[size] ~ ' ' ~ attributes.render('class'))|tailwind_merge }}"{% if invalid %} aria-invalid="true"{% endif %} {{ attributes.without('class') }}>{{ value }}</textarea>
