@@ -1,0 +1,13 @@
+{% props align = 'end', trigger_class = '' %}
+{% set aligns = {
+    start: 'left-0 origin-top-left',
+    end: 'right-0 origin-top-right',
+} %}
+<div data-controller="dropdown" data-state="closed" class="{{ ('relative inline-block ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    <button type="button" data-dropdown-target="button" data-action="dropdown#toggle" aria-expanded="false" aria-haspopup="menu" class="{{ ('inline-flex items-center gap-2 rounded-md text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 ' ~ trigger_class)|tailwind_merge }}">
+        {%- block trigger %}{% endblock -%}
+    </button>
+    <div data-dropdown-target="menu" data-state="closed" role="menu" aria-orientation="vertical" class="absolute z-50 mt-2 min-w-48 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-sm data-[state=closed]:hidden {{ aligns[align] }}">
+        {%- block content %}{% endblock -%}
+    </div>
+</div>

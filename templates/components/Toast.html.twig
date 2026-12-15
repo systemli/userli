@@ -1,0 +1,22 @@
+{% props type = 'info', auto_dismiss = 0 %}
+{% set icons = {
+    success: 'heroicons:check-circle-20-solid',
+    error: 'heroicons:x-circle-20-solid',
+    warning: 'heroicons:exclamation-triangle-20-solid',
+    info: 'heroicons:information-circle-20-solid',
+} %}
+{% set icon_colors = {
+    success: 'text-success',
+    error: 'text-destructive',
+    warning: 'text-warning',
+    info: 'text-info',
+} %}
+<div{% if type == 'error' %} role="alert"{% endif %} data-controller="flash-notification"{% if auto_dismiss > 0 %} data-flash-notification-auto-dismiss-value="{{ auto_dismiss }}"{% endif %} class="{{ ('pointer-events-auto flex w-full items-start gap-3 rounded-lg border border-border bg-popover p-4 text-sm text-popover-foreground shadow-sm transition-all duration-300 ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {{ ux_icon(icons[type]|default(icons.info), {class: 'mt-0.5 size-5 shrink-0 ' ~ (icon_colors[type]|default(icon_colors.info)), 'aria-hidden': 'true'}) }}
+    <div class="min-w-0 flex-1 font-medium leading-5">
+        {%- block content %}{% endblock -%}
+    </div>
+    <button type="button" data-action="flash-notification#dismiss" aria-label="{{ 'flashes.dismiss'|trans }}" class="-m-1 inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50">
+        {{ ux_icon('heroicons:x-mark', {class: 'size-4', 'aria-hidden': 'true'}) }}
+    </button>
+</div>

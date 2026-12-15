@@ -1,0 +1,110 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Twig\Components;
+
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\UX\TwigComponent\Test\InteractsWithTwigComponents;
+
+class FormComponentsTest extends KernelTestCase
+{
+    use InteractsWithTwigComponents;
+
+    public function testInputMarksInvalidState(): void
+    {
+        $html = (string) $this->renderTwigComponent('Input', ['type' => 'email', 'invalid' => true, 'name' => 'email']);
+
+        self::assertStringContainsString('type="email"', $html);
+        self::assertStringContainsString('name="email"', $html);
+        self::assertStringContainsString('aria-invalid="true"', $html);
+    }
+
+    public function testInputMergesCallerClasses(): void
+    {
+        $html = (string) $this->renderTwigComponent('Input', ['class' => 'h-12']);
+
+        self::assertStringContainsString('h-12', $html);
+        self::assertStringNotContainsString('h-9', $html);
+    }
+
+    public function testLabelAnnouncesRequiredFields(): void
+    {
+        $html = (string) $this->renderTwigComponent('Label', ['for' => 'field', 'required' => true], content: 'Name');
+
+        self::assertStringContainsString('for="field"', $html);
+        self::assertStringContainsString('aria-hidden="true"', $html);
+        self::assertStringContainsString('sr-only', $html);
+    }
+
+    public function testCheckboxRadioAndSwitchRenderNativeInputs(): void
+    {
+        self::assertStringContainsString('type="checkbox"', (string) $this->renderTwigComponent('Checkbox', ['name' => 'a']));
+        self::assertStringContainsString('type="radio"', (string) $this->renderTwigComponent('Radio', ['name' => 'b']));
+        self::assertStringContainsString('role="switch"', (string) $this->renderTwigComponent('Switch', ['name' => 'c']));
+    }
+
+    public function testTextareaEscapesValue(): void
+    {
+        $html = (string) $this->renderTwigComponent('Textarea', ['value' => '<script>x</script>']);
+
+        self::assertStringContainsString('&lt;script&gt;', $html);
+        self::assertStringNotContainsString('<script>', $html);
+    }
+
+    public function testCopyFieldWiresClipboardController(): void
+    {
+        $html = (string) $this->renderTwigComponent('CopyField', ['value' => 'secret-token', 'label' => 'Token']);
+
+        self::assertStringContainsString('data-controller="clipboard"', $html);
+        self::assertStringContainsString('data-clipboard-content-value="secret-token"', $html);
+        self::assertStringContainsString('Token', $html);
+    }
+
+    public function testDialogStartsClosedAndIsLabelled(): void
+    {
+        $html = (string) $this->renderTwigComponent('Dialog', ['id' => 'confirm', 'controller' => 'delete-modal']);
+
+        self::assertStringContainsString('data-delete-modal-target="overlay"', $html);
+        self::assertStringContainsString('data-delete-modal-target="dialog"', $html);
+        self::assertStringContainsString('aria-labelledby="confirm-title"', $html);
+        self::assertStringContainsString('data-state="closed"', $html);
+        self::assertMatchesRegularExpression('/<div hidden /', $html);
+    }
+
+    public function testDropdownMenuStartsClosed(): void
+    {
+        $html = (string) $this->renderTwigComponent('DropdownMenu');
+
+        self::assertStringContainsString('data-controller="dropdown"', $html);
+        self::assertStringContainsString('aria-expanded="false"', $html);
+        self::assertStringContainsString('data-[state=closed]:hidden', $html);
+    }
+
+    public function testStepperMarksCurrentStep(): void
+    {
+        $html = (string) $this->renderTwigComponent('Stepper', ['steps' => ['One', 'Two', 'Three'], 'current' => 2]);
+
+        self::assertSame(1, substr_count($html, 'aria-current="step"'));
+        self::assertStringContainsString('One', $html);
+        self::assertStringContainsString('Three', $html);
+    }
+
+    public function testToastUsesAlertRoleForErrors(): void
+    {
+        $error = (string) $this->renderTwigComponent('Toast', ['type' => 'error'], content: 'Failed');
+        $info = (string) $this->renderTwigComponent('Toast', ['type' => 'info'], content: 'Saved');
+
+        self::assertStringContainsString('role="alert"', $error);
+        self::assertStringNotContainsString('role="alert"', $info);
+        self::assertStringContainsString('data-controller="flash-notification"', $info);
+    }
+
+    public function testNavLinkMarksActivePage(): void
+    {
+        $html = (string) $this->renderTwigComponent('NavLink', ['href' => '/account', 'active' => true], content: 'Account');
+
+        self::assertStringContainsString('href="/account"', $html);
+        self::assertStringContainsString('aria-current="page"', $html);
+    }
+}

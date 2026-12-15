@@ -1,0 +1,6 @@
+{% props invalid = false %}
+{# Caller class lands on the wrapper; every other attribute (id, name, checked, ...) on the input. #}
+<span class="{{ ('relative inline-flex h-6 w-11 shrink-0 items-center ' ~ attributes.render('class'))|tailwind_merge }}">
+    <input type="checkbox" role="switch" class="peer absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-full border border-transparent bg-input transition-colors outline-none checked:bg-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-2 aria-invalid:ring-destructive/40"{% if invalid %} aria-invalid="true"{% endif %} {{ attributes.without('class') }}>
+    <span aria-hidden="true" class="pointer-events-none relative left-0.5 block size-5 rounded-full bg-background shadow-xs transition-transform peer-checked:translate-x-5 peer-disabled:opacity-50 dark:bg-foreground dark:peer-checked:bg-primary-foreground"></span>
+</span>

@@ -1,0 +1,15 @@
+{% props href = null, icon = null, variant = 'default' %}
+{% set variants = {
+    default: 'text-popover-foreground hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent',
+    destructive: 'text-destructive hover:bg-destructive/10 focus-visible:bg-destructive/10',
+} %}
+{% set classes = ('flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0 ' ~ variants[variant] ~ ' ' ~ attributes.render('class'))|tailwind_merge %}
+{% set inner %}
+    {%- if icon %}{{ ux_icon(icon, {'aria-hidden': 'true'}) }}{% endif -%}
+    {%- block content %}{% endblock -%}
+{% endset %}
+{% if href %}
+<a href="{{ href }}" role="menuitem" class="{{ classes }}" {{ attributes.without('class', 'href') }}>{{ inner }}</a>
+{% else %}
+<button type="button" role="menuitem" class="{{ classes }}" {{ attributes.without('class') }}>{{ inner }}</button>
+{% endif %}

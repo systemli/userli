@@ -4,6 +4,13 @@ accessibility:
 info:
   title: Gut zu wissen
 
+dialog:
+  close: Schließen
+
+steps:
+  label: Fortschritt
+  step: Schritt %current%
+
 navbar:
   home: Home
   vouchers: Invites
@@ -61,6 +68,7 @@ index:
   alias-active-random: Aktive zufällige Aliase
 
 form:
+  required: Pflichtfeld
   signin-header: Anmelden
   signin-subtitle: Willkommen zurück zu deinem Konto
   register-header: Konto erstellen

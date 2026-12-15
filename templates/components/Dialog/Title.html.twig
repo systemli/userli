@@ -1,0 +1,5 @@
+{% props id = 'dialog', controller = 'modal', target = false %}
+{# `id` is the Dialog id; renders id="<id>-title". Set target to add data-<controller>-target="title" for dynamic titles. #}
+<h2 id="{{ id }}-title"{% if target %} data-{{ controller }}-target="title"{% endif %} class="{{ ('text-lg leading-none font-semibold ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+</h2>

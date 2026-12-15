@@ -1,0 +1,5 @@
+{% props href = '#', active = false, icon = null %}
+<a href="{{ href }}"{% if active %} aria-current="page"{% endif %} class="{{ ('inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0 ' ~ (active ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground') ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class', 'href') }}>
+    {%- if icon %}{{ ux_icon(icon, {'aria-hidden': 'true'}) }}{% endif -%}
+    {%- block content %}{% endblock -%}
+</a>
