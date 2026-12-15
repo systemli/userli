@@ -1,0 +1,25 @@
+{# Same contract as Admin/_pagination: index_route, total_key, previous_key, next_key, page_key, pagination (PaginatedResult), search, extra_params #}
+{% props index_route = '', total_key = '', previous_key = '', next_key = '', page_key = '', pagination = null, search = '', extra_params = {} %}
+{% set params = {search: search}|merge(extra_params|default({})) %}
+{% if pagination and pagination.totalPages > 1 %}
+    <nav aria-label="{{ 'Pagination'|trans }}" class="{{ ('mt-6 flex items-center justify-between border-t border-border pt-4 ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+        <div class="text-sm text-muted-foreground">
+            {{ total_key|trans({'%count%': pagination.total}) }}
+        </div>
+        <div class="flex items-center gap-2">
+            {% if pagination.page > 1 %}
+                <twig:Button variant="outline" size="sm" href="{{ path(index_route, {page: pagination.page - 1}|merge(params)|filter(v => v)) }}" rel="prev">
+                    {{ ux_icon('heroicons:chevron-left', {class: 'size-4', 'aria-hidden': 'true'}) }}{{ previous_key|trans }}
+                </twig:Button>
+            {% endif %}
+            <span class="px-2 text-sm text-muted-foreground">
+                {{ page_key|trans({'%page%': pagination.page, '%totalPages%': pagination.totalPages}) }}
+            </span>
+            {% if pagination.page < pagination.totalPages %}
+                <twig:Button variant="outline" size="sm" href="{{ path(index_route, {page: pagination.page + 1}|merge(params)|filter(v => v)) }}" rel="next">
+                    {{ next_key|trans }}{{ ux_icon('heroicons:chevron-right', {class: 'size-4', 'aria-hidden': 'true'}) }}
+                </twig:Button>
+            {% endif %}
+        </div>
+    </nav>
+{% endif %}

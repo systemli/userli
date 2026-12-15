@@ -1,0 +1,14 @@
+{% props variant = 'default', icon = null %}
+{% set variants = {
+    default: 'border-border bg-card text-card-foreground',
+    destructive: 'border-destructive/30 bg-destructive/10 text-destructive',
+    warning: 'border-warning/30 bg-warning/10 text-warning',
+    success: 'border-success/30 bg-success/10 text-success',
+    info: 'border-info/30 bg-info/10 text-info',
+} %}
+<div role="{{ variant == 'destructive' ? 'alert' : 'status' }}" class="{{ ('relative flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-sm ' ~ variants[variant] ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- if icon %}{{ ux_icon(icon, {class: 'mt-0.5 size-4 shrink-0', 'aria-hidden': 'true'}) }}{% endif -%}
+    <div class="grid flex-1 gap-1">
+        {%- block content %}{% endblock -%}
+    </div>
+</div>

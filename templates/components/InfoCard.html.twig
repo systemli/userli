@@ -1,0 +1,29 @@
+{# Info card: "Good to know" list with status icons.
+   Props: items = list of {type: 'success'|'warning'|'info', text: html string (sanitized with safe_html)}, title = optional heading (default: info.title). #}
+{% props items = [], title = null %}
+{% set icons = {
+    success: 'heroicons:check-circle-20-solid',
+    warning: 'heroicons:exclamation-triangle-20-solid',
+    info: 'heroicons:information-circle-20-solid',
+} %}
+{% set icon_classes = {
+    success: 'mt-0.5 size-4 shrink-0 text-success',
+    warning: 'mt-0.5 size-4 shrink-0 text-warning',
+    info: 'mt-0.5 size-4 shrink-0 text-muted-foreground',
+} %}
+<twig:Card class="{{ attributes.render('class') }}">
+    <twig:Card:Header>
+        <twig:Card:Title as="h2">{{ title ?? 'info.title'|trans }}</twig:Card:Title>
+    </twig:Card:Header>
+    <twig:Card:Content>
+        <ul class="space-y-3 text-sm [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4">
+            {% for item in items %}
+                {% set type = item.type|default('success') %}
+                <li class="flex items-start gap-2">
+                    {{ ux_icon(icons[type], {class: icon_classes[type], 'aria-hidden': 'true'}) }}
+                    <span>{{ item.text|safe_html }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </twig:Card:Content>
+</twig:Card>

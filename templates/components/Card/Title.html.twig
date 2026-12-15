@@ -1,0 +1,5 @@
+{% props as = 'h3' %}
+{% set tag = as in ['h2', 'h3'] ? as : 'h3' %}
+<{{ tag }} class="{{ ('text-base font-semibold leading-none tracking-tight ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+</{{ tag }}>

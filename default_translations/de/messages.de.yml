@@ -1,6 +1,9 @@
 accessibility:
   skip-to-content: Zum Inhalt springen
 
+info:
+  title: Gut zu wissen
+
 navbar:
   home: Home
   vouchers: Invites
