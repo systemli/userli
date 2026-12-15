@@ -13,6 +13,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
+use SortDirection;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 
@@ -199,7 +200,7 @@ final class UserRepository extends ServiceEntityRepository implements PasswordUp
             ->select('u.id')
             ->andWhere('u.id > :afterUserId')
             ->setParameter('afterUserId', $afterUserId)
-            ->orderBy('u.id', 'ASC')
+            ->orderBy('u.id', SortDirection::Ascending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getSingleColumnResult();
@@ -319,7 +320,7 @@ final class UserRepository extends ServiceEntityRepository implements PasswordUp
     public function findPaginatedByFilters(string $search = '', ?Domain $domain = null, string $deleted = 'active', string $role = '', string $mailCrypt = '', string $twofactor = '', int $limit = 20, int $offset = 0): array
     {
         $qb = $this->createQueryBuilder('u')
-            ->orderBy('u.id', 'DESC')
+            ->orderBy('u.id', SortDirection::Descending)
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 

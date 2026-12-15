@@ -11,6 +11,7 @@ use App\Enum\Roles;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<Alias>
@@ -105,7 +106,7 @@ final class AliasRepository extends ServiceEntityRepository
     public function findPaginatedByFilters(string $search = '', ?Domain $domain = null, string $deleted = 'active', int $limit = 20, int $offset = 0): array
     {
         $qb = $this->createQueryBuilder('a')
-            ->orderBy('a.id', 'DESC')
+            ->orderBy('a.id', SortDirection::Descending)
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 

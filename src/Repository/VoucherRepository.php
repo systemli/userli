@@ -10,6 +10,7 @@ use App\Entity\Voucher;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<Voucher>
@@ -37,7 +38,7 @@ final class VoucherRepository extends ServiceEntityRepository
     public function findPaginatedByFilters(string $search = '', ?Domain $domain = null, string $status = '', int $limit = 20, int $offset = 0): array
     {
         $qb = $this->createQueryBuilder('v')
-            ->orderBy('v.id', 'DESC')
+            ->orderBy('v.id', SortDirection::Descending)
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 

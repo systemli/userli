@@ -10,7 +10,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 final class WebhookEndpointModel
 {
     #[Assert\NotBlank]
-    #[Assert\Url]
+    #[Assert\Url(requireTld: false)]
     #[Assert\Length(max: 2048)]
     private string $url;
 

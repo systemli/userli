@@ -7,6 +7,7 @@ namespace App\Controller\Admin;
 use App\Entity\User;
 use App\Enum\Roles;
 use Doctrine\ORM\EntityManagerInterface;
+use SortDirection;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -35,7 +36,7 @@ final class UserSearchController extends AbstractController
             ->setParameter('query', '%'.$query.'%')
             ->setParameter('deleted', false)
             ->setMaxResults(20)
-            ->orderBy('u.email', 'ASC')
+            ->orderBy('u.email', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
 

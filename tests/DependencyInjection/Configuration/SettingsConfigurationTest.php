@@ -205,7 +205,7 @@ class SettingsConfigurationTest extends TestCase
         ];
 
         $this->expectException(InvalidConfigurationException::class);
-        $this->expectExceptionMessageMatches('/Invalid type for path "settings.test_setting.validation.min_length". Expected "?int", but got "?string"/');
+        $this->expectExceptionMessageMatches('/Invalid type for path "settings.test_setting.validation.min_length". Expected "int" or "null", but got "string"/');
 
         $this->processor->processConfiguration($this->configuration, [$config['settings']]);
     }
