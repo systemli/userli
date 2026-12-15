@@ -71,7 +71,7 @@ Feature: Settings (Users)
     When I am on "/admin/users/create"
 
     Then the response status code should be 200
-    And I should see "Create new User"
+    And I should see "Create user"
 
   @settings-users
   Scenario: Admin can create a user
@@ -102,7 +102,7 @@ Feature: Settings (Users)
     And I press "Create"
 
     Then the response status code should be 422
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
 
   @settings-users
   Scenario: Admin can create a user with a complex password
@@ -150,7 +150,7 @@ Feature: Settings (Users)
     When I am on "/admin/users/edit/__user_id__"
 
     Then the response status code should be 200
-    And I should see "Edit User"
+    And I should see "Edit user"
 
   @settings-users
   Scenario: Admin can edit user roles
@@ -273,10 +273,10 @@ Feature: Settings (Users)
     And I should see "Status"
     And I should see "2FA"
     And I should see "MailCrypt"
-    And I should see "Related Data"
+    And I should see "Related data"
     And I should see "Aliases"
-    And I should see "Invite Codes"
-    And I should see "OpenPGP Keys"
+    And I should see "Invite codes"
+    And I should see "OpenPGP keys"
 
   @settings-users
   Scenario: Show page displays password compromised warning
@@ -379,7 +379,7 @@ Feature: Settings (Users)
 
     Then the response status code should be 200
     And I should see "deleted@example.org"
-    And I should see "Restore User"
+    And I should see "Restore user"
 
   @settings-users
   Scenario: Restore form returns 404 for active user

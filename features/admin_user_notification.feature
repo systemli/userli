@@ -16,7 +16,7 @@ Feature: Settings - User Notifications
     And I am on "/admin/user-notifications/"
 
     Then the response status code should be 200
-    And I should see "User Notifications"
+    And I should see "User notifications"
 
   @user-notifications
   Scenario: Users can not list user notifications

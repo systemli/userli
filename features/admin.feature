@@ -28,7 +28,7 @@ Feature: Admin
     And I should see "Users"
     And I should see "Aliases"
     And I should see "Domains"
-    And I should see "OpenPGP Keys"
+    And I should see "OpenPGP keys"
     And I should see "Invite codes redeemed"
     And I should see "Invite codes unredeemed"
 
@@ -40,7 +40,7 @@ Feature: Admin
     And I should see "Dashboard"
     And I should see "Users"
     And I should see "Aliases"
-    And I should see "OpenPGP Keys"
+    And I should see "OpenPGP keys"
     And I should not see "Domains"
     And I should not see "Invite codes redeemed"
     And I should not see "Invite codes unredeemed"

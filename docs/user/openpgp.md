@@ -17,7 +17,7 @@ automatically when someone writes to you.
 
 ## Publish a key
 
-1. Go to **Account settings → OpenPGP Keys**.
+1. Go to **Account settings → OpenPGP keys**.
 2. Find the address – your own address or one of your custom aliases – and
    click **Upload**.
 3. Either choose your key file (up to 4 MB) or paste the key as text (it starts

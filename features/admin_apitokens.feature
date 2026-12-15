@@ -30,7 +30,7 @@ Feature: Settings (API Tokens)
   Scenario: Admin user can create a new API token
     Given I am authenticated as "louis@example.org"
     When I am on "/admin/api/create"
-    Then I should see "New API Token"
+    Then I should see "New API token"
 
     When I fill in "My new Token" for "api_token_name"
     And I check "keycloak"
@@ -38,7 +38,7 @@ Feature: Settings (API Tokens)
     And I check "postfix"
     And I press "Create"
 
-    Then I should see "New API token created"
+    Then I should see "API token created"
 
   @javascript @apitokens @delete-modal
   Scenario: Delete API token via confirmation modal

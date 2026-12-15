@@ -16,7 +16,7 @@ The sidebar groups all pages:
 
 | Group             | Pages                                                        | Admin | Domain admin |
 |-------------------|--------------------------------------------------------------|:-----:|:------------:|
-| **Management**    | Dashboard, [Users](users.md), [Aliases](aliases.md), [Invite Codes](invite-codes.md), App Passwords, Security Keys, OpenPGP Keys | ✓ | ✓ (own domain) |
+| **Management**    | Dashboard, [Users](users.md), [Aliases](aliases.md), [Invite codes](invite-codes.md), App passwords, Security keys, OpenPGP keys | ✓ | ✓ (own domain) |
 |                   | Domain settings ([own domain](domains.md#domain-admins))     |       | ✓            |
 | **Configuration** | [Domains](domains.md), [Reserved Names](reserved-names.md), [Notifications](notifications.md) | ✓ |  |
 | **System**        | [Settings](settings.md), [API Tokens](api-tokens.md), [Webhooks](webhooks.md), [Maintenance](maintenance.md) | ✓ |  |
@@ -36,7 +36,7 @@ numbers for their own domain.
 
 ## OpenPGP keys
 
-**Management → OpenPGP Keys** is a read-only list of all keys that users have
+**Management → OpenPGP keys** is a read-only list of all keys that users have
 published in the [Web Key Directory](../operations/wkd.md). Use the search to
 find keys by email address or domain. Users manage their keys themselves, see
 [OpenPGP keys](../user/openpgp.md) in the User Guide.
@@ -45,7 +45,7 @@ find keys by email address or domain. Users manage their keys themselves, see
 
 ## App passwords
 
-**Management → App Passwords** is a read-only list of the app passwords users
+**Management → App passwords** is a read-only list of the app passwords users
 have generated, with name and last use (rounded to the start of the week, like
 the last login of users). Use the search to find them by
 email address or domain. Users manage their app passwords themselves, see
@@ -55,7 +55,7 @@ email address or domain. Users manage their app passwords themselves, see
 
 ## Security keys
 
-**Management → Security Keys** is a read-only list of the security keys users
+**Management → Security keys** is a read-only list of the security keys users
 have added as second factor, with name, creation date and last use. Use the
 search to find them by email address or domain. Users manage their security
 keys themselves, see [Add a security key](../user/security.md#add-a-security-key)

@@ -28,7 +28,7 @@ invalid."* or *"The invite code has already been used."* If you see the page
 
 ![Registration form](../assets/images/register.png){class="screenshot"}
 
-**Your preferred e-mail address**
+**Your preferred email address**
 : Enter only the part before the `@`. The domain is fixed by the invite code.
 
     * Use 3 to 32 characters.

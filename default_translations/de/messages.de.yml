@@ -35,8 +35,8 @@ start:
     gib ihn unten ein.
   registration-button: Konto anlegen
   account-settings: Konto-Einstellungen
-  account-settings-desc: Verwalte dein Konto
-  aliases: Alias-Adressen
+  account-settings-desc: Verwalte dein Passwort, deine Sicherheit und den Zugriff für Mail-Apps.
+  aliases: Aliase
   aliases-desc: Verschleiere deine Identität
   vouchers: Einladungscodes
   vouchers-desc: Lade Freund:innen ein
@@ -51,11 +51,11 @@ index:
   voucher-limit: Du hast keine Einladungscodes mehr verfügbar.
   voucher-disable: Du bekommst am %date% Uhr %limit% Einladungscodes gutgeschrieben. Dies dient der Vermeidung von Massenregistrierungen und Spam.
   voucher-waiting-title: Wartezeit für neue Einladungscodes
-  voucher-empty-title: Noch keine Einladungscodes erstellt
+  voucher-empty-title: Keine Einladungscodes vorhanden
   voucher-empty-multiplier: Erstelle einen neuen Einladungscode um Freund:innen einzuladen.
   voucher-limit-title: Einladungscode-Limit erreicht
   voucher-domain-disabled-title: Einladungen deaktiviert
-  voucher-domain-disabled: Einladungen sind für deine Domain derzeit nicht verfügbar.
+  voucher-domain-disabled: Einladungen sind für deine Domain deaktiviert.
   alias-subtitle: Verwalte deine E-Mail-Aliase
   alias-limit: Du hast das Limit von %alias_limit% erlaubten %alias_type% Alias-Adressen erreicht.
   alias-limit-reached: Limit erreicht
@@ -70,7 +70,7 @@ index:
 form:
   required: Pflichtfeld
   signin-header: Anmelden
-  signin-subtitle: Willkommen zurück zu deinem Konto
+  signin-subtitle: Willkommen zurück
   register-header: Konto erstellen
   email: E-Mail
   email-help: Gib deine E-Mail-Adresse ein
@@ -111,7 +111,7 @@ form:
   twofactor-login-placeholder: 6-stelliger Code
   twofactor-login-auth-code: Authentifizierungs-Code
   twofactor-backup-code-confirm: Backup-Codes sicher abgelegt
-  twofactor-login-desc: Öffne deine Zwei-Faktor (TOTP) App für den Code.
+  twofactor-login-desc: Gib den Code aus deiner Authenticator-App (TOTP) ein.
   twofactor-login-cancel: Login abbrechen
   twofactor-disable: Zwei-Faktor-Authentifizierung deaktivieren
   twofactor-login-help: Deine Zwei-Faktor-Authentifikator-App generiert einen 6-stelligen Code, den du hier eingeben musst.
@@ -137,7 +137,7 @@ account:
   password:
     title: Passwort
     desc: Aktualisiere dein Passwort
-    subtitle: Aktualisiere dein Passwort
+    subtitle: Wähle ein neues Passwort für dein Konto.
     help: >
       <strong>Passwortrichtlinie:</strong> Mindestens 12 Zeichen.
       Passwörter werden anhand einer <a href="https://haveibeenpwned.com/Passwords">Datenbank
@@ -159,15 +159,15 @@ account:
     enable-lead: Scanne das Bild mit deiner Zwei-Faktor-App.
     enable-title: 2FA aktivieren
     enable-description: Die Zwei-Faktor-Authentifizierung ist derzeit nicht aktiv. Wir empfehlen dir, sie zu aktivieren, um die Sicherheit deines Kontos deutlich zu erhöhen.
-    disable-title: 2FA ist aktiv
+    disable-title: 2FA deaktivieren
     disable-description: Die Zwei-Faktor-Authentifizierung ist derzeit aktiv und schützt dein Konto. Falls du sie deaktivieren möchtest, kannst du das unten tun.
     disable-button: Deaktivieren
     setup-button: Einrichten
-    qr-code-lead: QR-Code
-    qr-code-description: Scanne den QR-Code mit deiner Zwei-Faktor-Authentifizierungs-App.
+    qr-code-lead: QR-Code scannen
+    qr-code-description: Scanne den Code mit deiner Authenticator-App und gib dann den angezeigten Code ein, um die Einrichtung abzuschließen.
     qr-code-alt: QR-Code für die Zwei-Faktor-Authentifizierungs-Einrichtung. Falls du ihn nicht scannen kannst, nutze den Setup-Schlüssel unten.
-    backup-ack-lead: Backup-Codes
-    backup-ack-description: Backup-Codes für die Zwei-Faktor-Authentifizierung. Kopiere und speichere sie an einem sicheren Ort.
+    backup-ack-lead: Speichere deine Backup-Codes
+    backup-ack-description: Mit diesen Codes kannst du dich anmelden, wenn du keinen Zugriff auf deine Authenticator-App mehr hast. Jeder Code funktioniert nur einmal. Kopiere und speichere sie an einem sicheren Ort.
     setup-key: Setup Schlüssel
     setup-key-description: Gib den Schlüssel manuell in deine Authentifizierungs-App ein, wenn du den QR-Code nicht scannen kannst
     info-title: Warum Zwei-Faktor-Authentifizierung?
@@ -262,8 +262,9 @@ recovery:
   header: Konto wiederherstellen
   lead: Passwort zurücksetzen mit Hilfe des Wiederherstellungscodes
   cancel: Abbrechen
-  reset-lead: Du kannst nun dein Passwort zurücksetzen
+  reset-lead: Wähle ein neues Passwort für dein Konto.
   token-lead: Neuer Wiederherstellungscode
+  token-description: Dein Passwort wurde geändert. Speichere jetzt deinen neuen Wiederherstellungscode. Du brauchst ihn, falls du dein Passwort noch einmal vergisst.
   information-extra: Dabei werden die Zwei-Faktor-Authentifizierung ausgeschaltet und alle App-Passwörter gelöscht.
 navbar_right:
   login: Anmelden
@@ -312,7 +313,7 @@ welcome:
       zu %project_name% einladen.
   custom-bottom: ""
 closed:
-  headline: Registrierung deaktiviert
+  headline: Registrierung geschlossen
   lead: Die Registrierung neuer Konten ist derzeit nicht möglich.
   text: >
     Derzeit können keine neuen Konten erstellt werden.
@@ -542,17 +543,17 @@ alias:
   delete: Alias löschen
 init.title: Erstellen der Erstkonfiguration
 init_domain:
-  lead: Vielen Dank fürs installieren von Userli. Derzeit sind keine Domänen oder Konten vorhanden.
-  text: Bitte wähle Deine primäre Domäne aus, die Userli behandeln soll.
+  lead: Vielen Dank fürs Installieren von Userli. Derzeit sind keine Domains oder Konten vorhanden.
+  text: Bitte wähle deine primäre Domain aus, die Userli verwalten soll.
   form:
     name:
       label: Primäre E-Mail-Domäne
       help: Der Teil nach dem „@" in den E-Mail-Adressen deiner Nutzer:innen.
 init_user:
-  lead: Primäre Domäne wurde erstellt.
+  lead: Die primäre Domain wurde erstellt.
   text: >
     E-Mail-Standards erfordern, dass das Konto postmaster@%domain% vorhanden ist.
-    Wähle ein Kennwort für dieses erste Administrator-Konto aus und melde dich anschließend an.
+    Wähle ein Passwort für dieses erste Administrator-Konto aus und melde dich anschließend an.
   account: Administrator-Konto
   account-help: Mit dieser Adresse und dem folgenden Passwort meldest du dich an.
 init_settings:
@@ -585,7 +586,7 @@ openpgp:
   upload-modal-title: Schlüssel hochladen
   upload-for: "für"
 
-index.alias-motivation: Erstelle personalisierte E-Mail-Aliasse, um deinen Posteingang besser zu organisieren und deine Privatsphäre zu schützen.
+index.alias-motivation: Erstelle personalisierte E-Mail-Aliase, um deinen Posteingang besser zu organisieren und deine Privatsphäre zu schützen.
 
 custom-aliases.title: Benutzerdefinierte Aliasse
 custom-aliases.subtitle: Bis zu %alias_limit_custom% eigene Aliasse erstellen
@@ -613,7 +614,7 @@ admin:
     save: Einstellungen speichern
     sections: Einstellungsbereiche
     category:
-      app: Anwendungseinstellungen
+      app: Allgemein
       project: Projekteinstellungen
       email: E-Mail Einstellungen
       mail_crypt: Postfachverschlüsselung
@@ -718,7 +719,7 @@ admin:
       system: System
   dashboard:
     title: Dashboard
-    description: Überblick über dein System auf einen Blick
+    description: Behalte dein System auf einen Blick im Griff
     stats:
       users: Benutzer:innen
       recent_users: Neue Konten (7 Tage)
@@ -767,18 +768,18 @@ admin:
     title: API Tokens
     table:
       title: API Tokens
-      description: Liste der vorhandenen API Tokens
-      empty-title: Keine API Tokens vorhanden
+      description: Verwalte deine vorhandenen API-Tokens
+      empty-title: Keine API-Tokens vorhanden
       empty-description: Erstelle einen API-Token, um den Zugriff für Integrationen (Dovecot, KeyCloak, ...) zu ermöglichen.
       scopes: Berechtigungen
       last-used: Zuletzt verwendet
       never-used: Nie verwendet
       delete: Löschen
     create:
-      title: Neuen API Token erstellen
+      title: API-Token erstellen
       button: Neuen API Token erstellen
       form:
-        title: API Token erstellen
+        title: Neuer API-Token
         description: Gib einen Namen und Umfang für den neuen API-Token an
         name:
           label: Name
@@ -790,7 +791,8 @@ admin:
         cancel: Abbrechen
         submit: Erstellen
     created:
-      title: Neuer API-Token erstellt. Bitte kopieren und sicher speichern. Dieser Token wird nicht nochmal angezeigt!
+      title: API-Token erstellt
+      description: Kopiere ihn jetzt und speichere ihn sicher. Dieser Token wird nicht noch einmal angezeigt.
     delete:
       confirm: Möchtest du diesen API-Token wirklich löschen?
       success: API-Token erfolgreich gelöscht.
@@ -801,8 +803,8 @@ admin:
     all_domains: Alle Domains
     table:
       title: Webhooks
-      description: Liste deiner vorhandenen Webhooks
-      empty-title: Noch keine Webhooks vorhanden
+      description: Verwalte deine vorhandenen Webhooks
+      empty-title: Keine Webhooks vorhanden
       empty-description: Erstelle einen Webhook um Echtzeit-Benachrichtigungen über Systemereignisse zu erhalten.
       url: URL
       events: Ereignisse
@@ -825,7 +827,7 @@ admin:
       back: Zurück zu Webhooks
     form:
       title:
-        create: Neuen Webhook erstellen
+        create: Webhook erstellen
         edit: Webhook bearbeiten
       description:
         create: Gib URL, Secret und die Ereignisse an, die du empfangen möchtest.
@@ -852,7 +854,7 @@ admin:
     deliveries:
       title: Zustellungen
       heading: Zustellungen
-      subtitle: Kürzliche Webhook-Zustellungen
+      subtitle: Prüfe die letzten Webhook-Zustellungen
       filter:
         label: Status
         event: Ereignis
@@ -877,14 +879,14 @@ admin:
         queued: Zustellung zur erneuten Ausführung eingeplant.
       detail:
         action: Details
-      empty: Noch keine Zustellungen
+      empty: Keine Zustellungen
     delivery:
       actions:
         back: Zurück zu Zustellungen
       title: Zustellung %id%
       heading: Zustellung %id%
-      subtitle: Detaillierte Informationen zu dieser Webhook-Übermittlung
-      meta: Meta
+      subtitle: Zeige detaillierte Informationen zu dieser Webhook-Zustellung an
+      meta: Details
       event: Ereignis
       status: Status
       attempt: Versuch
@@ -999,10 +1001,11 @@ admin:
       delete: Löschen
     form:
       title:
-        create: Neuen Alias erstellen
+        create: Alias erstellen
         edit: Alias bearbeiten
       description:
         create: Gib die Quell-E-Mail-Adresse, optional eine:n Benutzer:in und ein Ziel für den Alias an.
+        edit: Aktualisiere Quelle, Benutzer:in und Ziel dieses Alias.
       source:
         label: Quelle
         help:
@@ -1118,7 +1121,7 @@ admin:
         create: Erstellen
     edit:
       heading: Domain bearbeiten
-      description: Einladungseinstellungen für diese Domain konfigurieren.
+      description: Konfiguriere die Einladungseinstellungen für diese Domain.
       submit: Speichern
       success: Domain-Einstellungen wurden erfolgreich gespeichert.
     search:
@@ -1220,7 +1223,7 @@ admin:
           label: Passwort bestätigen
         submit: Wiederherstellen
     show:
-      description: Kontodetails und Statistiken
+      description: Details und Statistiken zu dieser:diesem Benutzer:in
       back: Zurück zu Benutzer:innen
       back_to_user: Zurück zur:zum Benutzer:in
       roles: Rollen
@@ -1262,9 +1265,10 @@ admin:
     form:
       title:
         edit: Benutzer:in bearbeiten
-        create: Neue:n Benutzer:in erstellen
+        create: Benutzer:in erstellen
       description:
         create: Gib E-Mail-Adresse, Passwort und Rollen für das neue Konto an.
+        edit: Aktualisiere E-Mail-Adresse, Passwort und Rollen dieser:dieses Benutzer:in.
       email:
         label: E-Mail
         help:
@@ -1360,7 +1364,7 @@ admin:
   user-notification:
     title: Benachrichtigungen
     heading: Benachrichtigungen
-    description: Benachrichtigungsprotokolle anzeigen
+    description: Sieh dir die an Benutzer:innen gesendeten Benachrichtigungen an
     filter:
       type: Typ
       all: Alle
@@ -1381,7 +1385,7 @@ admin:
   openpgp-key:
     title: OpenPGP-Schlüssel
     heading: OpenPGP-Schlüssel
-    description: Veröffentlichte OpenPGP-Schlüssel anzeigen
+    description: Sieh dir die veröffentlichten OpenPGP-Schlüssel an
     search:
       placeholder: Nach E-Mail suchen...
       submit: Suchen
@@ -1402,7 +1406,7 @@ admin:
   app-password:
     title: App-Passwörter
     heading: App-Passwörter
-    description: Von Benutzer:innen generierte App-Passwörter anzeigen
+    description: Sieh dir die von Benutzer:innen erzeugten App-Passwörter an
     search:
       placeholder: Nach E-Mail suchen...
       submit: Suchen
