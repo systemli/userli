@@ -4,6 +4,99 @@
 /* Dark Mode Configuration - Uses system preference by default */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ==========================================================================
+   Design tokens
+   Semantic colors for the design system. They map onto the palette the
+   templates use today (gray + blue), so adopting them does not change the
+   look. Components use semantic utilities (bg-background, bg-card,
+   text-muted-foreground, border-border, bg-primary, ...); dark mode only
+   redefines the variables, so those utilities need no `dark:` variants.
+   ========================================================================== */
+:root {
+  --background: var(--color-gray-50);
+  --foreground: var(--color-gray-900);
+  --card: var(--color-white);
+  --card-foreground: var(--color-gray-900);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-gray-900);
+  --primary: var(--color-blue-600);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-gray-100);
+  --secondary-foreground: var(--color-gray-900);
+  --muted: var(--color-gray-100);
+  --muted-foreground: var(--color-gray-500);
+  --accent: var(--color-gray-100);
+  --accent-foreground: var(--color-gray-900);
+  --destructive: var(--color-red-600);
+  --destructive-foreground: var(--color-white);
+  --success: var(--color-green-600);
+  --success-foreground: var(--color-white);
+  --warning: var(--color-yellow-500);
+  --warning-foreground: var(--color-gray-900);
+  --info: var(--color-blue-600);
+  --info-foreground: var(--color-white);
+  --border: var(--color-gray-200);
+  --input: var(--color-gray-300);
+  --ring: var(--color-blue-500);
+}
+
+.dark {
+  --background: var(--color-gray-900);
+  --foreground: var(--color-gray-100);
+  --card: var(--color-gray-800);
+  --card-foreground: var(--color-gray-100);
+  --popover: var(--color-gray-800);
+  --popover-foreground: var(--color-gray-100);
+  --primary: var(--color-blue-500);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-gray-700);
+  --secondary-foreground: var(--color-gray-100);
+  --muted: var(--color-gray-700);
+  --muted-foreground: var(--color-gray-400);
+  --accent: var(--color-gray-700);
+  --accent-foreground: var(--color-gray-100);
+  --destructive: var(--color-red-500);
+  --destructive-foreground: var(--color-white);
+  --success: var(--color-green-500);
+  --success-foreground: var(--color-gray-900);
+  --warning: var(--color-yellow-400);
+  --warning-foreground: var(--color-gray-900);
+  --info: var(--color-blue-400);
+  --info-foreground: var(--color-gray-900);
+  --border: var(--color-gray-700);
+  --input: var(--color-gray-600);
+  --ring: var(--color-blue-400);
+}
+
+/* Exposes the tokens above as Tailwind utilities (bg-primary, text-muted-foreground, ...) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
 /* Browser Autofill Styles - Override default browser autofill background */
 :root {
   color-scheme: light dark;
