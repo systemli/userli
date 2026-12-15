@@ -377,6 +377,9 @@ flashes:
   app-password-deletion-successful: The app password was deleted.
   webauthn-creation-successful: The security key was added.
   webauthn-deletion-successful: The security key was removed.
+  totp-creation-successful: The authenticator app was set up.
+  totp-deletion-successful: The authenticator app was removed.
+  csrf-token-invalid: The security token is invalid or has expired. Please try again.
   app-password-deletion-failed: The app password could not be deleted.
   alias-deletion-failed: Your alias address could not be deleted. Please try again.
   recovery-token-invalid: The e-mail address or recovery token is not correct. Please check both and try again.

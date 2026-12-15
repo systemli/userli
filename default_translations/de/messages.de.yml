@@ -375,6 +375,9 @@ flashes:
   app-password-deletion-successful: Das App-Passwort wurde gelöscht.
   webauthn-creation-successful: Der Sicherheitsschlüssel wurde hinzugefügt.
   webauthn-deletion-successful: Der Sicherheitsschlüssel wurde entfernt.
+  totp-creation-successful: Die Authenticator-App wurde eingerichtet.
+  totp-deletion-successful: Die Authenticator-App wurde entfernt.
+  csrf-token-invalid: Das Sicherheitstoken ist ungültig oder abgelaufen. Bitte versuche es erneut.
   app-password-deletion-failed: Das App-Passwort konnte nicht gelöscht werden.
   alias-deletion-failed: Deine Alias-Adresse konnte nicht gelöscht werden. Bitte versuche es erneut.
   recovery-token-invalid: Die E-Mail-Adresse oder der Wiederherstellungscode ist nicht korrekt. Bitte prüfe beides und versuche es erneut.
