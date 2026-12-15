@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use SortDirection;
 use App\Entity\Domain;
 use App\Entity\OpenPgpKey;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<OpenPgpKey>
