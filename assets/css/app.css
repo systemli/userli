@@ -14,7 +14,7 @@
 
    Theming: operators can override these variables (plus --radius,
    --font-sans and --font-mono) in a stylesheet configured with
-   APP_THEME_STYLESHEET, loaded after this file. See docs/operations/theming.md.
+   APP_THEME_STYLESHEET, loaded after this file. See docs/operations/customization.md.
    ========================================================================== */
 :root {
   --background: var(--color-gray-50);
