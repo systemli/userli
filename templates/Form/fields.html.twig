@@ -1,8 +1,25 @@
+{#
+    Form theme on the Twig components (templates/components/).
+
+    The controls render through <twig:Input>, <twig:Select>, <twig:Textarea>,
+    <twig:Checkbox>, <twig:Label>, <twig:FormHelp> and <twig:Button>. Text
+    fields use the components' "lg" size, which is the form field look.
+    Classes passed by a template win over the theme's (tailwind_merge).
+
+    Rows connect help and error texts to their control via aria-describedby
+    and mark invalid controls with aria-invalid.
+#}
+
+
+{# ------------------------------------------------------------------ #}
+{# Errors and help                                                      #}
+{# ------------------------------------------------------------------ #}
+
 {% block form_errors %}
     {% if errors|length > 0 %}
         <div id="{{ id }}_errors" class="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg p-4 mt-2 mb-4" role="alert">
             <div class="flex">
-                {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-red-400 dark:text-red-500 mt-0.5 mr-3 flex-shrink-0'}) }}
+                {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-red-400 dark:text-red-500 mt-0.5 mr-3 flex-shrink-0', 'aria-hidden': 'true'}) }}
                 <div class="text-sm text-red-800 dark:text-red-200">
                     {% for error in errors %}
                         <p{% if not loop.last %} class="mb-1"{% endif %}>{{ error.message }}</p>
@@ -13,20 +30,38 @@
     {% endif %}
 {% endblock form_errors %}
 
+{% block form_help %}
+    {% if help is not empty %}
+        <twig:FormHelp id="{{ id }}_help" class="mt-1 text-xs">{{ help|trans(help_translation_parameters|default({}), translation_domain) }}</twig:FormHelp>
+    {% endif %}
+{% endblock form_help %}
+
+{# ------------------------------------------------------------------ #}
+{# Rows                                                                #}
+{# ------------------------------------------------------------------ #}
+
 {% block form_row %}
+    {#- Link the control to its help and errors (block() cannot return variables, hence inline) -#}
+    {%- set describedby = [attr['aria-describedby']|default(''), help is not empty ? id ~ '_help' : '', errors|length > 0 ? id ~ '_errors' : '']|filter(v => v is not empty) -%}
+    {%- set row_aria = describedby is not empty ? {'aria-describedby': describedby|join(' ')} : {} -%}
+    {%- if errors|length > 0 and not compound %}{% set row_aria = row_aria|merge({'aria-invalid': 'true'}) %}{% endif -%}
     <div class="mb-6">
         {{ form_label(form) }}
-        {{ form_widget(form) }}
+        {{ form_widget(form, row_aria is not empty and not compound ? {attr: attr|merge(row_aria)} : {}) }}
         {{ form_help(form) }}
         {{ form_errors(form) }}
     </div>
 {% endblock form_row %}
 
 {% block checkbox_row %}
+    {#- Link the control to its help and errors (block() cannot return variables, hence inline) -#}
+    {%- set describedby = [attr['aria-describedby']|default(''), help is not empty ? id ~ '_help' : '', errors|length > 0 ? id ~ '_errors' : '']|filter(v => v is not empty) -%}
+    {%- set row_aria = describedby is not empty ? {'aria-describedby': describedby|join(' ')} : {} -%}
+    {%- if errors|length > 0 and not compound %}{% set row_aria = row_aria|merge({'aria-invalid': 'true'}) %}{% endif -%}
     <div>
         <div class="flex items-center">
-            {{ form_widget(form) }}
-            {{ form_label(form, null, {'label_attr': {'class': 'ml-2 block text-sm text-gray-700 dark:text-gray-300 cursor-pointer', 'for': id}}) }}
+            {{ form_widget(form, row_aria is not empty ? {attr: attr|merge(row_aria)} : {}) }}
+            {{ form_label(form, null, {'label_attr': {'class': 'ml-2 cursor-pointer', 'for': id}}) }}
             {{ form_errors(form) }}
         </div>
         {{ form_help(form) }}
@@ -39,20 +74,12 @@
     </div>
 {% endblock button_row %}
 
-{% block form_help %}
-    {% if help is not empty %}
-        <p id="{{ id }}_help" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-            {{ help|trans({}, translation_domain) }}
-        </p>
-    {% endif %}
-{% endblock form_help %}
-
 {% block form_label %}
     {% if label is not same as(false) %}
+        {% set label_attrs = label_attr|filter((v, k) => k != 'class') %}
         {% if not compound %}
-            {% set label_attr = label_attr|merge({'for': id}) %}
+            {% set label_attrs = label_attrs|merge({for: id}) %}
         {% endif %}
-        {% set label_attr = label_attr|merge({'class': (label_attr.class|default('') ~ ' block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2')|trim}) %}
         {% if label is empty %}
             {%- if label_format is not empty -%}
                 {% set label = label_format|replace({'%name%': name, '%id%': id}) %}
@@ -60,70 +87,59 @@
                 {% set label = name|humanize %}
             {%- endif -%}
         {% endif %}
-        <label{% if label_attr %} {% set attr = label_attr %}{% for attrname, attrvalue in attr %} {{ attrname }}="{{ attrvalue }}"{% endfor %}{% endif %}>
-            {{ label|trans({}, translation_domain) }}
-        </label>
+        <twig:Label class="{{ ('block mb-2 leading-5 text-gray-700 dark:text-gray-300 ' ~ label_attr.class|default(''))|trim }}" {{ ...label_attrs }}>{{ label|trans(label_translation_parameters|default({}), translation_domain) }}</twig:Label>
     {% endif %}
 {% endblock form_label %}
 
+{# ------------------------------------------------------------------ #}
+{# Widgets                                                             #}
+{# ------------------------------------------------------------------ #}
+
 {% block form_widget_simple %}
     {% set type = type|default('text') %}
-    {% set suffix = attr.suffix|default('') %}
-
-    {% if suffix is not empty %}
-        {# Input with suffix #}
-        <div class="w-full flex rounded-md shadow-sm focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-blue-400 focus-within:ring-offset-2 dark:focus-within:ring-offset-gray-800 transition-colors">
-            <input type="{{ type }}"
-                   id="{{ id }}"
-                   name="{{ full_name }}"
-                   class="flex-1 min-w-0 px-3 py-3 border border-gray-300 dark:border-gray-600 rounded-l-md border-r-0 focus:outline-none focus:ring-0 focus:border-gray-300 dark:focus:border-gray-600 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
-                   {% if value is not empty %}value="{{ value }}"{% endif %}
-                   {% if required %}required{% endif %}
-                   {% if disabled %}disabled{% endif %} />
-            <span class="inline-flex items-center px-3 py-3 border-t border-b border-r border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-600 text-gray-500 dark:text-gray-300 text-sm rounded-r-md whitespace-nowrap">
-                {{ suffix }}
-            </span>
-        </div>
+    {% if type == 'hidden' %}
+        <input type="hidden" {{ block('widget_attributes') }}{% if value is not empty %} value="{{ value }}"{% endif %} />
+    {% elseif type == 'file' %}
+        {# Native file input: <twig:Input> restyles the browser's file button #}
+        {% set attr = attr|merge({class: (attr.class|default('') ~ ' w-full px-4 py-3 border border-input rounded-lg bg-card dark:bg-muted text-foreground transition-colors duration-200 focus:ring-2 focus:ring-ring focus:border-ring')|trim}) %}
+        <input type="file" {{ block('widget_attributes') }} />
     {% else %}
-        {# Normal input without suffix #}
-        {% set attr = attr|merge({
-            'class': (attr.class|default('') ~ ' w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 transition-colors duration-200 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500')|trim
-        }) %}
-        <input type="{{ type }}" {{ block('widget_attributes') }} {% if value is not empty %}value="{{ value }}" {% endif %}/>
+        {% set control_attrs = form_control_attributes(value is not empty ? {value: value} : {}) %}
+        {% set suffix = attr.suffix|default('') %}
+        {% if suffix is not empty %}
+            <div class="w-full flex rounded-md shadow-sm focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-card transition-colors">
+                <twig:Input :type="type" size="lg" class="flex-1 rounded-l-md rounded-r-none border-r-0 px-3 py-3 text-sm shadow-none bg-card dark:bg-muted text-foreground focus-visible:ring-0 focus-visible:border-input" {{ ...control_attrs }} />
+                <span class="inline-flex items-center px-3 py-3 border-t border-b border-r border-input bg-gray-50 dark:bg-gray-600 text-gray-500 dark:text-gray-300 text-sm rounded-r-md whitespace-nowrap">
+                    {{ suffix }}
+                </span>
+            </div>
+        {% else %}
+            <twig:Input :type="type" size="lg" class="{{ attr.class|default('') }}" {{ ...control_attrs }} />
+        {% endif %}
     {% endif %}
 {% endblock form_widget_simple %}
 
 {% block password_widget %}
     {% set type = type|default('password') %}
-    {% set attr = attr|merge({
-        'class': (attr.class|default('') ~ ' w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 transition-colors duration-200 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500')|trim
-    }) %}
-    <input type="{{ type }}" {{ block('widget_attributes') }} {% if value is not empty %}value="{{ value }}" {% endif %}/>
+    {{ block('form_widget_simple') }}
 {% endblock password_widget %}
 
 {% block email_widget %}
     {% set type = type|default('email') %}
-    {% set attr = attr|merge({
-        'class': (attr.class|default('') ~ ' w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 transition-colors duration-200 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500')|trim
-    }) %}
-    <input type="{{ type }}" {{ block('widget_attributes') }} {% if value is not empty %}value="{{ value }}" {% endif %}/>
+    {{ block('form_widget_simple') }}
 {% endblock email_widget %}
 
 {% block textarea_widget %}
-    {% set attr = attr|merge({
-        'class': (attr.class|default('') ~ ' w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 transition-colors duration-200 resize-y bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500')|trim
-    }) %}
-    <textarea {{ block('widget_attributes') }}>{{ value }}</textarea>
+    {% set control_attrs = form_control_attributes() %}
+    <twig:Textarea :value="value" size="lg" class="resize-y {{ attr.class|default('') }}" {{ ...control_attrs }} />
 {% endblock textarea_widget %}
 
 {% block choice_widget_collapsed %}
-    {% set attr = attr|merge({
-        'class': (attr.class|default('') ~ ' w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 transition-colors duration-200 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100')|trim
-    }) %}
     {%- if required and placeholder is none and not placeholder_in_choices and not multiple and (attr.size is not defined or attr.size <= 1) -%}
         {% set required = false %}
     {%- endif -%}
-    <select {{ block('widget_attributes') }}{% if multiple %} multiple="multiple"{% endif %}>
+    {% set control_attrs = form_control_attributes(multiple ? {multiple: true} : {}) %}
+    {% set options_html %}
         {%- if placeholder is not none -%}
             <option value=""{% if placeholder_attr|default({}) %}{% with {attr: placeholder_attr} %}{{ block('attributes') }}{% endwith %}{% endif %}{% if required and value is empty %} selected="selected"{% endif %}>{{ placeholder != '' ? (translation_domain is same as(false) ? placeholder : placeholder|trans({}, translation_domain)) }}</option>
         {%- endif -%}
@@ -142,42 +158,32 @@
         {%- set options = choices -%}
         {%- set render_preferred_choices = false -%}
         {{- block('choice_widget_options') -}}
-    </select>
+    {% endset %}
+    <twig:Select size="lg" class="{{ attr.class|default('') }}" {{ ...control_attrs }}>{{ options_html }}</twig:Select>
 {% endblock choice_widget_collapsed %}
 
 {% block checkbox_widget %}
-    {% set attr = attr|merge({
-        'class': (attr.class|default('') ~ ' custom-checkbox')|trim
-    }) %}
-    <input type="checkbox" {{ block('widget_attributes') }}{% if value is defined %} value="{{ value }}"{% endif %}{% if checked %} checked="checked"{% endif %} />
+    {% set control_attrs = form_control_attributes({value: value ?? null, checked: checked})|filter(v => v is not null and v is not same as(false)) %}
+    <twig:Checkbox class="{{ attr.class|default('') }} rounded border-gray-300 bg-white dark:border-gray-500 dark:bg-gray-600 shadow-none focus-visible:ring-ring" {{ ...control_attrs }} />
 {% endblock checkbox_widget %}
 
+{% block radio_widget %}
+    {% set control_attrs = form_control_attributes({value: value ?? null, checked: checked})|filter(v => v is not null and v is not same as(false)) %}
+    <twig:Radio class="{{ attr.class|default('') }} bg-white dark:border-gray-500 dark:bg-gray-600 shadow-none" {{ ...control_attrs }} />
+{% endblock radio_widget %}
+
 {% block choice_widget_expanded %}
-    {% if multiple %}
-        <div class="space-y-3">
-            {% for child in form %}
-                <div class="flex items-center">
-                    {{ form_widget(child, {'attr': {'class': 'custom-checkbox'}}) }}
-                    {{ form_label(child, null, {
-                        'label_attr': {'class': 'ml-3 text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer'},
-                        'translation_domain': translation_domain
-                    }) }}
-                </div>
-            {% endfor %}
-        </div>
-    {% else %}
-        <div class="space-y-3">
-            {% for child in form %}
-                <div class="flex items-center">
-                    {{ form_widget(child, {'attr': {'class': 'custom-checkbox'}}) }}
-                    {{ form_label(child, null, {
-                        'label_attr': {'class': 'ml-3 text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer'},
-                        'translation_domain': translation_domain
-                    }) }}
-                </div>
-            {% endfor %}
-        </div>
-    {% endif %}
+    <div class="space-y-3" role="{{ multiple ? 'group' : 'radiogroup' }}" {{ block('widget_container_attributes') }}>
+        {% for child in form %}
+            <div class="flex items-center">
+                {{ form_widget(child) }}
+                {{ form_label(child, null, {
+                    'label_attr': {'class': 'ml-3 cursor-pointer'},
+                    'translation_domain': translation_domain
+                }) }}
+            </div>
+        {% endfor %}
+    </div>
 {% endblock choice_widget_expanded %}
 
 {% block button_widget %}
@@ -190,12 +196,11 @@
             {% set label = name|humanize %}
         {%- endif -%}
     {% endif %}
-    {% set attr = attr|merge({
-        'class': (attr.class|default('') ~ ' px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed')|trim
-    }) %}
-    <button type="{{ type|default('button') }}" {{ block('button_attributes') }}>
-        {% if label is not same as(false) %}{{ label|trans({}, translation_domain) }}{% endif %}
-    </button>
+    {% set button_attrs = attr|filter((v, k) => k not in ['class', 'variant', 'size'])|merge({id: id, name: full_name}) %}
+    {% if disabled %}{% set button_attrs = button_attrs|merge({disabled: true}) %}{% endif %}
+    <twig:Button :type="type|default('button')" class="h-auto px-6 py-3 rounded-lg text-base shadow-none hover:bg-blue-700 dark:hover:bg-blue-600 focus-visible:ring-ring focus-visible:ring-offset-card duration-200 disabled:pointer-events-auto disabled:cursor-not-allowed {{ attr.class|default('') }}" {{ ...button_attrs }}>
+        {%- if label is not same as(false) %}{{ label|trans(label_translation_parameters|default({}), translation_domain) }}{% endif -%}
+    </twig:Button>
 {% endblock button_widget %}
 
 {% block submit_widget %}
@@ -203,45 +208,36 @@
     {{ block('button_widget') }}
 {% endblock submit_widget %}
 
-{% block user_autocomplete_widget %}
-    <div data-controller="ajax-autocomplete"
-         data-ajax-autocomplete-url-value="{{ autocomplete_url }}"
-         data-ajax-autocomplete-label-field-value="{{ autocomplete_label_field }}"
-         data-ajax-autocomplete-min-chars-value="{{ autocomplete_min_chars }}">
-        <input type="hidden"
-               id="{{ id }}"
-               name="{{ full_name }}"
-               data-ajax-autocomplete-target="hidden"
-               {% if value is not empty %}value="{{ value }}"{% endif %}
-               {% if autocomplete_label is not empty %}data-label="{{ autocomplete_label }}"{% endif %} />
-    </div>
-{% endblock user_autocomplete_widget %}
+{# ------------------------------------------------------------------ #}
+{# Autocomplete (see assets/controllers/ajax_autocomplete_controller)  #}
+{# ------------------------------------------------------------------ #}
 
-{% block domain_autocomplete_widget %}
-    <div data-controller="ajax-autocomplete"
-         data-ajax-autocomplete-url-value="{{ autocomplete_url }}"
-         data-ajax-autocomplete-label-field-value="{{ autocomplete_label_field }}"
-         data-ajax-autocomplete-min-chars-value="{{ autocomplete_min_chars }}">
-        <input type="hidden"
-               id="{{ id }}"
-               name="{{ full_name }}"
-               data-ajax-autocomplete-target="hidden"
-               {% if value is not empty %}value="{{ value }}"{% endif %}
-               {% if autocomplete_label is not empty %}data-label="{{ autocomplete_label }}"{% endif %} />
-    </div>
-{% endblock domain_autocomplete_widget %}
-
-{% block domains_autocomplete_widget %}
+{% block ajax_autocomplete_internal %}
     <div data-controller="ajax-autocomplete"
          data-ajax-autocomplete-url-value="{{ autocomplete_url }}"
          data-ajax-autocomplete-label-field-value="{{ autocomplete_label_field }}"
          data-ajax-autocomplete-min-chars-value="{{ autocomplete_min_chars }}"
-         data-ajax-autocomplete-multiple-value="true">
+         {% if autocomplete_multiple %}data-ajax-autocomplete-multiple-value="true"{% endif %}>
         <input type="hidden"
                id="{{ id }}"
                name="{{ full_name }}"
                data-ajax-autocomplete-target="hidden"
                {% if value is not empty %}value="{{ value }}"{% endif %}
-               data-selected="{{ autocomplete_selected|json_encode }}" />
+               {% if autocomplete_multiple %}data-selected="{{ autocomplete_selected|json_encode }}"{% elseif autocomplete_label is not empty %}data-label="{{ autocomplete_label }}"{% endif %} />
     </div>
+{% endblock ajax_autocomplete_internal %}
+
+{% block user_autocomplete_widget %}
+    {% set autocomplete_multiple = false %}
+    {{ block('ajax_autocomplete_internal') }}
+{% endblock user_autocomplete_widget %}
+
+{% block domain_autocomplete_widget %}
+    {% set autocomplete_multiple = false %}
+    {{ block('ajax_autocomplete_internal') }}
+{% endblock domain_autocomplete_widget %}
+
+{% block domains_autocomplete_widget %}
+    {% set autocomplete_multiple = true %}
+    {{ block('ajax_autocomplete_internal') }}
 {% endblock domains_autocomplete_widget %}
