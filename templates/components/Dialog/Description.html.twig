@@ -1,0 +1,5 @@
+{% props id = 'dialog', controller = 'modal', target = false %}
+{# `id` is the Dialog id; renders id="<id>-description". Set target to add data-<controller>-target="description" (controller sets innerHTML). #}
+<p id="{{ id }}-description"{% if target %} data-{{ controller }}-target="description"{% endif %} class="{{ ('text-sm text-muted-foreground ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+</p>

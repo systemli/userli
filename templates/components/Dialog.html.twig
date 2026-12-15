@@ -1,0 +1,19 @@
+{% props controller = 'modal', id = 'dialog', size = 'md', variant = 'default' %}
+{% set sizes = {
+    sm: 'max-w-sm',
+    md: 'max-w-md',
+    lg: 'max-w-2xl',
+} %}
+{% set variants = {
+    default: 'border-border',
+    destructive: 'border-destructive/40',
+} %}
+{# Renders the overlay only: the caller owns the wrapper carrying data-controller="{{ controller }}" and the trigger. #}
+<div hidden data-state="closed" data-{{ controller }}-target="overlay" data-action="click->{{ controller }}#backdropClose" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 opacity-0 transition-opacity duration-200 data-[state=closed]:opacity-0 data-[state=open]:opacity-100">
+    <div id="{{ id }}" role="dialog" aria-modal="true" aria-labelledby="{{ id }}-title" aria-describedby="{{ id }}-description" data-state="closed" data-{{ controller }}-target="dialog" class="{{ ('relative grid w-full gap-4 rounded-lg border bg-popover p-6 text-popover-foreground shadow-sm transition-transform duration-200 data-[state=closed]:scale-95 data-[state=open]:scale-100 ' ~ sizes[size] ~ ' ' ~ variants[variant] ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+        <button type="button" data-action="{{ controller }}#close" aria-label="{{ 'dialog.close'|trans }}" class="absolute top-4 right-4 inline-flex size-7 items-center justify-center rounded-md text-muted-foreground opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50">
+            {{ ux_icon('heroicons:x-mark', {class: 'size-4', 'aria-hidden': 'true'}) }}
+        </button>
+        {%- block content %}{% endblock -%}
+    </div>
+</div>

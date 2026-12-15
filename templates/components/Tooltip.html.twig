@@ -1,0 +1,12 @@
+{% props text = '', side = 'top', id = '' %}
+{% set sides = {
+    top: 'bottom-full left-1/2 mb-2 -translate-x-1/2',
+    bottom: 'top-full left-1/2 mt-2 -translate-x-1/2',
+    left: 'right-full top-1/2 mr-2 -translate-y-1/2',
+    right: 'left-full top-1/2 ml-2 -translate-y-1/2',
+} %}
+{# Pure CSS (hover / keyboard focus). Give an `id` and put aria-describedby="<id>" on the focusable child. #}
+<span class="{{ ('group/tooltip relative inline-flex ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+    <span role="tooltip"{% if id %} id="{{ id }}"{% endif %} class="pointer-events-none invisible absolute z-50 w-max max-w-52 rounded-md bg-foreground px-2 py-1 text-center text-xs text-background opacity-0 shadow-sm transition-opacity duration-150 group-focus-within/tooltip:visible group-focus-within/tooltip:opacity-100 group-hover/tooltip:visible group-hover/tooltip:opacity-100 {{ sides[side]|default(sides.top) }}">{{ text }}</span>
+</span>

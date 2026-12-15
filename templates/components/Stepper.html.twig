@@ -1,0 +1,10 @@
+{% props steps = [], current = 1 %}
+{# steps: list of already translated labels; current: 1-based index of the active step. #}
+<nav aria-label="{{ 'steps.label'|trans }}" class="{{ ('w-full ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    <ol class="flex items-center gap-2">
+        {%- for label in steps %}
+            {%- set index = loop.index %}
+            <twig:Stepper:Step :label="label" :index="index" :state="index < current ? 'complete' : (index == current ? 'current' : 'upcoming')" :last="loop.last" />
+        {%- endfor %}
+    </ol>
+</nav>

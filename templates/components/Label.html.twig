@@ -1,0 +1,6 @@
+{% props required = false %}
+{# Pass the target as a plain `for` attribute: <twig:Label for="field_id">. #}
+<label class="{{ ('flex items-center gap-1 text-sm leading-none font-medium select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50 ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+    {%- if required %}<span aria-hidden="true" class="text-destructive">*</span><span class="sr-only">{{ 'form.required'|trans }}</span>{% endif -%}
+</label>

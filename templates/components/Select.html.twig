@@ -1,0 +1,11 @@
+{% props invalid = false, size = 'default' %}
+{% set sizes = {
+    default: 'h-9 py-1 text-sm',
+    sm: 'h-8 py-1 text-sm',
+} %}
+<span class="relative block w-full">
+    <select class="{{ ('block w-full appearance-none rounded-md border border-input bg-transparent pl-3 pr-9 shadow-xs transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 ' ~ sizes[size] ~ ' ' ~ attributes.render('class'))|tailwind_merge }}"{% if invalid %} aria-invalid="true"{% endif %} {{ attributes.without('class') }}>
+        {%- block content %}{% endblock -%}
+    </select>
+    {{ ux_icon('heroicons:chevron-down', {class: 'pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground', 'aria-hidden': 'true'}) }}
+</span>

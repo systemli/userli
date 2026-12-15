@@ -4,6 +4,13 @@ accessibility:
 info:
   title: Good to know
 
+dialog:
+  close: Close
+
+steps:
+  label: Progress
+  step: Step %current%
+
 navbar:
   language: Language
   select-language: Select language
@@ -65,6 +72,7 @@ index:
   alias-active-random: Active random aliases
 
 form:
+  required: required
   signin-header: Sign in
   signin-subtitle: Welcome back to your account
   register-header: Create account
