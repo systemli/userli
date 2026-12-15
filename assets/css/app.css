@@ -55,9 +55,9 @@
   --muted-foreground: var(--color-gray-400);
   --accent: var(--color-gray-700);
   --accent-foreground: var(--color-gray-100);
-  --destructive: var(--color-red-500);
-  --destructive-foreground: var(--color-white);
-  --success: var(--color-green-500);
+  --destructive: var(--color-red-400);
+  --destructive-foreground: var(--color-gray-900);
+  --success: var(--color-green-400);
   --success-foreground: var(--color-gray-900);
   --warning: var(--color-yellow-400);
   --warning-foreground: var(--color-gray-900);
