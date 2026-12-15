@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use SortDirection;
 use App\Entity\Domain;
 use App\Enum\Roles;
 use Doctrine\ORM\EntityManagerInterface;
@@ -28,7 +29,7 @@ final class DomainSearchController extends AbstractController
 
         $qb = $this->em->getRepository(Domain::class)
             ->createQueryBuilder('d')
-            ->orderBy('d.name', 'ASC')
+            ->orderBy('d.name', SortDirection::Ascending)
             ->setMaxResults(20);
 
         if ('' !== $query) {

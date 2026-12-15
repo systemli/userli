@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use SortDirection;
 use App\Entity\Alias;
 use App\Entity\Domain;
 use App\Entity\User;
@@ -105,7 +106,7 @@ final class AliasRepository extends ServiceEntityRepository
     public function findPaginatedByFilters(string $search = '', ?Domain $domain = null, string $deleted = 'active', int $limit = 20, int $offset = 0): array
     {
         $qb = $this->createQueryBuilder('a')
-            ->orderBy('a.id', 'DESC')
+            ->orderBy('a.id', SortDirection::Descending)
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use SortDirection;
 use App\Entity\User;
 use App\Entity\UserNotification;
 use App\Enum\UserNotificationType;
@@ -97,7 +98,7 @@ final class UserNotificationRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('un')
             ->join('un.user', 'u')
-            ->orderBy('un.id', 'DESC')
+            ->orderBy('un.id', SortDirection::Descending)
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 

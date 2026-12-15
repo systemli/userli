@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use SortDirection;
 use App\Entity\Domain;
 use App\Entity\User;
 use App\Entity\Voucher;
@@ -37,7 +38,7 @@ final class VoucherRepository extends ServiceEntityRepository
     public function findPaginatedByFilters(string $search = '', ?Domain $domain = null, string $status = '', int $limit = 20, int $offset = 0): array
     {
         $qb = $this->createQueryBuilder('v')
-            ->orderBy('v.id', 'DESC')
+            ->orderBy('v.id', SortDirection::Descending)
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 

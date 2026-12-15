@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use SortDirection;
 use App\Entity\Domain;
 use App\Entity\OpenPgpKey;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -94,7 +95,7 @@ final class OpenPgpKeyRepository extends ServiceEntityRepository implements Sear
     public function findPaginatedByFilters(string $search = '', ?Domain $domain = null, int $limit = 20, int $offset = 0): array
     {
         $qb = $this->createQueryBuilder('k')
-            ->orderBy('k.id', 'DESC')
+            ->orderBy('k.id', SortDirection::Descending)
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 

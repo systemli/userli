@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use SortDirection;
 use App\Entity\Announcement;
 use App\Entity\Domain;
 use App\Enum\AnnouncementStatus;
@@ -93,7 +94,7 @@ final class AnnouncementRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('a')
             ->leftJoin('a.author', 'author')
             ->addSelect('author')
-            ->orderBy('a.id', 'DESC')
+            ->orderBy('a.id', SortDirection::Descending)
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 
