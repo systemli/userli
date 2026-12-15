@@ -11,6 +11,10 @@
    look. Components use semantic utilities (bg-background, bg-card,
    text-muted-foreground, border-border, bg-primary, ...); dark mode only
    redefines the variables, so those utilities need no `dark:` variants.
+
+   Theming: operators can override these variables (plus --radius,
+   --font-sans and --font-mono) in a stylesheet configured with
+   APP_THEME_STYLESHEET, loaded after this file. See docs/operations/customization.md.
    ========================================================================== */
 :root {
   --background: var(--color-gray-50);
@@ -38,6 +42,19 @@
   --border: var(--color-gray-200);
   --input: var(--color-gray-300);
   --ring: var(--color-blue-500);
+  --primary-hover: var(--color-blue-700);
+  --label: var(--color-gray-700);
+  --input-background: var(--color-white);
+  --placeholder: var(--color-gray-400);
+  --control: var(--color-white);
+  --control-border: var(--color-gray-300);
+  --addon: var(--color-gray-50);
+  --addon-foreground: var(--color-gray-500);
+  --destructive-subtle: var(--color-red-50);
+  --destructive-subtle-border: var(--color-red-200);
+  --destructive-subtle-foreground: var(--color-red-800);
+  --destructive-icon: var(--color-red-400);
+  --overlay: rgb(0 0 0 / 0.5);
 }
 
 .dark {
@@ -66,6 +83,18 @@
   --border: var(--color-gray-700);
   --input: var(--color-gray-600);
   --ring: var(--color-blue-400);
+  --primary-hover: var(--color-blue-600);
+  --label: var(--color-gray-300);
+  --input-background: var(--color-gray-700);
+  --placeholder: var(--color-gray-500);
+  --control: var(--color-gray-600);
+  --control-border: var(--color-gray-500);
+  --addon: var(--color-gray-600);
+  --addon-foreground: var(--color-gray-300);
+  --destructive-subtle: color-mix(in oklab, var(--color-red-900) 30%, transparent);
+  --destructive-subtle-border: var(--color-red-800);
+  --destructive-subtle-foreground: var(--color-red-200);
+  --destructive-icon: var(--color-red-500);
 }
 
 /* Exposes the tokens above as Tailwind utilities (bg-primary, text-muted-foreground, ...) */
@@ -95,6 +124,31 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-primary-hover: var(--primary-hover);
+  --color-label: var(--label);
+  --color-input-background: var(--input-background);
+  --color-placeholder: var(--placeholder);
+  --color-control: var(--control);
+  --color-control-border: var(--control-border);
+  --color-addon: var(--addon);
+  --color-addon-foreground: var(--addon-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-subtle-border: var(--destructive-subtle-border);
+  --color-destructive-subtle-foreground: var(--destructive-subtle-foreground);
+  --color-destructive-icon: var(--destructive-icon);
+  --color-overlay: var(--overlay);
+}
+
+/* Radius scale derived from --radius (default 0.25rem = Tailwind's defaults) */
+@theme {
+  --radius: 0.25rem;
+  --radius-xs: calc(var(--radius) * 0.5);
+  --radius-sm: var(--radius);
+  --radius-md: calc(var(--radius) * 1.5);
+  --radius-lg: calc(var(--radius) * 2);
+  --radius-xl: calc(var(--radius) * 3);
+  --radius-2xl: calc(var(--radius) * 4);
+  --radius-3xl: calc(var(--radius) * 6);
 }
 
 /* Browser Autofill Styles - Override default browser autofill background */
@@ -110,8 +164,8 @@
 .dark textarea,
 .dark select {
   color-scheme: dark;
-  background-color: #374151 !important;
-  color: #f3f4f6 !important;
+  background-color: var(--input-background) !important;
+  color: var(--foreground) !important;
 }
 
 /* Force dark background on autofilled inputs in Firefox */
@@ -120,8 +174,8 @@
 .dark input:-moz-autofill:hover,
 .dark textarea:-moz-autofill,
 .dark select:-moz-autofill {
-  background-color: #374151 !important;
-  color: #f3f4f6 !important;
+  background-color: var(--input-background) !important;
+  color: var(--foreground) !important;
   filter: none !important;
 }
 

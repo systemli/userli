@@ -17,10 +17,10 @@
 
 {% block form_errors %}
     {% if errors|length > 0 %}
-        <div id="{{ id }}_errors" class="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg p-4 mt-2 mb-4" role="alert">
+        <div id="{{ id }}_errors" class="bg-destructive-subtle border border-destructive-subtle-border rounded-lg p-4 mt-2 mb-4" role="alert">
             <div class="flex">
-                {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-red-400 dark:text-red-500 mt-0.5 mr-3 flex-shrink-0', 'aria-hidden': 'true'}) }}
-                <div class="text-sm text-red-800 dark:text-red-200">
+                {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-destructive-icon mt-0.5 mr-3 flex-shrink-0', 'aria-hidden': 'true'}) }}
+                <div class="text-sm text-destructive-subtle-foreground">
                     {% for error in errors %}
                         <p{% if not loop.last %} class="mb-1"{% endif %}>{{ error.message }}</p>
                     {% endfor %}
@@ -87,7 +87,7 @@
                 {% set label = name|humanize %}
             {%- endif -%}
         {% endif %}
-        <twig:Label class="{{ ('block mb-2 leading-5 text-gray-700 dark:text-gray-300 ' ~ label_attr.class|default(''))|trim }}" {{ ...label_attrs }}>{{ label|trans(label_translation_parameters|default({}), translation_domain) }}</twig:Label>
+        <twig:Label class="{{ ('block mb-2 leading-5 text-label ' ~ label_attr.class|default(''))|trim }}" {{ ...label_attrs }}>{{ label|trans(label_translation_parameters|default({}), translation_domain) }}</twig:Label>
     {% endif %}
 {% endblock form_label %}
 
@@ -101,15 +101,15 @@
         <input type="hidden" {{ block('widget_attributes') }}{% if value is not empty %} value="{{ value }}"{% endif %} />
     {% elseif type == 'file' %}
         {# Native file input: <twig:Input> restyles the browser's file button #}
-        {% set attr = attr|merge({class: (attr.class|default('') ~ ' w-full px-4 py-3 border border-input rounded-lg bg-card dark:bg-muted text-foreground transition-colors duration-200 focus:ring-2 focus:ring-ring focus:border-ring')|trim}) %}
+        {% set attr = attr|merge({class: (attr.class|default('') ~ ' w-full px-4 py-3 border border-input rounded-lg bg-input-background text-foreground transition-colors duration-200 focus:ring-2 focus:ring-ring focus:border-ring')|trim}) %}
         <input type="file" {{ block('widget_attributes') }} />
     {% else %}
         {% set control_attrs = form_control_attributes(value is not empty ? {value: value} : {}) %}
         {% set suffix = attr.suffix|default('') %}
         {% if suffix is not empty %}
             <div class="w-full flex rounded-md shadow-sm focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-card transition-colors">
-                <twig:Input :type="type" size="lg" class="flex-1 rounded-l-md rounded-r-none border-r-0 px-3 py-3 text-sm shadow-none bg-card dark:bg-muted text-foreground focus-visible:ring-0 focus-visible:border-input" {{ ...control_attrs }} />
-                <span class="inline-flex items-center px-3 py-3 border-t border-b border-r border-input bg-gray-50 dark:bg-gray-600 text-gray-500 dark:text-gray-300 text-sm rounded-r-md whitespace-nowrap">
+                <twig:Input :type="type" size="lg" class="flex-1 rounded-l-md rounded-r-none border-r-0 px-3 py-3 text-sm shadow-none bg-input-background text-foreground focus-visible:ring-0 focus-visible:border-input" {{ ...control_attrs }} />
+                <span class="inline-flex items-center px-3 py-3 border-t border-b border-r border-input bg-addon text-addon-foreground text-sm rounded-r-md whitespace-nowrap">
                     {{ suffix }}
                 </span>
             </div>
@@ -164,12 +164,12 @@
 
 {% block checkbox_widget %}
     {% set control_attrs = form_control_attributes({value: value ?? null, checked: checked})|filter(v => v is not null and v is not same as(false)) %}
-    <twig:Checkbox class="{{ attr.class|default('') }} rounded border-gray-300 bg-white dark:border-gray-500 dark:bg-gray-600 shadow-none focus-visible:ring-ring" {{ ...control_attrs }} />
+    <twig:Checkbox class="{{ attr.class|default('') }} rounded border-control-border bg-control shadow-none focus-visible:ring-ring" {{ ...control_attrs }} />
 {% endblock checkbox_widget %}
 
 {% block radio_widget %}
     {% set control_attrs = form_control_attributes({value: value ?? null, checked: checked})|filter(v => v is not null and v is not same as(false)) %}
-    <twig:Radio class="{{ attr.class|default('') }} bg-white dark:border-gray-500 dark:bg-gray-600 shadow-none" {{ ...control_attrs }} />
+    <twig:Radio class="{{ attr.class|default('') }} border-control-border bg-control shadow-none" {{ ...control_attrs }} />
 {% endblock radio_widget %}
 
 {% block choice_widget_expanded %}
@@ -198,7 +198,7 @@
     {% endif %}
     {% set button_attrs = attr|filter((v, k) => k not in ['class', 'variant', 'size'])|merge({id: id, name: full_name}) %}
     {% if disabled %}{% set button_attrs = button_attrs|merge({disabled: true}) %}{% endif %}
-    <twig:Button :type="type|default('button')" class="h-auto px-6 py-3 rounded-lg text-base shadow-none hover:bg-blue-700 dark:hover:bg-blue-600 focus-visible:ring-ring focus-visible:ring-offset-card duration-200 disabled:pointer-events-auto disabled:cursor-not-allowed {{ attr.class|default('') }}" {{ ...button_attrs }}>
+    <twig:Button :type="type|default('button')" class="h-auto px-6 py-3 rounded-lg text-base shadow-none hover:bg-primary-hover focus-visible:ring-ring focus-visible:ring-offset-card duration-200 disabled:pointer-events-auto disabled:cursor-not-allowed {{ attr.class|default('') }}" {{ ...button_attrs }}>
         {%- if label is not same as(false) %}{{ label|trans(label_translation_parameters|default({}), translation_domain) }}{% endif -%}
     </twig:Button>
 {% endblock button_widget %}
