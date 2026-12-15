@@ -334,6 +334,7 @@ Feature: User
     And I press "Verify"
     Then I should be on "/account/twofactor"
     And I should see "2 codes left"
+    And I should see "The authenticator app was set up."
 
   @twofactor-auth
   Scenario: Two-factor overview shows security keys
