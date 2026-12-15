@@ -3,6 +3,8 @@
 **System → Settings** (admins only) contains the global settings of the
 installation. They are stored in the database and apply immediately. The
 basic settings are first set in the [setup wizard](../operations/initial-setup.md#setup-wizard).
+The navigation at the top of the page jumps to a section and highlights the
+section you are currently looking at.
 
 ![Settings](../assets/images/admin-settings.png){class="screenshot"}
 
