@@ -41,12 +41,12 @@
     {% set icon_bg = 'bg-brand-soft' %}
     {% set icon_color = 'text-brand' %}
     {% set icon_name = 'heroicons:arrow-path' %}
-    {% set btn_bg = 'bg-primary hover:bg-primary-hover focus:ring-ring' %}
+    {% set btn_bg = 'bg-primary text-primary-foreground hover:bg-primary-hover focus:ring-ring' %}
 {% else %}
     {% set icon_bg = 'bg-destructive-soft' %}
     {% set icon_color = 'text-destructive' %}
     {% set icon_name = 'heroicons:exclamation-triangle' %}
-    {% set btn_bg = 'bg-destructive-solid hover:bg-destructive-solid-hover focus:ring-red-500' %}
+    {% set btn_bg = 'bg-destructive-solid text-destructive-solid-foreground hover:bg-destructive-solid-hover focus:ring-red-500' %}
 {% endif %}
 
 <div data-{{ ctrl }}-target="overlay"
@@ -94,7 +94,7 @@
                 <button type="button"
                         data-action="{{ ctrl }}#confirm"
                         data-{{ ctrl }}-target="autofocus"
-                        class="px-5 py-2.5 {{ btn_bg }} text-white font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-card">
+                        class="px-5 py-2.5 {{ btn_bg }} font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-card">
                     {{ confirm_label|trans }}
                 </button>
             </div>
