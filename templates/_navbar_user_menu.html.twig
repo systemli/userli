@@ -27,12 +27,12 @@
                 <div class="flex items-center px-2 lg:px-3 py-2 space-x-2 min-w-0">
                     {{ ux_icon('heroicons:user-solid', {class: 'w-5 h-5 text-gray-300 flex-shrink-0'}) }}
                     <span class="text-gray-300 text-sm font-medium hidden lg:block truncate min-w-0" title="{{ app.user.email }}">{{ app.user.email }}</span>
-                    {{ ux_icon('heroicons:chevron-down', {class: 'w-4 h-4 text-gray-300 transition-transform duration-200 flex-shrink-0', 'data-dropdown-target': 'arrow'}) }}
+                    {{ ux_icon('heroicons:chevron-down', {class: 'w-4 h-4 text-gray-300 transition-transform duration-200 flex-shrink-0 data-[state=open]:rotate-180', 'data-dropdown-target': 'arrow'}) }}
                 </div>
             </button>
 
             {# Dropdown menu #}
-            <div class="absolute right-0 z-50 mt-3 w-72 sm:w-80 origin-top-right bg-white dark:bg-gray-800 rounded-3xl shadow-2xl ring-1 ring-black/10 dark:ring-white/10 divide-y divide-gray-100 dark:divide-gray-700 focus:outline-none opacity-0 scale-95 pointer-events-none transition-all duration-300"
+            <div class="absolute right-0 z-50 mt-3 w-72 sm:w-80 origin-top-right bg-white dark:bg-gray-800 rounded-3xl shadow-2xl ring-1 ring-black/10 dark:ring-white/10 divide-y divide-gray-100 dark:divide-gray-700 focus:outline-none transition-all duration-300 data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=closed]:opacity-0 data-[state=closed]:scale-95 data-[state=closed]:pointer-events-none" data-state="closed"
                  data-dropdown-target="menu"
                  role="menu"
                  aria-orientation="vertical">

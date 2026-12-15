@@ -145,6 +145,32 @@
   @apply text-center;
 }
 
+/* Password strength meter (password_strength_controller.ts sets data-score
+   on the controller element and data-active on the leading segments) */
+[data-password-strength-target="segment"] {
+  background-color: var(--color-gray-200);
+}
+
+.dark [data-password-strength-target="segment"] {
+  background-color: var(--color-gray-600);
+}
+
+[data-password-strength-target="segment"][data-active="true"] {
+  background-color: var(--strength);
+}
+
+[data-score="0"] { --strength: var(--color-red-500); }
+[data-score="1"] { --strength: var(--color-orange-500); }
+[data-score="2"] { --strength: var(--color-yellow-500); }
+[data-score="3"] { --strength: var(--color-green-400); }
+[data-score="4"] { --strength: var(--color-green-600); }
+
+.dark [data-score="0"] { --strength: var(--color-red-400); }
+.dark [data-score="1"] { --strength: var(--color-orange-400); }
+.dark [data-score="2"] { --strength: var(--color-yellow-400); }
+.dark [data-score="3"] { --strength: var(--color-green-500); }
+.dark [data-score="4"] { --strength: var(--color-green-400); }
+
 /* Custom Checkbox with Tailwind utilities to fix firefox default style */
 input[type="checkbox"].custom-checkbox {
   @apply h-4 w-4 appearance-none rounded border border-gray-300 bg-white cursor-pointer;

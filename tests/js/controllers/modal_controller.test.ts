@@ -13,10 +13,10 @@ const MODAL_HTML = `
 
     <div data-modal-target="overlay"
          data-action="click->modal#backdropClose"
-         class="hidden opacity-0"
+         hidden data-state="closed"
          aria-modal="true"
          role="dialog">
-      <div data-modal-target="dialog" class="opacity-0 scale-95">
+      <div data-modal-target="dialog" data-state="closed">
         <h2 data-modal-target="title">Title</h2>
         <input data-modal-target="emailField" type="hidden" name="email">
         <input data-modal-target="autofocus" type="text" id="focus-me">
@@ -46,18 +46,21 @@ describe("ModalController", () => {
     vi.useRealTimers();
   });
 
-  it("opens the modal by removing hidden and transitioning opacity/scale", async () => {
+  it("opens the modal by removing hidden and setting data-state to open", async () => {
     const { element } = await start(MODAL_HTML);
 
-    const overlay = element.querySelector("[data-modal-target='overlay']")!;
-    const dialog = element.querySelector("[data-modal-target='dialog']")!;
+    const overlay = element.querySelector(
+      "[data-modal-target='overlay']",
+    ) as HTMLElement;
+    const dialog = element.querySelector(
+      "[data-modal-target='dialog']",
+    ) as HTMLElement;
     const trigger = element.querySelector("#trigger") as HTMLElement;
     trigger.click();
 
-    expect(overlay.classList.contains("hidden")).toBe(false);
-    expect(overlay.classList.contains("opacity-100")).toBe(true);
-    expect(dialog.classList.contains("opacity-100")).toBe(true);
-    expect(dialog.classList.contains("scale-100")).toBe(true);
+    expect(overlay.hidden).toBe(false);
+    expect(overlay.dataset.state).toBe("open");
+    expect(dialog.dataset.state).toBe("open");
   });
 
   it("locks body scroll when open and unlocks on close", async () => {
@@ -77,36 +80,44 @@ describe("ModalController", () => {
   it("closes the modal and hides overlay after transition delay", async () => {
     const { element } = await start(MODAL_HTML);
 
-    const overlay = element.querySelector("[data-modal-target='overlay']")!;
+    const overlay = element.querySelector(
+      "[data-modal-target='overlay']",
+    ) as HTMLElement;
+    const dialog = element.querySelector(
+      "[data-modal-target='dialog']",
+    ) as HTMLElement;
     const trigger = element.querySelector("#trigger") as HTMLElement;
     trigger.click();
 
     const closeBtn = element.querySelector("#close-btn") as HTMLElement;
     closeBtn.click();
 
-    // Overlay transitions to opacity-0 immediately
-    expect(overlay.classList.contains("opacity-0")).toBe(true);
+    // Overlay and dialog switch to closed immediately
+    expect(overlay.dataset.state).toBe("closed");
+    expect(dialog.dataset.state).toBe("closed");
 
-    // Hidden class is added after 200ms
-    expect(overlay.classList.contains("hidden")).toBe(false);
+    // The hidden attribute is set after 200ms
+    expect(overlay.hidden).toBe(false);
     vi.advanceTimersByTime(200);
-    expect(overlay.classList.contains("hidden")).toBe(true);
+    expect(overlay.hidden).toBe(true);
   });
 
   it("closes on Escape key", async () => {
     const { element } = await start(MODAL_HTML);
 
-    const overlay = element.querySelector("[data-modal-target='overlay']")!;
+    const overlay = element.querySelector(
+      "[data-modal-target='overlay']",
+    ) as HTMLElement;
     const trigger = element.querySelector("#trigger") as HTMLElement;
     trigger.click();
 
-    expect(overlay.classList.contains("opacity-100")).toBe(true);
+    expect(overlay.dataset.state).toBe("open");
 
     document.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
     );
 
-    expect(overlay.classList.contains("opacity-0")).toBe(true);
+    expect(overlay.dataset.state).toBe("closed");
     expect(document.body.classList.contains("overflow-hidden")).toBe(false);
   });
 
@@ -127,7 +138,7 @@ describe("ModalController", () => {
     // Manually call backdropClose with dialog as target
     // The real Stimulus action is click->modal#backdropClose on overlay
     // Simulate: clicking the dialog itself should not close because event.target !== overlay
-    expect(overlay.classList.contains("opacity-100")).toBe(true);
+    expect(overlay.dataset.state).toBe("open");
   });
 
   it("sets emailField and title targets from event params", async () => {
@@ -194,10 +205,10 @@ describe("ModalController", () => {
 
         <div data-modal-target="overlay"
              data-action="click->modal#backdropClose"
-             class="hidden opacity-0"
+             hidden data-state="closed"
              aria-modal="true"
              role="dialog">
-          <div data-modal-target="dialog" class="opacity-0 scale-95">
+          <div data-modal-target="dialog" data-state="closed">
             <h3 data-modal-target="title"></h3>
             <p data-modal-target="description"></p>
             <button id="cancel-btn" data-action="modal#close">Cancel</button>
@@ -215,8 +226,8 @@ describe("ModalController", () => {
       const deleteBtn = element.querySelector("#delete-btn") as HTMLElement;
       deleteBtn.click();
 
-      expect(overlay.classList.contains("hidden")).toBe(false);
-      expect(overlay.classList.contains("opacity-100")).toBe(true);
+      expect(overlay.hidden).toBe(false);
+      expect(overlay.dataset.state).toBe("open");
     });
 
     it("sets title and description from event params on open", async () => {
@@ -314,10 +325,10 @@ describe("ModalController", () => {
 
         <div data-modal-target="overlay"
              data-action="click->modal#backdropClose"
-             class="hidden opacity-0"
+             hidden data-state="closed"
              aria-modal="true"
              role="dialog">
-          <div data-modal-target="dialog" class="opacity-0 scale-95">
+          <div data-modal-target="dialog" data-state="closed">
             <form data-modal-target="form" method="post" action="">
               <input type="password" name="password">
               <button id="close-btn" data-action="modal#close">Cancel</button>

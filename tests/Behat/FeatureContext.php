@@ -1350,7 +1350,7 @@ class FeatureContext extends MinkContext
 
         // Wait for the strength meter to update
         $this->getSession()->wait(2000, sprintf(
-            'document.querySelectorAll(\'[data-password-strength-target="segment"]:not(.bg-gray-200)\').length === %d',
+            'document.querySelectorAll(\'[data-password-strength-target="segment"][data-active="true"]\').length === %d',
             $expectedCount
         ));
 
@@ -1358,8 +1358,7 @@ class FeatureContext extends MinkContext
         $activeCount = 0;
 
         foreach ($segments as $segment) {
-            $class = $segment->getAttribute('class') ?? '';
-            if (!str_contains($class, 'bg-gray-200')) {
+            if ('true' === $segment->getAttribute('data-active')) {
                 ++$activeCount;
             }
         }
@@ -1458,7 +1457,7 @@ class FeatureContext extends MinkContext
         $result = $this->getSession()->wait(5000,
             '(function() {'
             .'  var overlays = document.querySelectorAll(\'[data-modal-target="overlay"], [data-delete-modal-target="overlay"]\');'
-            .'  return Array.from(overlays).some(function(el) { return !el.classList.contains("hidden") && el.classList.contains("opacity-100"); });'
+            .'  return Array.from(overlays).some(function(el) { return !el.hidden && el.dataset.state === "open"; });'
             .'})()'
         );
 
@@ -1477,7 +1476,7 @@ class FeatureContext extends MinkContext
         $result = $this->getSession()->wait(5000,
             '(function() {'
             .'  var overlays = document.querySelectorAll(\'[data-modal-target="overlay"], [data-delete-modal-target="overlay"]\');'
-            .'  return overlays.length === 0 || Array.from(overlays).every(function(el) { return el.classList.contains("hidden"); });'
+            .'  return overlays.length === 0 || Array.from(overlays).every(function(el) { return el.hidden || el.dataset.state === "closed"; });'
             .'})()'
         );
 
