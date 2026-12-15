@@ -66,7 +66,7 @@
                             {% endfor %}
                         </div>
                     {% endif %}
-                    {{ form_widget(form.keyFile, {'attr': {'class': 'block w-full text-sm text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent p-3 transition-colors duration-200'}}) }}
+                    {{ form_widget(form.keyFile, {'attr': {'class': 'block w-full text-sm text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200'}}) }}
                 </div>
 
                 <div class="text-center">
@@ -84,7 +84,7 @@
                             {% endfor %}
                         </div>
                     {% endif %}
-                    {{ form_widget(form.keyText, {'attr': {'class': 'block w-full px-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 font-mono text-sm transition-colors duration-200', 'rows': '8', 'placeholder': 'openpgp-key-text-placeholder'|trans}}) }}
+                    {{ form_widget(form.keyText, {'attr': {'class': 'block w-full py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 font-mono text-sm transition-colors duration-200', 'rows': '8', 'placeholder': 'openpgp-key-text-placeholder'|trans}}) }}
                 </div>
 
                 <div class="flex justify-end gap-3 pt-2">
@@ -93,7 +93,7 @@
                             class="px-5 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
                         {{ "delete.cancel"|trans }}
                     </button>
-                    {{ form_widget(form.submit, {'attr': {'class': 'px-5 py-2.5 bg-blue-600 dark:bg-blue-500 hover:bg-blue-700 dark:hover:bg-blue-600 text-white font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800'}}) }}
+                    {{ form_widget(form.submit, {'attr': {'class': 'bg-blue-600 dark:bg-blue-500 hover:bg-blue-700 dark:hover:bg-blue-600 text-white font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800'}}) }}
                 </div>
             </div>
 

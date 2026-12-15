@@ -28,6 +28,17 @@ class FormComponentsTest extends KernelTestCase
         self::assertStringNotContainsString('h-9', $html);
     }
 
+    public function testControlsProvideLargeSize(): void
+    {
+        foreach (['Input', 'Select', 'Textarea'] as $component) {
+            $html = (string) $this->renderTwigComponent($component, ['size' => 'lg']);
+
+            self::assertStringContainsString('rounded-lg', $html, $component);
+            self::assertStringContainsString('py-3', $html, $component);
+            self::assertStringNotContainsString('md:text-sm', $html, $component);
+        }
+    }
+
     public function testLabelAnnouncesRequiredFields(): void
     {
         $html = (string) $this->renderTwigComponent('Label', ['for' => 'field', 'required' => true], content: 'Name');
