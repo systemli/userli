@@ -1,0 +1,18 @@
+{% props title = '', description = null, icon = null, as = 'h2' %}
+{% set tag = as in ['h2', 'h3'] ? as : 'h2' %}
+<div class="{{ ('flex flex-wrap items-center justify-between gap-4 ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    <div class="flex items-center gap-3">
+        {% if icon %}
+            <div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                {{ ux_icon(icon, {class: 'size-5', 'aria-hidden': 'true'}) }}
+            </div>
+        {% endif %}
+        <div>
+            <{{ tag }} class="text-lg font-semibold tracking-tight text-foreground">{{ title }}</{{ tag }}>
+            {% if description %}<p class="text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+        </div>
+    </div>
+    {% if block('actions') is defined and block('actions')|trim is not empty %}
+        <div class="flex flex-wrap items-center gap-2">{% block actions %}{% endblock %}</div>
+    {% endif %}
+</div>

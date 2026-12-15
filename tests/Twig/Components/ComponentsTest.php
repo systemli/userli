@@ -1,0 +1,218 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Twig\Components;
+
+use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\UX\TwigComponent\Test\InteractsWithTwigComponents;
+use Throwable;
+
+class ComponentsTest extends KernelTestCase
+{
+    use InteractsWithTwigComponents;
+
+    public static function buttonVariants(): iterable
+    {
+        yield ['default', 'bg-primary'];
+        yield ['secondary', 'bg-secondary'];
+        yield ['outline', 'border-input'];
+        yield ['ghost', 'hover:bg-accent'];
+        yield ['destructive', 'bg-destructive'];
+        yield ['link', 'underline-offset-4'];
+    }
+
+    #[DataProvider('buttonVariants')]
+    public function testButtonVariant(string $variant, string $expected): void
+    {
+        $html = (string) $this->renderTwigComponent('Button', ['variant' => $variant], content: 'Go');
+
+        self::assertStringContainsString($expected, $html);
+        self::assertStringContainsString('<button', $html);
+        self::assertStringContainsString('type="button"', $html);
+        self::assertStringContainsString('focus-visible:ring-2', $html);
+        self::assertStringNotContainsString(' focus:ring', $html);
+    }
+
+    public function testButtonRendersAnchorWithHref(): void
+    {
+        $html = (string) $this->renderTwigComponent('Button', ['href' => '/x'], content: 'Go');
+
+        self::assertStringContainsString('<a', $html);
+        self::assertStringContainsString('href="/x"', $html);
+        self::assertStringNotContainsString('<button', $html);
+    }
+
+    public function testDisabledAnchor(): void
+    {
+        $html = (string) $this->renderTwigComponent('Button', ['href' => '/x', 'disabled' => true], content: 'Go');
+
+        self::assertStringContainsString('aria-disabled="true"', $html);
+        self::assertStringContainsString('tabindex="-1"', $html);
+    }
+
+    public function testDisabledButton(): void
+    {
+        $html = (string) $this->renderTwigComponent('Button', ['disabled' => true, 'type' => 'submit'], content: 'Go');
+
+        self::assertMatchesRegularExpression('/\sdisabled[\s>]/', $html);
+        self::assertStringContainsString('type="submit"', $html);
+    }
+
+    public function testLoading(): void
+    {
+        $html = (string) $this->renderTwigComponent('Button', ['loading' => true], content: 'Go');
+
+        self::assertStringContainsString('aria-busy="true"', $html);
+        self::assertStringContainsString('<svg', $html);
+    }
+
+    public function testInvalidVariantThrows(): void
+    {
+        $this->expectException(Throwable::class);
+        $this->renderTwigComponent('Button', ['variant' => 'primry'], content: 'Go');
+    }
+
+    public function testInvalidSizeThrows(): void
+    {
+        $this->expectException(Throwable::class);
+        $this->renderTwigComponent('Button', ['size' => 'huge'], content: 'Go');
+    }
+
+    public function testIconSizeRequiresAriaLabel(): void
+    {
+        $this->expectException(Throwable::class);
+        $this->expectExceptionMessage('aria-label');
+        $this->renderTwigComponent('Button', ['size' => 'icon'], content: 'x');
+    }
+
+    public function testIconSizeWithAriaLabel(): void
+    {
+        $html = (string) $this->renderTwigComponent('Button', ['size' => 'icon', 'aria-label' => 'Close'], content: 'x');
+
+        self::assertStringContainsString('aria-label="Close"', $html);
+        self::assertStringContainsString('size-9', $html);
+    }
+
+    public function testCallerClassOverridesDefault(): void
+    {
+        $html = (string) $this->renderTwigComponent('Button', ['class' => 'bg-destructive', 'data-x' => 'y'], content: 'Go');
+
+        self::assertStringContainsString('bg-destructive', $html);
+        self::assertStringNotContainsString('bg-primary ', $html);
+        self::assertStringContainsString('data-x="y"', $html);
+    }
+
+    public static function badgeVariants(): iterable
+    {
+        yield ['default', 'bg-primary'];
+        yield ['secondary', 'bg-secondary'];
+        yield ['outline', 'text-foreground'];
+        yield ['destructive', 'bg-destructive/10'];
+        yield ['success', 'bg-success/10'];
+        yield ['warning', 'bg-warning/10'];
+        yield ['info', 'bg-info/10'];
+    }
+
+    #[DataProvider('badgeVariants')]
+    public function testBadgeVariant(string $variant, string $expected): void
+    {
+        $html = (string) $this->renderTwigComponent('Badge', ['variant' => $variant], content: 'New');
+
+        self::assertStringContainsString($expected, $html);
+        self::assertStringContainsString('New', $html);
+    }
+
+    public static function alertVariants(): iterable
+    {
+        yield ['default', 'status'];
+        yield ['destructive', 'alert'];
+        yield ['warning', 'status'];
+        yield ['success', 'status'];
+        yield ['info', 'status'];
+    }
+
+    #[DataProvider('alertVariants')]
+    public function testAlertRole(string $variant, string $role): void
+    {
+        $html = (string) $this->renderTwigComponent('Alert', ['variant' => $variant], content: 'Hi');
+
+        self::assertStringContainsString('role="'.$role.'"', $html);
+    }
+
+    public function testAlertIcon(): void
+    {
+        $html = (string) $this->renderTwigComponent('Alert', ['icon' => 'heroicons:information-circle'], content: 'Hi');
+
+        self::assertStringContainsString('<svg', $html);
+    }
+
+    public function testCard(): void
+    {
+        $html = (string) $this->renderTwigComponent('Card', ['class' => 'mt-4'], content: 'Body');
+
+        self::assertStringContainsString('rounded-xl', $html);
+        self::assertStringContainsString('bg-card', $html);
+        self::assertStringContainsString('mt-4', $html);
+    }
+
+    public function testCardTitleLevel(): void
+    {
+        self::assertStringContainsString('<h3', (string) $this->renderTwigComponent('Card:Title', [], content: 'T'));
+        self::assertStringContainsString('<h2', (string) $this->renderTwigComponent('Card:Title', ['as' => 'h2'], content: 'T'));
+    }
+
+    public function testSeparator(): void
+    {
+        self::assertStringContainsString('h-px', (string) $this->renderTwigComponent('Separator'));
+        self::assertStringContainsString('w-px', (string) $this->renderTwigComponent('Separator', ['orientation' => 'vertical']));
+    }
+
+    public function testPageHeader(): void
+    {
+        $html = (string) $this->renderTwigComponent('PageHeader', ['title' => 'Users', 'description' => 'All', 'eyebrow' => 'Admin']);
+
+        self::assertStringContainsString('<h1', $html);
+        self::assertStringContainsString('Users', $html);
+        self::assertStringContainsString('Admin', $html);
+    }
+
+    public function testSectionHeaderAndEmptyStateAndStatCard(): void
+    {
+        $section = (string) $this->renderTwigComponent('SectionHeader', ['title' => 'S', 'icon' => 'heroicons:key', 'as' => 'h3']);
+        self::assertStringContainsString('<h3', $section);
+        self::assertStringContainsString('bg-muted', $section);
+
+        $empty = (string) $this->renderTwigComponent('EmptyState', ['title' => 'Nothing', 'icon' => 'heroicons:key']);
+        self::assertStringContainsString('Nothing', $empty);
+
+        self::assertStringContainsString('<a ', (string) $this->renderTwigComponent('StatCard', ['label' => 'L', 'value' => '3', 'href' => '/x']));
+        self::assertStringContainsString('<div', (string) $this->renderTwigComponent('StatCard', ['label' => 'L', 'value' => '3']));
+    }
+
+    public function testTable(): void
+    {
+        $html = (string) $this->renderTwigComponent('Table', ['headers' => [['label' => 'Name'], ['label' => 'Act', 'align' => 'right']]]);
+
+        self::assertStringContainsString('<th', $html);
+        self::assertStringContainsString('text-right', $html);
+    }
+
+    public function testInfoCardRendersItemsWithStatusIcons(): void
+    {
+        $html = (string) $this->renderTwigComponent('InfoCard', [
+            'title' => 'Good to know',
+            'items' => [
+                ['type' => 'success', 'text' => 'Works'],
+                ['type' => 'warning', 'text' => 'Careful <script>alert(1)</script>'],
+            ],
+        ]);
+
+        self::assertStringContainsString('Good to know', $html);
+        self::assertStringContainsString('Works', $html);
+        self::assertStringContainsString('text-success', $html);
+        self::assertStringContainsString('text-warning', $html);
+        self::assertStringNotContainsString('<script', $html);
+    }
+}

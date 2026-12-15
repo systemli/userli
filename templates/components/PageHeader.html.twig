@@ -1,0 +1,11 @@
+{% props title = '', description = null, eyebrow = null %}
+<header class="{{ ('mb-8 flex flex-wrap items-start justify-between gap-4 ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    <div class="min-w-0 space-y-1">
+        {% if eyebrow %}<p class="text-sm font-medium text-muted-foreground">{{ eyebrow }}</p>{% endif %}
+        <h1 class="text-2xl font-semibold tracking-tight text-foreground">{{ title }}</h1>
+        {% if description %}<p class="text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+    </div>
+    {% if block('actions') is defined and block('actions')|trim is not empty %}
+        <div class="flex flex-wrap items-center gap-2">{% block actions %}{% endblock %}</div>
+    {% endif %}
+</header>

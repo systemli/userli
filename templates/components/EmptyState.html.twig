@@ -1,0 +1,13 @@
+{% props icon = null, title = '', description = null %}
+<div class="{{ ('flex flex-col items-center px-4 py-12 text-center ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {% if icon %}
+        <div class="mb-4 flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
+            {{ ux_icon(icon, {class: 'size-6', 'aria-hidden': 'true'}) }}
+        </div>
+    {% endif %}
+    <h3 class="text-base font-semibold text-foreground">{{ title }}</h3>
+    {% if description %}<p class="mt-1 max-w-md text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+    {% if block('actions') is defined and block('actions')|trim is not empty %}
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2">{% block actions %}{% endblock %}</div>
+    {% endif %}
+</div>

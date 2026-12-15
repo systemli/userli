@@ -1,6 +1,9 @@
 accessibility:
   skip-to-content: Skip to content
 
+info:
+  title: Good to know
+
 navbar:
   language: Language
   select-language: Select language

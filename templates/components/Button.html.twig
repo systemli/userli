@@ -1,0 +1,19 @@
+{% set tag = this.tag %}
+{% set is_disabled = this.disabled or this.loading %}
+<{{ tag }}
+    class="{{ (this.classes ~ ' ' ~ attributes.render('class'))|tailwind_merge }}"
+    {% if tag == 'a' %}
+        href="{{ this.href }}"
+        {% if is_disabled %}aria-disabled="true" tabindex="-1"{% endif %}
+    {% else %}
+        type="{{ this.type }}"
+        {% if is_disabled %}disabled{% endif %}
+    {% endif %}
+    {% if this.loading %}aria-busy="true"{% endif %}
+    {{ attributes.without('class') }}
+>
+    {%- if this.loading -%}
+        {{ ux_icon('heroicons:arrow-path', {class: 'size-4 animate-spin', 'aria-hidden': 'true'}) }}
+    {%- endif -%}
+    {%- block content %}{% endblock -%}
+</{{ tag }}>
