@@ -57,8 +57,7 @@ describe("PasswordStrengthController", () => {
       "[data-password-strength-target='segment']",
     );
     segments.forEach((segment) => {
-      expect(segment.classList.contains("bg-gray-200")).toBe(true);
-      expect(segment.classList.contains("dark:bg-gray-600")).toBe(true);
+      expect((segment as HTMLElement).dataset.active).toBe("false");
     });
   });
 
@@ -96,7 +95,7 @@ describe("PasswordStrengthController", () => {
       "[data-password-strength-target='segment']",
     );
     segments.forEach((segment) => {
-      expect(segment.classList.contains("bg-gray-200")).toBe(true);
+      expect((segment as HTMLElement).dataset.active).toBe("false");
     });
   });
 
@@ -174,12 +173,13 @@ describe("PasswordStrengthController", () => {
     input.dispatchEvent(new Event("input"));
     vi.advanceTimersByTime(150);
 
-    // First 3 segments should have yellow color classes
-    expect(segments[0].classList.contains("bg-yellow-500")).toBe(true);
-    expect(segments[1].classList.contains("bg-yellow-500")).toBe(true);
-    expect(segments[2].classList.contains("bg-yellow-500")).toBe(true);
+    // First 3 segments are active and the root carries the score
+    expect(element.dataset.score).toBe("2");
+    expect(segments[0].dataset.active).toBe("true");
+    expect(segments[1].dataset.active).toBe("true");
+    expect(segments[2].dataset.active).toBe("true");
     // 4th segment should be inactive
-    expect(segments[3].classList.contains("bg-gray-200")).toBe(true);
+    expect(segments[3].dataset.active).toBe("false");
   });
 
   it("shows strong label for score >= 3", async () => {
@@ -206,7 +206,7 @@ describe("PasswordStrengthController", () => {
     vi.advanceTimersByTime(150);
 
     expect(feedback.textContent).toBe("Great password!");
-    expect(feedback.classList.contains("text-green-600")).toBe(true);
+    expect(feedback.classList.contains("text-success")).toBe(true);
     expect(feedback.classList.contains("hidden")).toBe(false);
   });
 

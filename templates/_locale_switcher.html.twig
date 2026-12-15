@@ -48,14 +48,14 @@
                 {{ ux_icon('heroicons:language', {class: 'w-4 h-4 lg:mr-1 xl:mr-2'}) }}
                 <span class="sr-only">{{ 'navbar.language'|trans }}:</span>
                 <span class="hidden lg:inline xl:inline">{{ app.request.locale|upper }}</span>
-                {{ ux_icon('heroicons:chevron-down', {class: 'w-3 h-3 lg:ml-1 transition-transform duration-200', 'data-dropdown-target': 'arrow'}) }}
+                {{ ux_icon('heroicons:chevron-down', {class: 'w-3 h-3 lg:ml-1 transition-transform duration-200 data-[state=open]:rotate-180', 'data-dropdown-target': 'arrow'}) }}
             </button>
         </div>
 
         {# Dropdown menu #}
         <div
             data-dropdown-target="menu"
-            class="absolute right-0 z-50 mt-3 w-48 origin-top-right bg-white dark:bg-gray-800 rounded-3xl shadow-2xl ring-1 ring-black/10 dark:ring-white/10 divide-y divide-gray-100 dark:divide-gray-700 focus:outline-none opacity-0 scale-95 pointer-events-none transition-all duration-300"
+            class="absolute right-0 z-50 mt-3 w-48 origin-top-right bg-white dark:bg-gray-800 rounded-3xl shadow-2xl ring-1 ring-black/10 dark:ring-white/10 divide-y divide-gray-100 dark:divide-gray-700 focus:outline-none transition-all duration-300 data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=closed]:opacity-0 data-[state=closed]:scale-95 data-[state=closed]:pointer-events-none" data-state="closed"
             role="menu"
             aria-orientation="vertical"
         >

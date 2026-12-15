@@ -51,13 +51,14 @@
 
 <div data-{{ ctrl }}-target="overlay"
      data-action="click->{{ ctrl }}#backdropClose"
-     class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm opacity-0 transition-opacity duration-200"
+     hidden data-state="closed"
+     class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity duration-200 data-[state=open]:opacity-100 data-[state=closed]:opacity-0"
      aria-modal="true"
      role="dialog"
      aria-labelledby="{{ modal_id }}">
 
     <div data-{{ ctrl }}-target="dialog"
-         class="relative w-full max-w-md mx-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-xl opacity-0 scale-95 transition-all duration-200 transform">
+         class="relative w-full max-w-md mx-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-xl transition-all duration-200 transform data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=closed]:opacity-0 data-[state=closed]:scale-95" data-state="closed">
 
         <div class="p-6 sm:p-8">
             {# Modal header #}

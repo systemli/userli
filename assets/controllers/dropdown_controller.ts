@@ -4,8 +4,11 @@ import { Controller } from "@hotwired/stimulus";
  * Reusable dropdown controller for toggling menus.
  *
  * Supports two modes configured via the `mode` value:
- *   - "animated" (default): Uses opacity/scale CSS transitions.
- *   - "simple": Toggles the `hidden` class on the menu target.
+ *   - "animated" (default): the menu animates via opacity/scale variants.
+ *   - "simple": the menu is hidden via `data-[state=closed]:hidden`.
+ *
+ * Both modes flip `data-state="open|closed"` on the controller element, the
+ * menu and the arrow target; styling is done with `data-[state=...]:` variants.
  *
  * Targets:
  *   - button:  The toggle trigger element. Gets aria-expanded updated.
@@ -17,7 +20,8 @@ import { Controller } from "@hotwired/stimulus";
  * Usage (animated):
  *   <div data-controller="dropdown">
  *     <button data-dropdown-target="button" data-action="dropdown#toggle">...</button>
- *     <div data-dropdown-target="menu" class="opacity-0 scale-95 pointer-events-none ...">
+ *     <div data-dropdown-target="menu" data-state="closed"
+ *          class="data-[state=closed]:opacity-0 data-[state=closed]:scale-95 data-[state=closed]:pointer-events-none ...">
  *       ...
  *     </div>
  *   </div>
@@ -25,7 +29,7 @@ import { Controller } from "@hotwired/stimulus";
  * Usage (simple):
  *   <div data-controller="dropdown" data-dropdown-mode-value="simple">
  *     <button data-dropdown-target="button" data-action="dropdown#toggle">...</button>
- *     <div data-dropdown-target="menu" class="hidden">...</div>
+ *     <div data-dropdown-target="menu" data-state="closed" class="data-[state=closed]:hidden">...</div>
  *     <svg data-dropdown-target="iconOpen">...</svg>
  *     <svg data-dropdown-target="iconClose" class="hidden">...</svg>
  *   </div>
@@ -76,20 +80,12 @@ export default class extends Controller {
     if (!this.hasMenuTarget) return;
 
     this.isOpen = true;
+    this._setState("open");
 
     if (this.modeValue === "simple") {
-      this.menuTarget.classList.remove("hidden");
       if (this.hasIconOpenTarget) this.iconOpenTarget.classList.add("hidden");
       if (this.hasIconCloseTarget)
         this.iconCloseTarget.classList.remove("hidden");
-    } else {
-      this.menuTarget.classList.remove(
-        "opacity-0",
-        "scale-95",
-        "pointer-events-none",
-      );
-      this.menuTarget.classList.add("opacity-100", "scale-100");
-      if (this.hasArrowTarget) this.arrowTarget.classList.add("rotate-180");
     }
 
     if (this.hasButtonTarget) {
@@ -101,25 +97,24 @@ export default class extends Controller {
     if (!this.hasMenuTarget) return;
 
     this.isOpen = false;
+    this._setState("closed");
 
     if (this.modeValue === "simple") {
-      this.menuTarget.classList.add("hidden");
       if (this.hasIconOpenTarget)
         this.iconOpenTarget.classList.remove("hidden");
       if (this.hasIconCloseTarget) this.iconCloseTarget.classList.add("hidden");
-    } else {
-      this.menuTarget.classList.remove("opacity-100", "scale-100");
-      this.menuTarget.classList.add(
-        "opacity-0",
-        "scale-95",
-        "pointer-events-none",
-      );
-      if (this.hasArrowTarget) this.arrowTarget.classList.remove("rotate-180");
     }
 
     if (this.hasButtonTarget) {
       this.buttonTarget.setAttribute("aria-expanded", "false");
     }
+  }
+
+  /** Flips data-state on the controller element, menu and (optional) arrow. */
+  private _setState(state: "open" | "closed"): void {
+    (this.element as HTMLElement).dataset.state = state;
+    this.menuTarget.dataset.state = state;
+    if (this.hasArrowTarget) this.arrowTarget.dataset.state = state;
   }
 
   private _onOutsideClick(event: Event): void {
