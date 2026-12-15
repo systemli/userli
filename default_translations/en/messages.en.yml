@@ -631,6 +631,7 @@ admin:
     title: Application Settings
     description: Configure global application settings that affect all users
     save: Save Settings
+    sections: Settings sections
     category:
       app: Application Settings
       project: Project Settings

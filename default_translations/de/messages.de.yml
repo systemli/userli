@@ -611,6 +611,7 @@ admin:
     title: Anwendungseinstellungen
     description: Konfiguriere die globalen Anwendungseinstellungen, die alle Benutzer:innen betreffen
     save: Einstellungen speichern
+    sections: Einstellungsbereiche
     category:
       app: Anwendungseinstellungen
       project: Projekteinstellungen

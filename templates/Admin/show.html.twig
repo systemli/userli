@@ -31,8 +31,21 @@
                     'rfc_addresses': ['postmaster_address', 'abuse_address'],
                 } %}
 
+                {# Anchor navigation; the scrollspy controller highlights the section in view #}
+                <nav class="sticky top-0 z-20 -mx-2 rounded-lg border border-border bg-card/95 px-2 py-2 backdrop-blur" aria-label="{{ 'admin.form.sections'|trans }}" data-controller="scrollspy" data-scrollspy-offset-value="80">
+                    <ul class="flex flex-wrap gap-1">
+                        {% for category in categories|keys %}
+                            <li>
+                                <a href="#settings-{{ category }}" data-scrollspy-target="link" data-action="scrollspy#select" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground">
+                                    {{ ("admin.form.category." ~ category)|trans }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+
                 {% for category, fields in categories %}
-                    <div class="space-y-6 border-b border-gray-200 dark:border-gray-700 pb-8">
+                    <div id="settings-{{ category }}" class="scroll-mt-20 space-y-6 border-b border-gray-200 dark:border-gray-700 pb-8">
                         <div class="flex items-center mb-6">
                             {% set category_icon = {
                                 'app': 'heroicons:computer-desktop',
