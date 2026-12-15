@@ -241,6 +241,11 @@ Feature: Settings (Users)
 
     Then I should see "User has been updated successfully"
     And the User "mailcrypt@example.org" should have 0 security keys
+    And I should see "Recovery token for this user"
+    And I should not see "Recovery Token:"
+
+    When I reload the page
+    Then I should not see "Recovery token for this user"
 
   @javascript @settings-users @delete-modal
   Scenario: Admin can delete a user via modal

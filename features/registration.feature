@@ -33,7 +33,11 @@ Feature: registration
       | registration[password][second] | P4ssW0rt!!!1 |
     And I press "Submit"
 
-    Then I should be on "/register"
+    Then I should be on "/register/recovery_token"
+    And I should see text matching "Please copy and securely store this recovery token"
+
+    When I reload the page
+    Then I should be on "/register/recovery_token"
     And I should see text matching "Please copy and securely store this recovery token"
 
     When I am on "/logout"
