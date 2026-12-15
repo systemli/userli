@@ -24,6 +24,8 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
 final class RegistrationController extends AbstractController
 {
+    private const string SESSION_NEW_TOKEN_KEY = 'registration_new_recovery_token';
+
     public function __construct(
         private readonly RegistrationHandler $registrationHandler,
         private readonly VoucherRepository $voucherRepository,
@@ -115,12 +117,24 @@ final class RegistrationController extends AbstractController
         // all sensitive values from the user object
         $user->eraseCredentials();
 
-        $recoveryTokenAck = new RecoveryTokenConfirm();
-        $recoveryTokenAck->setRecoveryToken($recoveryToken);
+        // Kept in the session to keep it out of URLs and to make the next page survive reloads
+        $request->getSession()->set(self::SESSION_NEW_TOKEN_KEY, $recoveryToken);
+
+        return $this->redirectToRoute('register_recovery_token');
+    }
+
+    #[Route(path: '/register/recovery_token', name: 'register_recovery_token', methods: ['GET'])]
+    public function showRecoveryToken(Request $request): Response
+    {
+        $recoveryToken = $request->getSession()->get(self::SESSION_NEW_TOKEN_KEY);
+        if (!is_string($recoveryToken)) {
+            // Page opened directly or token already acknowledged
+            return $this->redirectToRoute('index');
+        }
 
         $recoveryTokenAckForm = $this->createForm(
             RecoveryTokenConfirmType::class,
-            $recoveryTokenAck,
+            new RecoveryTokenConfirm(),
             [
                 'action' => $this->generateUrl('register_recovery_token_submit'),
                 'method' => 'post',
@@ -138,22 +152,29 @@ final class RegistrationController extends AbstractController
     #[Route(path: '/register/recovery_token', name: 'register_recovery_token_submit', methods: ['POST'])]
     public function submitRecoveryToken(Request $request): Response
     {
-        $recoveryTokenAck = new RecoveryTokenConfirm();
+        $session = $request->getSession();
+        $recoveryToken = $session->get(self::SESSION_NEW_TOKEN_KEY);
+        if (!is_string($recoveryToken)) {
+            return $this->redirectToRoute('index');
+        }
+
         $recoveryTokenAckForm = $this->createForm(
             RecoveryTokenConfirmType::class,
-            $recoveryTokenAck
+            new RecoveryTokenConfirm()
         );
 
         $recoveryTokenAckForm->handleRequest($request);
 
         if ($recoveryTokenAckForm->isSubmitted() && $recoveryTokenAckForm->isValid()) {
+            $session->remove(self::SESSION_NEW_TOKEN_KEY);
+
             return $this->redirectToRoute('register_welcome');
         }
 
         return $this->render('Registration/recovery_token.html.twig',
             [
                 'form' => $recoveryTokenAckForm,
-                'recovery_token' => $recoveryTokenAck->getRecoveryToken(),
+                'recovery_token' => $recoveryToken,
             ]
         );
     }
