@@ -413,7 +413,7 @@ describe("AjaxAutocompleteController", () => {
 
       const options = element.querySelectorAll("[role='option']");
       expect(
-        options[0].classList.contains("bg-blue-50"),
+        options[0].classList.contains("bg-info-subtle"),
       ).toBe(true);
 
       // Arrow down to second option
@@ -421,7 +421,7 @@ describe("AjaxAutocompleteController", () => {
         new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
       );
       expect(
-        options[1].classList.contains("bg-blue-50"),
+        options[1].classList.contains("bg-info-subtle"),
       ).toBe(true);
 
       // Arrow up back to first
@@ -429,7 +429,7 @@ describe("AjaxAutocompleteController", () => {
         new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }),
       );
       expect(
-        options[0].classList.contains("bg-blue-50"),
+        options[0].classList.contains("bg-info-subtle"),
       ).toBe(true);
     });
 
