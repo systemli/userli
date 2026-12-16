@@ -122,6 +122,11 @@ class FormComponentsTest extends KernelTestCase
 
         self::assertStringContainsString('role="alert"', $error);
         self::assertStringNotContainsString('role="alert"', $info);
+        self::assertStringContainsString('role="status"', $info);
+        self::assertStringContainsString('bg-destructive-toast', $error);
+        self::assertStringContainsString('bg-info-toast', $info);
+        self::assertStringContainsString('bg-info-toast', (string) $this->renderTwigComponent('Toast', ['type' => 'unknown'], content: 'x'));
+        self::assertStringContainsString('data-flash-notification-auto-dismiss-value="5000"', (string) $this->renderTwigComponent('Toast', ['type' => 'success', 'auto_dismiss' => 5000], content: 'x'));
         self::assertStringContainsString('data-controller="flash-notification"', $info);
     }
 

@@ -2,43 +2,7 @@
     <div class="fixed top-28 right-4 z-40 space-y-3 max-w-sm w-full sm:max-w-md">
         {% for type, messages in app.session.flashbag.all %}
             {% for message in messages %}
-                <div class="flash-alert flex items-start p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 backdrop-blur-sm {% if type == 'error' %}bg-red-50/95 dark:bg-red-900/90 border-red-400 dark:border-red-500 text-destructive-subtle-foreground{% elseif type == 'success' %}bg-green-50/95 dark:bg-green-900/90 border-green-400 dark:border-green-500 text-success-subtle-foreground{% elseif type == 'info' %}bg-blue-50/95 dark:bg-blue-900/90 border-blue-400 dark:border-blue-500 text-info-subtle-foreground{% elseif type == 'warning' %}bg-amber-50/95 dark:bg-amber-900/90 border-amber-400 dark:border-amber-500 text-warning-subtle-foreground{% else %}bg-gray-50/95 dark:bg-gray-800/90 border-gray-400 dark:border-gray-500 text-gray-800 dark:text-gray-200{% endif %}"
-                     role="alert"
-                     aria-live="polite"
-                     data-controller="flash-notification"
-                     {% if type == 'success' %}data-flash-notification-auto-dismiss-value="5000"{% endif %}>
-
-                    <div class="flex-shrink-0 mr-3 mt-0.5">
-                        {% if type == 'error' %}
-                            {{ ux_icon('heroicons:x-circle-20-solid', {'class': 'w-5 h-5 text-destructive-icon'}) }}
-                        {% elseif type == 'success' %}
-                            {{ ux_icon('heroicons:check-circle-20-solid', {'class': 'w-5 h-5 text-green-400 dark:text-green-500'}) }}
-                        {% elseif type == 'info' %}
-                            {{ ux_icon('heroicons:information-circle-20-solid', {'class': 'w-5 h-5 text-blue-400 dark:text-blue-500'}) }}
-                        {% elseif type == 'warning' %}
-                            {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'class': 'w-5 h-5 text-warning-icon'}) }}
-                        {% else %}
-                            {{ ux_icon('heroicons:information-circle-20-solid', {'class': 'w-5 h-5 text-placeholder'}) }}
-                        {% endif %}
-                    </div>
-
-                    {# Message content #}
-                    <div class="flex-1 min-w-0">
-                        <p class="text-sm font-medium leading-5">
-                            {{ message|trans|safe_html }}
-                        </p>
-                    </div>
-
-                    {# Dismiss button #}
-                    <div class="flex-shrink-0 ml-4">
-                        <button type="button"
-                                class="inline-flex rounded-md p-1.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-transparent transition-colors {% if type == 'error' %}text-red-500 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-800 focus:ring-red-600{% elseif type == 'success' %}text-success-icon hover:bg-green-100 dark:hover:bg-green-800 focus:ring-green-600{% elseif type == 'info' %}text-blue-500 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-800 focus:ring-blue-600{% elseif type == 'warning' %}text-warning-icon hover:bg-amber-100 dark:hover:bg-amber-800 focus:ring-amber-600{% else %}text-caption hover:bg-accent focus:ring-gray-600{% endif %}"
-                                aria-label="{{ 'flashes.dismiss'|trans }}"
-                                data-action="flash-notification#dismiss">
-                            {{ ux_icon('heroicons:x-mark', {'class': 'w-4 h-4'}) }}
-                        </button>
-                    </div>
-                </div>
+                <twig:Toast :type="type" :auto_dismiss="type == 'success' ? 5000 : 0">{{ message|trans|safe_html }}</twig:Toast>
             {% endfor %}
         {% endfor %}
     </div>

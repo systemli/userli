@@ -109,6 +109,14 @@
   --warning-description: var(--color-amber-700);
   --warning-subtle: var(--color-amber-50);
   --warning-subtle-border: var(--color-amber-200);
+  --destructive-toast: color-mix(in oklab, var(--color-red-50) 95%, transparent);
+  --destructive-toast-accent: var(--color-red-400);
+  --success-toast: color-mix(in oklab, var(--color-green-50) 95%, transparent);
+  --success-toast-accent: var(--color-green-400);
+  --info-toast: color-mix(in oklab, var(--color-blue-50) 95%, transparent);
+  --info-toast-accent: var(--color-blue-400);
+  --warning-toast: color-mix(in oklab, var(--color-amber-50) 95%, transparent);
+  --warning-toast-accent: var(--color-amber-400);
 }
 
 .dark {
@@ -191,6 +199,14 @@
   --warning-description: var(--color-amber-300);
   --warning-subtle: color-mix(in oklab, var(--color-amber-900) 30%, transparent);
   --warning-subtle-border: var(--color-amber-800);
+  --destructive-toast: color-mix(in oklab, var(--color-red-900) 90%, transparent);
+  --destructive-toast-accent: var(--color-red-500);
+  --success-toast: color-mix(in oklab, var(--color-green-900) 90%, transparent);
+  --success-toast-accent: var(--color-green-500);
+  --info-toast: color-mix(in oklab, var(--color-blue-900) 90%, transparent);
+  --info-toast-accent: var(--color-blue-500);
+  --warning-toast: color-mix(in oklab, var(--color-amber-900) 90%, transparent);
+  --warning-toast-accent: var(--color-amber-500);
 }
 
 /* Exposes the tokens above as Tailwind utilities (bg-primary, text-muted-foreground, ...) */
@@ -287,6 +303,14 @@
   --color-warning-description: var(--warning-description);
   --color-warning-subtle: var(--warning-subtle);
   --color-warning-subtle-border: var(--warning-subtle-border);
+  --color-destructive-toast: var(--destructive-toast);
+  --color-destructive-toast-accent: var(--destructive-toast-accent);
+  --color-success-toast: var(--success-toast);
+  --color-success-toast-accent: var(--success-toast-accent);
+  --color-info-toast: var(--info-toast);
+  --color-info-toast-accent: var(--info-toast-accent);
+  --color-warning-toast: var(--warning-toast);
+  --color-warning-toast-accent: var(--warning-toast-accent);
 }
 
 /* Radius scale derived from --radius (default 0.25rem = Tailwind's defaults) */
