@@ -66,16 +66,14 @@
                     {{ form_errors(form) }}
 
                     <div>
-                        {{ form_label(form.code, null, {
-                            'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}
-                        }) }}
+                        {{ form_label(form.code) }}
                         {{ form_errors(form.code) }}
                         {{ form_widget(form.code, {
                             'attr': {
                                 'autofocus': '',
                                 'placeholder': 'form.twofactor-login-placeholder'|trans,
                                 'autocomplete': 'off',
-                                'class': 'w-full px-4 py-3 text-center text-lg tracking-widest border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring transition-colors duration-200 bg-input-background text-foreground'
+                                'class': 'text-center text-lg tracking-widest'
                             }
                         }) }}
                         <p class="mt-1 text-xs text-caption">

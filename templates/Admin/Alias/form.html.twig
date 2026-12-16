@@ -17,7 +17,7 @@
 
             <div class="space-y-6">
                 <div>
-                    {{ form_label(form.source, 'admin.alias.form.source.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.source, 'admin.alias.form.source.label') }}
                     {{ form_errors(form.source) }}
                     {{ form_widget(form.source) }}
                     <p class="mt-2 text-sm text-caption">
@@ -36,7 +36,7 @@
 
                 {% if form.destination is defined %}
                     <div>
-                        {{ form_label(form.destination, 'admin.alias.form.destination.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                        {{ form_label(form.destination, 'admin.alias.form.destination.label') }}
                         {{ form_errors(form.destination) }}
                         {{ form_widget(form.destination) }}
                         <p class="mt-2 text-sm text-caption">
@@ -47,7 +47,7 @@
 
                 {% if form.smtpQuotaLimits is defined %}
                     <div>
-                        {{ form_label(form.smtpQuotaLimits, 'admin.alias.form.smtp_quota_limits.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                        {{ form_label(form.smtpQuotaLimits, 'admin.alias.form.smtp_quota_limits.label') }}
                         {{ form_errors(form.smtpQuotaLimits) }}
                         {{ form_widget(form.smtpQuotaLimits) }}
                         <p class="mt-2 text-sm text-caption">
@@ -62,10 +62,7 @@
                         {{ 'admin.alias.form.cancel'|trans }}
                     </twig:Button>
                     {{ form_widget(form.submit, {
-                        label: is_edit ? 'admin.alias.form.submit.save' : 'admin.alias.form.submit.create',
-                        attr: {
-                            class: ''
-                        }
+                        label: is_edit ? 'admin.alias.form.submit.save' : 'admin.alias.form.submit.create'
                     }) }}
                 </div>
             </div>

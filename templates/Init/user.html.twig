@@ -36,13 +36,13 @@
                                 <p class="mt-2 text-sm text-muted-foreground">{{ "init_user.account-help"|trans }}</p>
                             </div>
                             <div>
-                                {{ form_label(form.password.first, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                                {{ form_label(form.password.first) }}
                                 {{ form_errors(form.password.first) }}
                                 {{ form_widget(form.password.first) }}
                             </div>
 
                             <div>
-                                {{ form_label(form.password.second, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                                {{ form_label(form.password.second) }}
                                 {{ form_widget(form.password.second) }}
                             </div>
                         </div>

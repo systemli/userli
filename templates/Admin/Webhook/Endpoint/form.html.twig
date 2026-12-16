@@ -18,12 +18,11 @@
 
             <div class="space-y-6">
                 <div>
-                    {{ form_label(form.url, 'admin.webhook.form.url.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.url, 'admin.webhook.form.url.label') }}
                     {{ form_errors(form.url) }}
                     {{ form_widget(form.url, {
                         attr: {
-                            placeholder: 'admin.webhook.form.url.placeholder',
-                            class: 'w-full px-4 py-3 border border-input rounded-lg bg-input-background text-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-colors'
+                            placeholder: 'admin.webhook.form.url.placeholder'
                         }
                     }) }}
                     <p class="mt-2 text-sm text-caption">
@@ -32,12 +31,11 @@
                 </div>
 
                 <div>
-                    {{ form_label(form.secret, 'admin.webhook.form.secret.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.secret, 'admin.webhook.form.secret.label') }}
                     {{ form_errors(form.secret) }}
                     {{ form_widget(form.secret, {
                         attr: {
-                            placeholder: 'admin.webhook.form.secret.placeholder',
-                            class: 'w-full px-4 py-3 border border-input rounded-lg bg-input-background text-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-colors'
+                            placeholder: 'admin.webhook.form.secret.placeholder'
                         }
                     }) }}
                     <p class="mt-2 text-sm text-caption">
@@ -46,7 +44,7 @@
                 </div>
 
                 <div>
-                    {{ form_label(form.events, 'admin.webhook.form.events.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.events, 'admin.webhook.form.events.label') }}
                     {{ form_errors(form.events) }}
                     {{ form_widget(form.events, { attr: { class: 'w-full' } }) }}
                     <p class="mt-2 text-sm text-caption">
@@ -64,8 +62,8 @@
                 </div>
 
                 <div class="flex items-center gap-3">
-                    {{ form_widget(form.enabled, { attr: { class: 'h-4 w-4 text-primary border-input rounded focus:ring-ring bg-input-background' } }) }}
-                    {{ form_label(form.enabled, 'admin.webhook.form.enabled.label', {'label_attr': {'class': 'text-sm font-medium text-label'}}) }}
+                    {{ form_widget(form.enabled) }}
+                    {{ form_label(form.enabled, 'admin.webhook.form.enabled.label') }}
                     {{ form_errors(form.enabled) }}
                 </div>
 
@@ -75,10 +73,7 @@
                         {{ 'admin.webhook.form.cancel'|trans }}
                     </twig:Button>
                     {{ form_widget(form.submit, {
-                        label: is_edit ? 'admin.webhook.form.submit.save' : 'admin.webhook.form.submit.create',
-                        attr: {
-                            class: ''
-                        }
+                        label: is_edit ? 'admin.webhook.form.submit.save' : 'admin.webhook.form.submit.create'
                     }) }}
                 </div>
             </div>

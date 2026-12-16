@@ -46,7 +46,7 @@
                      data-password-strength-min-length-value="12"
                      data-password-strength-min-length-label-value="{{ "form.password-min-length"|trans({'%min%': 12}) }}"
                 >
-                    {{ form_label(form.plainPassword.first, 'admin.alias.convert.form.password.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.plainPassword.first, 'admin.alias.convert.form.password.label') }}
                     {{ form_errors(form.plainPassword) }}
                     {{ form_widget(form.plainPassword.first, {'attr': {'data-password-strength-target': 'input', 'data-action': 'focus->password-strength#loadAndEvaluate:once input->password-strength#evaluate', 'autocomplete': 'new-password'}}) }}
                     {# Password strength meter #}
@@ -61,7 +61,7 @@
                 </div>
 
                 <div>
-                    {{ form_label(form.plainPassword.second, 'admin.alias.convert.form.password_confirmation.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.plainPassword.second, 'admin.alias.convert.form.password_confirmation.label') }}
                     {{ form_widget(form.plainPassword.second, {'attr': {'autocomplete': 'new-password'}}) }}
                 </div>
 
@@ -71,10 +71,7 @@
                         {{ 'admin.alias.form.cancel'|trans }}
                     </twig:Button>
                     {{ form_widget(form.submit, {
-                        label: 'admin.alias.convert.form.submit',
-                        attr: {
-                            class: ''
-                        }
+                        label: 'admin.alias.convert.form.submit'
                     }) }}
                 </div>
             </div>

@@ -67,7 +67,7 @@
                                 {%  if alias_creation_custom %}
                                 {{ form_start(custom_alias_form, {'attr': {'class': 'w-full'}}) }}
                                 <div class="mb-6">
-                                    {{ form_label(custom_alias_form.alias, "index.alias-custom-create"|trans, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                                    {{ form_label(custom_alias_form.alias, "index.alias-custom-create"|trans) }}
 
                                     <div class="mb-3">
                                         {{ form_widget(custom_alias_form.alias, {
@@ -198,7 +198,7 @@
                                     </label>
                                     <div class="mb-3">
                                         <div class="mt-3">
-                                            {{ form_label(random_alias_form.note, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                                            {{ form_label(random_alias_form.note) }}
                                             {{ form_widget(random_alias_form.note, {
                                                 'attr': {
                                                     'class': 'w-full'
