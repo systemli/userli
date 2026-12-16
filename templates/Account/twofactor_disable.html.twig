@@ -13,7 +13,7 @@
         <div class="mb-6">{% include 'Account/_twofactor_back.html.twig' %}</div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Left column: 2FA Status and Disable Form -->
-                <div class="bg-card rounded-xl shadow-sm border border-border p-6 sm:p-8">
+                <twig:Card>
                     <div class="flex items-center mb-4">
                         <div class="w-12 h-12 bg-success-soft rounded-xl flex items-center justify-center mr-4">
                             <!-- Heroicon name: outline/shield-check -->
@@ -52,7 +52,7 @@
                     </div>
 
                     {{ form_end(form) }}
-                </div>
+                </twig:Card>
 
                 <!-- Right column: Information -->
                 {% include 'Account/_twofactor_info.html.twig' %}

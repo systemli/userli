@@ -20,7 +20,7 @@
 
                 <!-- Right column: Form (2/3) -->
                 <div class="lg:col-span-2">
-                    <div class="bg-card rounded-xl shadow-sm border border-border p-6 sm:p-8">
+                    <twig:Card>
                         {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
                         {{ form_errors(form) }}
 
@@ -39,7 +39,7 @@
                             }) }}
                         </div>
                         {{ form_end(form) }}
-                    </div>
+                    </twig:Card>
                 </div>
             </div>
         </div>

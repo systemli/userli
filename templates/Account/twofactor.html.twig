@@ -10,25 +10,25 @@
 
 {% macro status(enabled, label, warning = false) %}
     {% if enabled and warning %}
-        <span class="inline-flex items-center px-2 py-1 bg-warning-soft text-warning-subtle-foreground text-xs font-medium rounded-full">
-            {{ ux_icon('heroicons:exclamation-triangle-20-solid', {class: 'w-3 h-3 mr-1'}) }}
+        <twig:Badge variant="warning">
+            {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'aria-hidden': 'true'}) }}
             {{ label }}
-        </span>
+        </twig:Badge>
     {% elseif enabled %}
-        <span class="inline-flex items-center px-2 py-1 bg-success-soft text-success-subtle-foreground text-xs font-medium rounded-full">
-            {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-3 h-3 mr-1'}) }}
+        <twig:Badge variant="success">
+            {{ ux_icon('heroicons:check-circle-20-solid', {'aria-hidden': 'true'}) }}
             {{ label }}
-        </span>
+        </twig:Badge>
     {% else %}
-        <span class="inline-flex items-center px-2 py-1 bg-muted text-label text-xs font-medium rounded-full">
+        <twig:Badge variant="neutral" class="text-label">
             {{ label }}
-        </span>
+        </twig:Badge>
     {% endif %}
 {% endmacro %}
 
 {% block page_content %}
     <div class="space-y-8" data-controller="modal">
-        <div class="flex items-center justify-between gap-4 bg-card rounded-xl shadow-sm border border-border p-6" data-twofactor-status>
+        <twig:Card class="flex items-center justify-between gap-4 p-6 sm:p-6" data-twofactor-status>
             <div class="flex items-center">
                 <div class="w-12 h-12 {{ user.twofactorEnabled ? 'bg-success-soft' : 'bg-warning-soft' }} rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
                     {% if user.twofactorEnabled %}
@@ -46,7 +46,7 @@
                     </p>
                 </div>
             </div>
-        </div>
+        </twig:Card>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {# Authenticator app #}
