@@ -79,19 +79,17 @@
                         </div>
                         <div class="flex gap-2">
                             {% if pagination.page > 1 %}
-                                <a href="{{ path('admin_user_notification_index', {page: pagination.page - 1, search: search, type: type}|filter(v => v)) }}"
-                                   class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
-                                    {{ ux_icon('heroicons:chevron-left', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user-notification.pagination.newer'|trans }}
-                                </a>
+                                <twig:Button variant="outline" size="sm" href="{{ path('admin_user_notification_index', {page: pagination.page - 1, search: search, type: type}|filter(v => v)) }}">
+                                    {{ ux_icon('heroicons:chevron-left', {class: 'size-4'}) }} {{ 'admin.user-notification.pagination.newer'|trans }}
+                                </twig:Button>
                             {% endif %}
                             <span class="inline-flex items-center px-3 py-1.5 text-sm text-muted-foreground">
                                 {{ 'admin.user-notification.pagination.page'|trans({'%page%': pagination.page, '%totalPages%': pagination.totalPages}) }}
                             </span>
                             {% if pagination.page < pagination.totalPages %}
-                                <a href="{{ path('admin_user_notification_index', {page: pagination.page + 1, search: search, type: type}|filter(v => v)) }}"
-                                   class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
-                                    {{ 'admin.user-notification.pagination.older'|trans }} {{ ux_icon('heroicons:chevron-right', {class: 'w-4 h-4 ml-1'}) }}
-                                </a>
+                                <twig:Button variant="outline" size="sm" href="{{ path('admin_user_notification_index', {page: pagination.page + 1, search: search, type: type}|filter(v => v)) }}">
+                                    {{ 'admin.user-notification.pagination.older'|trans }} {{ ux_icon('heroicons:chevron-right', {class: 'size-4'}) }}
+                                </twig:Button>
                             {% endif %}
                         </div>
                     </div>

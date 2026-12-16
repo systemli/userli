@@ -46,7 +46,7 @@
                     {% endblock %}
                 {% endembed %}
 
-                {% include 'Admin/_pagination.html.twig' with {
+                {{ component('Pagination', {
                     index_route: 'admin_app_password_index',
                     total_key: 'admin.app-password.pagination.total',
                     previous_key: 'admin.app-password.pagination.newer',
@@ -55,7 +55,7 @@
                     pagination: pagination,
                     search: search,
                     extra_params: {domain: selectedDomain}|filter(v => v),
-                } %}
+                }) }}
             {% endif %}
         </div>
     </div>

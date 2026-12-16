@@ -58,11 +58,10 @@
                 {% endif %}
 
                 <div class="flex items-center justify-between pt-6">
-                    <a href="{{ path('admin_alias_index') }}"
-                       class="inline-flex items-center px-6 py-3 text-sm font-medium text-label bg-input-background border border-input rounded-lg hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
-                        {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-2'}) }}
+                    <twig:Button variant="outline" size="lg" href="{{ path('admin_alias_index') }}">
+                        {{ ux_icon('heroicons:arrow-left', {class: 'size-4'}) }}
                         {{ 'admin.alias.form.cancel'|trans }}
-                    </a>
+                    </twig:Button>
                     {{ form_widget(form.submit, {
                         label: is_edit ? 'admin.alias.form.submit.save' : 'admin.alias.form.submit.create',
                         attr: {

@@ -16,7 +16,7 @@ class ComponentsTest extends KernelTestCase
     public static function buttonVariants(): iterable
     {
         yield ['default', 'bg-primary'];
-        yield ['secondary', 'bg-secondary'];
+        yield ['success', 'bg-success-solid'];
         yield ['outline', 'border-input'];
         yield ['ghost', 'hover:bg-accent'];
         yield ['destructive', 'bg-destructive'];

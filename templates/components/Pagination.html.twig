@@ -1,4 +1,4 @@
-{# Same contract as Admin/_pagination: index_route, total_key, previous_key, next_key, page_key, pagination (PaginatedResult), search, extra_params #}
+{# Props: index_route, total_key, previous_key, next_key, page_key, pagination (PaginatedResult), search, extra_params #}
 {% props index_route = '', total_key = '', previous_key = '', next_key = '', page_key = '', pagination = null, search = '', extra_params = {} %}
 {% set params = {search: search}|merge(extra_params|default({})) %}
 {% if pagination and pagination.totalPages > 1 %}
@@ -9,7 +9,7 @@
         <div class="flex items-center gap-2">
             {% if pagination.page > 1 %}
                 <twig:Button variant="outline" size="sm" href="{{ path(index_route, {page: pagination.page - 1}|merge(params)|filter(v => v)) }}" rel="prev">
-                    {{ ux_icon('heroicons:chevron-left', {class: 'size-4', 'aria-hidden': 'true'}) }}{{ previous_key|trans }}
+                    {{ ux_icon('heroicons:chevron-left', {class: 'size-4', 'aria-hidden': 'true'}) }} {{ previous_key|trans }}
                 </twig:Button>
             {% endif %}
             <span class="px-2 text-sm text-muted-foreground">

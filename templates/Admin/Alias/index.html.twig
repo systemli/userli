@@ -9,11 +9,10 @@
 
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2">
-                    <a href="{{ path('admin_alias_create') }}"
-                       class="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
-                        {{ ux_icon('heroicons:plus', {class: 'w-4 h-4 mr-2'}) }}
+                    <twig:Button href="{{ path('admin_alias_create') }}">
+                        {{ ux_icon('heroicons:plus', {class: 'size-4'}) }}
                         {{ 'admin.alias.create.button'|trans }}
-                    </a>
+                    </twig:Button>
                 </div>
 
                 {% include 'Admin/_search_form.html.twig' with {
@@ -96,7 +95,7 @@
                     {% endblock %}
                 {% endembed %}
 
-                {% include 'Admin/_pagination.html.twig' with {
+                {{ component('Pagination', {
                     index_route: 'admin_alias_index',
                     total_key: 'admin.alias.pagination.total',
                     previous_key: 'admin.alias.pagination.previous',
@@ -105,7 +104,7 @@
                     pagination: pagination,
                     search: search,
                     extra_params: {deleted: deleted, domain: selectedDomain}|filter(v => v and v not in ['active', 'all']),
-                } %}
+                }) }}
             {% endif %}
         </div>
 

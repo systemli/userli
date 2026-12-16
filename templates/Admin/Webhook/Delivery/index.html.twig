@@ -8,10 +8,9 @@
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:paper-airplane" title="{{ 'admin.webhook.deliveries.heading'|trans }}" description="{{ 'admin.webhook.deliveries.subtitle'|trans }}" />
 
             <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <a href="{{ path('admin_webhook_endpoint_index') }}"
-                   class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
-                    {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.webhook.actions.back'|trans }}
-                </a>
+                <twig:Button variant="outline" size="sm" href="{{ path('admin_webhook_endpoint_index') }}">
+                    {{ ux_icon('heroicons:arrow-left', {class: 'size-4'}) }} {{ 'admin.webhook.actions.back'|trans }}
+                </twig:Button>
                 <div class="flex flex-wrap items-center gap-4">
                     <div class="flex items-center gap-2">
                         <label for="event-filter" class="text-sm text-hint">{{ 'admin.webhook.deliveries.filter.event'|trans }}:</label>
@@ -101,19 +100,17 @@
                     </div>
                     <div class="flex gap-2">
                         {% if page > 1 %}
-                            <a href="{{ path('admin_webhook_delivery_index', {id: endpoint.id, page: page - 1, status: status, eventType: eventType}|filter(v => v)) }}"
-                               class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
-                                {{ ux_icon('heroicons:chevron-left', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.webhook.deliveries.pagination.newer'|trans }}
-                            </a>
+                            <twig:Button variant="outline" size="sm" href="{{ path('admin_webhook_delivery_index', {id: endpoint.id, page: page - 1, status: status, eventType: eventType}|filter(v => v)) }}">
+                                {{ ux_icon('heroicons:chevron-left', {class: 'size-4'}) }} {{ 'admin.webhook.deliveries.pagination.newer'|trans }}
+                            </twig:Button>
                         {% endif %}
                         <span class="inline-flex items-center px-3 py-1.5 text-sm text-muted-foreground">
                             {{ 'admin.webhook.deliveries.pagination.page'|trans({'%page%': page, '%totalPages%': totalPages}) }}
                         </span>
                         {% if page < totalPages %}
-                            <a href="{{ path('admin_webhook_delivery_index', {id: endpoint.id, page: page + 1, status: status, eventType: eventType}|filter(v => v)) }}"
-                               class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
-                                {{ 'admin.webhook.deliveries.pagination.older'|trans }} {{ ux_icon('heroicons:chevron-right', {class: 'w-4 h-4 ml-1'}) }}
-                            </a>
+                            <twig:Button variant="outline" size="sm" href="{{ path('admin_webhook_delivery_index', {id: endpoint.id, page: page + 1, status: status, eventType: eventType}|filter(v => v)) }}">
+                                {{ 'admin.webhook.deliveries.pagination.older'|trans }} {{ ux_icon('heroicons:chevron-right', {class: 'size-4'}) }}
+                            </twig:Button>
                         {% endif %}
                     </div>
                 </div>

@@ -13,10 +13,9 @@
             <twig:SectionHeader as="h3" class="mb-6" tone="success" icon="heroicons:arrow-path" title="{{ 'admin.user.restore.form.title'|trans }}" description="{{ user.email }}" />
 
             <div class="mb-6">
-                <a href="{{ path('admin_user_show', {id: user.id}) }}"
-                   class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
-                    {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.show.back_to_user'|trans }}
-                </a>
+                <twig:Button variant="outline" size="sm" href="{{ path('admin_user_show', {id: user.id}) }}">
+                    {{ ux_icon('heroicons:arrow-left', {class: 'size-4'}) }} {{ 'admin.user.show.back_to_user'|trans }}
+                </twig:Button>
             </div>
 
             <div class="mb-6 p-4 bg-warning-subtle border border-warning-subtle-border rounded-lg">
@@ -56,11 +55,10 @@
                 </div>
 
                 <div class="flex items-center justify-between pt-6">
-                    <a href="{{ path('admin_user_show', {id: user.id}) }}"
-                       class="inline-flex items-center px-6 py-3 text-sm font-medium text-label bg-input-background border border-input rounded-lg hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
-                        {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-2'}) }}
+                    <twig:Button variant="outline" size="lg" href="{{ path('admin_user_show', {id: user.id}) }}">
+                        {{ ux_icon('heroicons:arrow-left', {class: 'size-4'}) }}
                         {{ 'admin.user.form.cancel'|trans }}
-                    </a>
+                    </twig:Button>
                     {{ form_widget(form.submit, {
                         label: 'admin.user.restore.form.submit',
                         attr: {
