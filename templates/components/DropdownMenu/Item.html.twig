@@ -1,11 +1,8 @@
-{% props href = null, icon = null, variant = 'default' %}
-{% set variants = {
-    default: 'text-popover-foreground hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent',
-    destructive: 'text-destructive hover:bg-destructive/10 focus-visible:bg-destructive/10',
-} %}
-{% set classes = ('flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0 ' ~ variants[variant] ~ ' ' ~ attributes.render('class'))|tailwind_merge %}
+{% props href = null, icon = null, active = false %}
+{# Menu entry: a link when href is given, a button otherwise. #}
+{% set classes = ('group flex items-center gap-3 rounded-2xl px-3 py-3 text-sm transition-all duration-300 ' ~ (active ? 'bg-muted font-medium text-foreground' : 'text-label hover:bg-subtle hover:text-foreground') ~ ' ' ~ attributes.render('class'))|tailwind_merge %}
 {% set inner %}
-    {%- if icon %}{{ ux_icon(icon, {'aria-hidden': 'true'}) }}{% endif -%}
+    {%- if icon %}{{ ux_icon(icon, {class: 'size-4 text-placeholder group-hover:text-muted-foreground', 'aria-hidden': 'true'}) }}{% endif -%}
     {%- block content %}{% endblock -%}
 {% endset %}
 {% if href %}

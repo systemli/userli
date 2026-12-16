@@ -113,11 +113,21 @@ class FormComponentsTest extends KernelTestCase
 
     public function testDropdownMenuStartsClosed(): void
     {
-        $html = (string) $this->renderTwigComponent('DropdownMenu');
+        $html = (string) $this->renderTwigComponent('DropdownMenu', ['menu_class' => 'w-48', 'trigger_title' => 'Language']);
 
         self::assertStringContainsString('data-controller="dropdown"', $html);
         self::assertStringContainsString('aria-expanded="false"', $html);
-        self::assertStringContainsString('data-[state=closed]:hidden', $html);
+        self::assertStringContainsString('title="Language"', $html);
+        self::assertStringContainsString('data-[state=closed]:opacity-0', $html);
+        self::assertStringContainsString('w-48', $html);
+    }
+
+    public function testDropdownMenuItemMarksActiveEntry(): void
+    {
+        $html = (string) $this->renderTwigComponent('DropdownMenu:Item', ['href' => '/de', 'active' => true], content: 'Deutsch');
+
+        self::assertStringContainsString('<a href="/de" role="menuitem"', $html);
+        self::assertStringContainsString('bg-muted', $html);
     }
 
     public function testStepperMarksCurrentStep(): void

@@ -1,13 +1,24 @@
-{% props align = 'end', trigger_class = '' %}
-{% set aligns = {
-    start: 'left-0 origin-top-left',
-    end: 'right-0 origin-top-right',
-} %}
-<div data-controller="dropdown" data-state="closed" class="{{ ('relative inline-block ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
-    <button type="button" data-dropdown-target="button" data-action="dropdown#toggle" aria-expanded="false" aria-haspopup="menu" class="{{ ('inline-flex items-center gap-2 rounded-md text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 ' ~ trigger_class)|tailwind_merge }}">
+{% props trigger_class = '', trigger_title = null, menu_class = '' %}
+{#
+    Popover menu driven by the dropdown Stimulus controller.
+    Block "trigger" fills the toggle button (styled with trigger_class), the content block fills the panel.
+    menu_class sets the panel width (e.g. w-48); the panel opens below the trigger, aligned right.
+#}
+<div data-controller="dropdown" class="{{ ('relative ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    <button type="button"
+            data-dropdown-target="button"
+            data-action="dropdown#toggle"
+            aria-expanded="false"
+            aria-haspopup="true"
+            {%- if trigger_title %} title="{{ trigger_title }}"{% endif %}
+            class="{{ trigger_class }}">
         {%- block trigger %}{% endblock -%}
     </button>
-    <div data-dropdown-target="menu" data-state="closed" role="menu" aria-orientation="vertical" class="absolute z-50 mt-2 min-w-48 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-sm data-[state=closed]:hidden {{ aligns[align] }}">
+    <div data-dropdown-target="menu"
+         data-state="closed"
+         role="menu"
+         aria-orientation="vertical"
+         class="{{ ('absolute right-0 z-50 mt-3 origin-top-right divide-y divide-muted rounded-3xl bg-card shadow-2xl ring-1 ring-popover-ring transition-all duration-300 focus:outline-none data-[state=closed]:pointer-events-none data-[state=closed]:scale-95 data-[state=closed]:opacity-0 data-[state=open]:scale-100 data-[state=open]:opacity-100 ' ~ menu_class)|tailwind_merge }}">
         {%- block content %}{% endblock -%}
     </div>
 </div>
