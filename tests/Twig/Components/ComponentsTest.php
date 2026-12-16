@@ -106,13 +106,13 @@ class ComponentsTest extends KernelTestCase
 
     public static function badgeVariants(): iterable
     {
-        yield ['default', 'bg-primary'];
-        yield ['secondary', 'bg-secondary'];
-        yield ['outline', 'text-foreground'];
-        yield ['destructive', 'bg-destructive/10'];
-        yield ['success', 'bg-success/10'];
-        yield ['warning', 'bg-warning/10'];
-        yield ['info', 'bg-info/10'];
+        yield ['neutral', 'text-badge-foreground'];
+        yield ['muted', 'text-muted-foreground'];
+        yield ['brand', 'bg-brand-soft'];
+        yield ['success', 'bg-success-soft'];
+        yield ['warning', 'bg-warning-soft'];
+        yield ['destructive', 'bg-destructive-soft'];
+        yield ['unknown', 'text-badge-foreground'];
     }
 
     #[DataProvider('badgeVariants')]
@@ -122,6 +122,14 @@ class ComponentsTest extends KernelTestCase
 
         self::assertStringContainsString($expected, $html);
         self::assertStringContainsString('New', $html);
+    }
+
+    public function testBadgeOmitsFalseAttributes(): void
+    {
+        $html = (string) $this->renderTwigComponent('Badge', ['title' => false, 'data-controller' => 'tooltip'], content: 'Admin');
+
+        self::assertStringNotContainsString('title', $html);
+        self::assertStringContainsString('data-controller="tooltip"', $html);
     }
 
     public static function alertVariants(): iterable

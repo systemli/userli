@@ -84,9 +84,9 @@
                                 </td>
                                 <td class="px-4 py-3">
                                     {% if voucher.redeemed %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.voucher.status.redeemed'|trans }}</span>
+                                        <twig:Badge variant="success">{{ 'admin.voucher.status.redeemed'|trans }}</twig:Badge>
                                     {% else %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-badge-foreground">{{ 'admin.voucher.status.unredeemed'|trans }}</span>
+                                        <twig:Badge>{{ 'admin.voucher.status.unredeemed'|trans }}</twig:Badge>
                                     {% endif %}
                                 </td>
                                 <td class="px-4 py-3 text-right">

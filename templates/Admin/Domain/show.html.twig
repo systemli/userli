@@ -27,9 +27,9 @@
                         <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.domain.show.invitation_enabled'|trans }}</dt>
                         <dd class="mt-1">
                             {% if domain.invitationSettings.enabled %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.domain.show.invitation_enabled_yes'|trans }}</span>
+                                <twig:Badge variant="success">{{ 'admin.domain.show.invitation_enabled_yes'|trans }}</twig:Badge>
                             {% else %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground">{{ 'admin.domain.show.invitation_enabled_no'|trans }}</span>
+                                <twig:Badge variant="muted">{{ 'admin.domain.show.invitation_enabled_no'|trans }}</twig:Badge>
                             {% endif %}
                         </dd>
                     </div>
@@ -37,9 +37,9 @@
                         <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.domain.show.auto_invitations'|trans }}</dt>
                         <dd class="mt-1">
                             {% if domain.invitationSettings.limit > 0 %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.domain.show.auto_invitations_yes'|trans({'%limit%': domain.invitationSettings.limit}) }}</span>
+                                <twig:Badge variant="success">{{ 'admin.domain.show.auto_invitations_yes'|trans({'%limit%': domain.invitationSettings.limit}) }}</twig:Badge>
                             {% else %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground">{{ 'admin.domain.show.auto_invitations_no'|trans }}</span>
+                                <twig:Badge variant="muted">{{ 'admin.domain.show.auto_invitations_no'|trans }}</twig:Badge>
                             {% endif %}
                         </dd>
                     </div>

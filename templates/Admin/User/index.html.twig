@@ -107,7 +107,7 @@
                                 <td class="px-4 py-3">
                                     <div class="flex flex-wrap gap-1">
                                         {% for role in user.roles %}
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-label">{{ role_label(role) }}</span>
+                                            <twig:Badge>{{ role_label(role) }}</twig:Badge>
                                         {% endfor %}
                                     </div>
                                 </td>

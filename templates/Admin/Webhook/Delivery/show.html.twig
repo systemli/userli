@@ -36,19 +36,18 @@
                         <dl class="text-sm divide-y divide-gray-100 dark:divide-gray-700 border border-border rounded-lg overflow-hidden">
                             <div class="flex justify-between gap-4 px-4 py-2 bg-subtle">
                                 <dt class="font-medium text-description">{{ 'admin.webhook.delivery.event'|trans }}</dt>
-                                <dd class="text-foreground"><span
-                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-soft text-info-subtle-foreground">{{ delivery.type }}</span>
+                                <dd class="text-foreground"><twig:Badge variant="brand">{{ delivery.type }}</twig:Badge>
                                 </dd>
                             </div>
                             <div class="flex justify-between gap-4 px-4 py-2 dark:bg-gray-800">
                                 <dt class="font-medium text-description">{{ 'admin.webhook.delivery.status'|trans }}</dt>
                                 <dd>
                                     {% if delivery.success %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.webhook.deliveries.status.delivered'|trans }}</span>
+                                        <twig:Badge variant="success">{{ 'admin.webhook.deliveries.status.delivered'|trans }}</twig:Badge>
                                     {% elseif delivery.error %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive-soft text-destructive-subtle-foreground">{{ 'admin.webhook.deliveries.status.failed'|trans }}</span>
+                                        <twig:Badge variant="destructive">{{ 'admin.webhook.deliveries.status.failed'|trans }}</twig:Badge>
                                     {% else %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-badge-foreground">{{ 'admin.webhook.deliveries.status.pending'|trans }}</span>
+                                        <twig:Badge>{{ 'admin.webhook.deliveries.status.pending'|trans }}</twig:Badge>
                                     {% endif %}
                                 </dd>
                             </div>

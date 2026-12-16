@@ -60,13 +60,10 @@
                                 </td>
                                 <td class="px-4 py-3">
                                     {% set display_status = announcement.status.value in ['queued', 'failed'] ? announcement.status.value : (announcement.delivered ? 'sent' : 'delivering') %}
-                                    {% set status_classes = {
-                                        sent: 'bg-success-soft text-success-subtle-foreground',
-                                        failed: 'bg-destructive-soft text-destructive-subtle-foreground',
-                                    } %}
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ status_classes[display_status] ?? 'bg-warning-soft text-warning-subtle-foreground' }}">
+                                    {% set status_variants = {sent: 'success', failed: 'destructive'} %}
+                                    <twig:Badge variant="{{ status_variants[display_status] ?? 'warning' }}">
                                         {{ ('admin.announcement.status.' ~ display_status)|trans }}
-                                    </span>
+                                    </twig:Badge>
                                 </td>
                                 <td class="px-4 py-3 text-sm text-caption">
                                     {{ announcement.creationTime|format_datetime('short', 'short') }}

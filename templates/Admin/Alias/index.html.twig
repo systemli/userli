@@ -68,9 +68,9 @@
                                 </td>
                                 <td class="px-4 py-3">
                                     {% if alias.deleted %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive-soft text-destructive-subtle-foreground">{{ 'admin.alias.status.deleted'|trans }}</span>
+                                        <twig:Badge variant="destructive">{{ 'admin.alias.status.deleted'|trans }}</twig:Badge>
                                     {% else %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.alias.status.active'|trans }}</span>
+                                        <twig:Badge variant="success">{{ 'admin.alias.status.active'|trans }}</twig:Badge>
                                     {% endif %}
                                 </td>
                                 <td class="px-4 py-3 text-right">
