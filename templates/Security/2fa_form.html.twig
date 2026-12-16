@@ -31,22 +31,21 @@
 
     <form method="post" action="{{ checkPathUrl ? checkPathUrl : path(checkPathRoute) }}" class="space-y-6" novalidate>
         <div>
-            <label for="_auth_code" class="block text-sm font-medium text-label mb-2">
+            <twig:Label for="_auth_code" class="block mb-2 leading-5 text-label">
                 {{ "form.twofactor-login-auth-code"|trans }}
                 <span class="text-destructive ml-1" aria-label="required">*</span>
-            </label>
-            <input
-                type="text"
+            </twig:Label>
+            <twig:Input
+                size="lg"
                 id="_auth_code"
                 name="{{ authCodeParameterName }}"
                 autocomplete="off"
                 required
                 autofocus
-                placeholder="{{ "form.twofactor-login-placeholder"|trans }}"
-                class="w-full px-4 py-3 border border-input rounded-lg bg-input-background text-foreground placeholder-placeholder focus:ring-2 focus:ring-ring focus:border-ring transition-colors duration-200{% if authenticationError %} border-destructive{% endif %}"
-                aria-describedby="{% if authenticationError %}auth-code-error{% else %}auth-code-help{% endif %}"
-                {% if authenticationError %}aria-invalid="true"{% endif %}
-            >
+                placeholder="{{ 'form.twofactor-login-placeholder'|trans }}"
+                :invalid="authenticationError ? true : false"
+                class="{{ authenticationError ? 'border-destructive' : '' }}"
+                aria-describedby="{{ authenticationError ? 'auth-code-error' : 'auth-code-help' }}" />
             {% if authenticationError %}
                 <div id="auth-code-error" class="mt-2 text-xs text-destructive">
                     {{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}
