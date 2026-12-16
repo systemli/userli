@@ -13,14 +13,7 @@
         <div class="mb-6">{% include 'Account/_twofactor_back.html.twig' %}</div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <twig:Card>
-                <div class="flex items-center mb-4">
-                    <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
-                        {{ ux_icon('heroicons:key', {'class': 'w-6 h-6 text-brand'}) }}
-                    </div>
-                    <h2 class="text-xl font-semibold text-foreground">
-                        {{ "account.webauthn.create"|trans }}
-                    </h2>
-                </div>
+                <twig:SectionHeader icon="heroicons:key" class="mb-4" :title="'account.webauthn.create'|trans" />
 
                 <p class="text-description mb-6">
                     {{ "account.webauthn.create-description"|trans }}
@@ -71,10 +64,7 @@
 
         <twig:Card>
             {% if credentials is empty %}
-                <div class="text-center py-8 text-caption">
-                    {{ ux_icon('heroicons:key', {class: 'w-12 h-12 mx-auto mb-3 text-icon-muted'}) }}
-                    <p class="text-sm">{{ "account.webauthn.empty"|trans }}</p>
-                </div>
+                <twig:EmptyState size="sm" icon="heroicons:key" :description="'account.webauthn.empty'|trans" />
             {% else %}
                 <div class="space-y-2">
                     {% for item in credentials %}

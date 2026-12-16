@@ -1,4 +1,4 @@
-{% props title = '', description = null, icon = null, tone = 'brand', as = 'h2' %}
+{% props title = '', description = null, icon = null, tone = 'brand', size = 'default', as = 'h2' %}
 {% set tag = as in ['h2', 'h3'] ? as : 'h2' %}
 {% set tones = {
     brand: {tile: 'bg-brand-soft', icon: 'text-brand'},
@@ -7,15 +7,21 @@
     destructive: {tile: 'bg-destructive-soft', icon: 'text-destructive'},
 } %}
 {% set t = tones[tone] ?? tones.brand %}
+{# sm: compact heading inside a card section #}
+{% set sizes = {
+    default: {tile: 'mr-4 size-12', icon: 'size-6', title: 'text-xl'},
+    sm: {tile: 'mr-3 size-10', icon: 'size-5', title: 'text-lg'},
+} %}
+{% set z = sizes[size] ?? sizes.default %}
 <div class="{{ ('flex flex-wrap items-center justify-between gap-4 ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
     <div class="flex items-center">
         {% if icon %}
-            <div class="mr-4 flex size-12 shrink-0 items-center justify-center rounded-xl {{ t.tile }}">
-                {{ ux_icon(icon, {class: 'size-6 ' ~ t.icon, 'aria-hidden': 'true'}) }}
+            <div class="flex shrink-0 items-center justify-center rounded-xl {{ z.tile }} {{ t.tile }}">
+                {{ ux_icon(icon, {class: z.icon ~ ' ' ~ t.icon, 'aria-hidden': 'true'}) }}
             </div>
         {% endif %}
         <div>
-            <{{ tag }} class="text-xl font-semibold text-foreground">{{ title }}</{{ tag }}>
+            <{{ tag }} class="{{ z.title }} font-semibold text-foreground">{{ title }}</{{ tag }}>
             {% if description %}<p class="mt-1 text-sm text-caption">{{ description }}</p>{% endif %}
         </div>
     </div>

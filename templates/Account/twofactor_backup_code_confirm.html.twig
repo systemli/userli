@@ -13,15 +13,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Left column: Backup Codes and Acknowledgment Form -->
                 <twig:Card>
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-success-soft rounded-xl flex items-center justify-center mr-4">
-                            <!-- Heroicon name: outline/key -->
-                            {{ ux_icon('heroicons:key', {'class': 'w-6 h-6 text-success'}) }}
-                        </div>
-                        <h2 class="text-xl font-semibold text-foreground">
-                            {{ "account.twofactor.backup-ack-lead"|trans }}
-                        </h2>
-                    </div>
+                    <twig:SectionHeader icon="heroicons:key" tone="success" class="mb-4" :title="'account.twofactor.backup-ack-lead'|trans" />
 
                     <p class="text-description mb-6">
                         {{ "account.twofactor.backup-ack-description"|trans }}

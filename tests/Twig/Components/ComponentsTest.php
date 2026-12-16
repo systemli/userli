@@ -222,6 +222,16 @@ class ComponentsTest extends KernelTestCase
         $empty = (string) $this->renderTwigComponent('EmptyState', ['title' => 'Nothing', 'icon' => 'heroicons:key']);
         self::assertStringContainsString('Nothing', $empty);
 
+        $smallSection = (string) $this->renderTwigComponent('SectionHeader', ['title' => 'S', 'icon' => 'heroicons:key', 'size' => 'sm', 'tone' => 'warning']);
+        self::assertStringContainsString('size-10', $smallSection);
+        self::assertStringContainsString('text-lg', $smallSection);
+        self::assertStringContainsString('bg-warning-soft', $smallSection);
+
+        $smallEmpty = (string) $this->renderTwigComponent('EmptyState', ['description' => 'None yet', 'icon' => 'heroicons:inbox', 'size' => 'sm']);
+        self::assertStringContainsString('py-8', $smallEmpty);
+        self::assertStringContainsString('None yet', $smallEmpty);
+        self::assertStringNotContainsString('<h3', $smallEmpty);
+
         self::assertStringContainsString('<a ', (string) $this->renderTwigComponent('StatCard', ['label' => 'L', 'value' => '3', 'href' => '/x']));
         self::assertStringContainsString('<div', (string) $this->renderTwigComponent('StatCard', ['label' => 'L', 'value' => '3']));
     }

@@ -29,23 +29,10 @@
 {% block page_content %}
     <div class="space-y-8" data-controller="modal">
         <twig:Card class="flex items-center justify-between gap-4 p-6 sm:p-6" data-twofactor-status>
-            <div class="flex items-center">
-                <div class="w-12 h-12 {{ user.twofactorEnabled ? 'bg-success-soft' : 'bg-warning-soft' }} rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
-                    {% if user.twofactorEnabled %}
-                        {{ ux_icon('heroicons:shield-check', {'class': 'w-6 h-6 text-success'}) }}
-                    {% else %}
-                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-6 h-6 text-warning-icon'}) }}
-                    {% endif %}
-                </div>
-                <div>
-                    <h2 class="text-lg font-semibold text-foreground">
-                        {{ (user.twofactorEnabled ? "account.twofactor.overview-enabled" : "account.twofactor.overview-disabled")|trans }}
-                    </h2>
-                    <p class="text-sm text-description">
-                        {{ (user.twofactorEnabled ? "account.twofactor.overview-enabled-description" : "account.twofactor.enable-description")|trans }}
-                    </p>
-                </div>
-            </div>
+            <twig:SectionHeader :icon="user.twofactorEnabled ? 'heroicons:shield-check' : 'heroicons:exclamation-triangle'"
+                                :tone="user.twofactorEnabled ? 'success' : 'warning'"
+                                :title="(user.twofactorEnabled ? 'account.twofactor.overview-enabled' : 'account.twofactor.overview-disabled')|trans"
+                                :description="(user.twofactorEnabled ? 'account.twofactor.overview-enabled-description' : 'account.twofactor.enable-description')|trans" />
         </twig:Card>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
