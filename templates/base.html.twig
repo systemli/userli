@@ -30,7 +30,7 @@
 </head>
 <body class="bg-background transition-colors duration-200">
     {# Skip link for keyboard users #}
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-white focus:dark:bg-gray-800 focus:text-gray-900 focus:dark:text-gray-100 focus:rounded-lg focus:shadow-lg focus:ring-2 focus:ring-blue-500">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-white focus:dark:bg-gray-800 focus:text-gray-900 focus:dark:text-gray-100 focus:rounded-lg focus:shadow-lg focus:ring-2 focus:ring-ring">
         {{ 'accessibility.skip-to-content'|trans }}
     </a>
 
@@ -53,7 +53,7 @@
                 <div class="mb-8 sm:mb-12">
                     <div class="text-center">
                         {% block page_title %}
-                            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+                            <h1 class="text-3xl sm:text-4xl font-bold text-foreground mb-2">
                                 {{ block('subtitle')|raw }}
                             </h1>
                         {% endblock %}

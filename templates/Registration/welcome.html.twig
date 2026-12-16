@@ -12,7 +12,7 @@
 
 {% block page_content %}
     <div class="max-w-4xl mx-auto">
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-8 sm:p-12">
+        <div class="bg-card rounded-xl shadow-sm border border-border p-8 sm:p-12">
             <div class="prose prose-lg dark:prose-invert max-w-none">
                 <h3>{{ 'welcome.setup.headline'|trans }}</h3>
                 {% if webmail_url is not empty %}
@@ -45,7 +45,7 @@
 
             <div class="mt-8 text-right">
                 <a href="{{ path('account') }}"
-                   class="inline-flex items-center px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors duration-200">
+                   class="inline-flex items-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200">
                     {{ "welcome.next-button"|trans }}
                     {{ ux_icon('heroicons:arrow-right', {'class': 'w-5 h-5 ml-2'}) }}
                 </a>

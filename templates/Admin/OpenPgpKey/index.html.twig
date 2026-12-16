@@ -2,7 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.openpgp-key.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:key',
@@ -46,16 +46,16 @@
                 } %}
                     {% block table_body %}
                         {% for key in pagination.items %}
-                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                                <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">{{ key.id }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-gray-900 dark:text-gray-100">{{ key.email }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-gray-500 dark:text-gray-300">{{ key.keyId }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-gray-500 dark:text-gray-300">{{ key.keyFingerprint }}</td>
-                                <td class="px-4 py-3 text-sm text-gray-500 dark:text-gray-300">
+                            <tr class="hover:bg-subtle">
+                                <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ key.id }}</td>
+                                <td class="px-4 py-3 text-sm font-mono text-foreground">{{ key.email }}</td>
+                                <td class="px-4 py-3 text-sm font-mono text-caption">{{ key.keyId }}</td>
+                                <td class="px-4 py-3 text-sm font-mono text-caption">{{ key.keyFingerprint }}</td>
+                                <td class="px-4 py-3 text-sm text-caption">
                                     {% if key.keyExpireTime %}
                                         {{ key.keyExpireTime|format_datetime('short', 'short') }}
                                     {% else %}
-                                        <span class="text-gray-400 dark:text-gray-500">{{ 'admin.openpgp-key.table.no-expiry'|trans }}</span>
+                                        <span class="text-placeholder">{{ 'admin.openpgp-key.table.no-expiry'|trans }}</span>
                                     {% endif %}
                                 </td>
                             </tr>

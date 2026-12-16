@@ -5,7 +5,7 @@
         <button type="button"
                 data-controller="dark-mode"
                 data-action="dark-mode#toggle"
-                class="hidden sm:inline-flex items-center justify-center p-2 rounded-2xl text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all duration-300 hover:scale-105"
+                class="navbar-action hidden sm:inline-flex items-center justify-center p-2 rounded-2xl text-navbar-muted-foreground hover:text-navbar-foreground hover:bg-navbar-accent focus:outline-none focus:ring-2 focus:ring-navbar-ring transition-all duration-300 hover:scale-105"
                 title="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}"
                 aria-label="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}"
                 aria-pressed="false">
@@ -18,32 +18,32 @@
         {# User Dropdown - Visible on md screens and up #}
         <div class="hidden md:block relative" data-controller="dropdown">
             <button type="button"
-                    class="bg-white/10 hover:bg-white/20 flex text-sm rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent transition-all duration-300 hover:scale-105 backdrop-blur-sm max-w-xs"
+                    class="navbar-action bg-navbar-accent hover:bg-navbar-active flex text-sm rounded-2xl focus:outline-none focus:ring-2 focus:ring-navbar-ring focus:ring-offset-2 focus:ring-offset-transparent transition-all duration-300 hover:scale-105 backdrop-blur-sm max-w-xs"
                     data-dropdown-target="button"
                     data-action="dropdown#toggle"
                     aria-expanded="false"
                     aria-haspopup="true">
                 <span class="sr-only">{{ "navbar.open-user-menu"|trans }}</span>
                 <div class="flex items-center px-2 lg:px-3 py-2 space-x-2 min-w-0">
-                    {{ ux_icon('heroicons:user-solid', {class: 'w-5 h-5 text-gray-300 flex-shrink-0'}) }}
-                    <span class="text-gray-300 text-sm font-medium hidden lg:block truncate min-w-0" title="{{ app.user.email }}">{{ app.user.email }}</span>
-                    {{ ux_icon('heroicons:chevron-down', {class: 'w-4 h-4 text-gray-300 transition-transform duration-200 flex-shrink-0 data-[state=open]:rotate-180', 'data-dropdown-target': 'arrow'}) }}
+                    {{ ux_icon('heroicons:user-solid', {class: 'w-5 h-5 text-navbar-muted-foreground flex-shrink-0'}) }}
+                    <span class="text-navbar-muted-foreground text-sm font-medium hidden lg:block truncate min-w-0" title="{{ app.user.email }}">{{ app.user.email }}</span>
+                    {{ ux_icon('heroicons:chevron-down', {class: 'w-4 h-4 text-navbar-muted-foreground transition-transform duration-200 flex-shrink-0 data-[state=open]:rotate-180', 'data-dropdown-target': 'arrow'}) }}
                 </div>
             </button>
 
             {# Dropdown menu #}
-            <div class="absolute right-0 z-50 mt-3 w-72 sm:w-80 origin-top-right bg-white dark:bg-gray-800 rounded-3xl shadow-2xl ring-1 ring-black/10 dark:ring-white/10 divide-y divide-gray-100 dark:divide-gray-700 focus:outline-none transition-all duration-300 data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=closed]:opacity-0 data-[state=closed]:scale-95 data-[state=closed]:pointer-events-none" data-state="closed"
+            <div class="absolute right-0 z-50 mt-3 w-72 sm:w-80 origin-top-right bg-card rounded-3xl shadow-2xl ring-1 ring-black/10 dark:ring-white/10 divide-y divide-gray-100 dark:divide-gray-700 focus:outline-none transition-all duration-300 data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=closed]:opacity-0 data-[state=closed]:scale-95 data-[state=closed]:pointer-events-none" data-state="closed"
                  data-dropdown-target="menu"
                  role="menu"
                  aria-orientation="vertical">
                 <div class="px-5 py-4" role="none">
-                    <div class="text-xs text-gray-500 dark:text-gray-300">{{ "navbar.signed-in-as"|trans }}</div>
-                    <div class="font-semibold break-all text-sm leading-5 text-gray-700 dark:text-gray-300 mt-1">{{ app.user.email }}</div>
+                    <div class="text-xs text-caption">{{ "navbar.signed-in-as"|trans }}</div>
+                    <div class="font-semibold break-all text-sm leading-5 text-label mt-1">{{ app.user.email }}</div>
                 </div>
 
                 <div class="px-5 py-3" role="none">
                     {# Language Switcher in User Dropdown #}
-                    <div class="text-xs font-semibold text-gray-500 dark:text-gray-300 uppercase tracking-wider mb-2">
+                    <div class="text-xs font-semibold text-caption uppercase tracking-wider mb-2">
                         {{ "navbar.language"|trans }}
                     </div>
                     {% include '_locale_switcher.html.twig' with {'dropdown_mode': true} %}
@@ -51,9 +51,9 @@
 
                 <div class="p-2" role="none">
                     <a href="{{ path('logout') }}"
-                       class="group flex items-center px-3 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-gray-100 transition-all duration-300 rounded-2xl"
+                       class="group flex items-center px-3 py-3 text-sm text-label hover:bg-subtle hover:text-foreground transition-all duration-300 rounded-2xl"
                        role="menuitem">
-                        {{ ux_icon('heroicons:arrow-right-on-rectangle', {class: 'w-4 h-4 mr-3 text-gray-400 dark:text-gray-500 group-hover:text-gray-500 dark:group-hover:text-gray-400'}) }}
+                        {{ ux_icon('heroicons:arrow-right-on-rectangle', {class: 'w-4 h-4 mr-3 text-placeholder group-hover:text-muted-foreground'}) }}
                         {{ "navbar_right.logout"|trans }}
                     </a>
                 </div>
@@ -64,7 +64,7 @@
         <div class="md:hidden flex items-center">
             {# Mobile menu button #}
             <button type="button"
-                    class="bg-white/10 hover:bg-white/20 inline-flex items-center justify-center p-2 rounded-2xl text-gray-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50 transition-all duration-300 hover:scale-105 backdrop-blur-sm"
+                    class="navbar-action bg-navbar-accent hover:bg-navbar-active inline-flex items-center justify-center p-2 rounded-2xl text-navbar-muted-foreground hover:text-navbar-foreground focus:outline-none focus:ring-2 focus:ring-navbar-ring transition-all duration-300 hover:scale-105 backdrop-blur-sm"
                     data-dropdown-target="button"
                     data-action="dropdown#toggle"
                     aria-controls="mobile-menu"
@@ -84,7 +84,7 @@
         <button type="button"
                 data-controller="dark-mode"
                 data-action="dark-mode#toggle"
-                class="inline-flex items-center justify-center p-2 rounded-2xl text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all duration-300 hover:scale-105"
+                class="navbar-action inline-flex items-center justify-center p-2 rounded-2xl text-navbar-muted-foreground hover:text-navbar-foreground hover:bg-navbar-accent focus:outline-none focus:ring-2 focus:ring-navbar-ring transition-all duration-300 hover:scale-105"
                 title="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}"
                 aria-label="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}">
             {# Sun icon (shown in dark mode) #}
@@ -94,7 +94,7 @@
         </button>
 
         <a href="{{ path('login') }}"
-           class="flex items-center justify-center text-white hover:text-gray-200 px-3 lg:px-4 py-2 rounded-2xl text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:scale-105">
+           class="flex items-center justify-center text-navbar-foreground hover:text-navbar-hover-foreground px-3 lg:px-4 py-2 rounded-2xl text-sm font-medium transition-all duration-300 hover:bg-navbar-accent hover:scale-105">
             {{ ux_icon('heroicons:arrow-right-on-rectangle', {class: 'w-4 h-4 mr-2 flex-shrink-0'}) }}
             {{ "navbar_right.login"|trans }}
         </a>

@@ -3,7 +3,7 @@
 {% form_theme form 'Form/fields.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ domain.name }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:pencil-square',
@@ -13,7 +13,7 @@
             } %}
 
             <div class="mb-6">
-                <p class="text-lg font-semibold text-gray-900 dark:text-gray-100 font-mono">{{ domain.name }}</p>
+                <p class="text-lg font-semibold text-foreground font-mono">{{ domain.name }}</p>
             </div>
 
             {{ form_start(form) }}
@@ -30,10 +30,10 @@
                             'data-invitation-settings-target': 'invitationsToggle',
                             'data-action': 'change->invitation-settings#invitationsChanged',
                         }}) }}
-                        <div class="w-11 h-6 bg-gray-200 dark:bg-gray-600 rounded-full peer peer-checked:bg-blue-600 dark:peer-checked:bg-blue-500 peer-focus:ring-2 peer-focus:ring-blue-500 dark:peer-focus:ring-blue-400 peer-focus:ring-offset-2 dark:peer-focus:ring-offset-gray-800 transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all after:duration-200 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full"></div>
+                        <div class="w-11 h-6 bg-gray-200 dark:bg-gray-600 rounded-full peer peer-checked:bg-primary peer-focus:ring-2 peer-focus:ring-ring peer-focus:ring-offset-2 peer-focus:ring-offset-card transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all after:duration-200 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full"></div>
                     </label>
                     <div>
-                        {{ form_label(form.invitationEnabled, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer'}}) }}
+                        {{ form_label(form.invitationEnabled, null, {'label_attr': {'class': 'block text-sm font-medium text-label cursor-pointer'}}) }}
                         {{ form_help(form.invitationEnabled) }}
                         {{ form_errors(form.invitationEnabled) }}
                     </div>
@@ -49,11 +49,11 @@
                                data-invitation-settings-target="autoToggle"
                                data-action="change->invitation-settings#autoChanged"
                         />
-                        <div class="w-11 h-6 bg-gray-200 dark:bg-gray-600 rounded-full peer peer-checked:bg-blue-600 dark:peer-checked:bg-blue-500 peer-focus:ring-2 peer-focus:ring-blue-500 dark:peer-focus:ring-blue-400 peer-focus:ring-offset-2 dark:peer-focus:ring-offset-gray-800 transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all after:duration-200 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full"></div>
+                        <div class="w-11 h-6 bg-gray-200 dark:bg-gray-600 rounded-full peer peer-checked:bg-primary peer-focus:ring-2 peer-focus:ring-ring peer-focus:ring-offset-2 peer-focus:ring-offset-card transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all after:duration-200 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full"></div>
                     </label>
                     <div>
-                        <span class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ 'admin.domain.form.auto_invitations'|trans }}</span>
-                        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ 'admin.domain.form.auto_invitations_help'|trans }}</p>
+                        <span class="block text-sm font-medium text-label">{{ 'admin.domain.form.auto_invitations'|trans }}</span>
+                        <p class="mt-1 text-xs text-muted-foreground">{{ 'admin.domain.form.auto_invitations_help'|trans }}</p>
                     </div>
                 </div>
 
@@ -61,11 +61,11 @@
                 <div class="hidden"
                      data-invitation-settings-target="limitSection"
                 >
-                    {{ form_label(form.invitationLimit, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'}}) }}
+                    {{ form_label(form.invitationLimit, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
                     {{ form_errors(form.invitationLimit) }}
                     {{ form_widget(form.invitationLimit, {
                         attr: {
-                            class: 'w-32 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 transition-colors',
+                            class: 'w-32 px-4 py-3 border border-input rounded-lg bg-input-background text-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-colors',
                             'data-invitation-settings-target': 'limitInput',
                             'data-action': 'change->invitation-settings#limitChanged',
                         }
@@ -77,11 +77,11 @@
                 <div class="hidden"
                      data-invitation-settings-target="waitingPeriodSection"
                 >
-                    {{ form_label(form.waitingPeriodDays, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'}}) }}
+                    {{ form_label(form.waitingPeriodDays, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
                     {{ form_errors(form.waitingPeriodDays) }}
                     {{ form_widget(form.waitingPeriodDays, {
                         attr: {
-                            class: 'w-32 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 transition-colors'
+                            class: 'w-32 px-4 py-3 border border-input rounded-lg bg-input-background text-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-colors'
                         }
                     }) }}
                     {{ form_help(form.waitingPeriodDays) }}
@@ -89,14 +89,14 @@
 
                 <div class="flex items-center justify-between pt-6">
                     <a href="{{ path('admin_domain_show', {id: domain.id}) }}"
-                       class="inline-flex items-center px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors">
+                       class="inline-flex items-center px-6 py-3 text-sm font-medium text-label bg-input-background border border-input rounded-lg hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
                         {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-2'}) }}
                         {{ 'admin.domain.form.cancel'|trans }}
                     </a>
                     {{ form_widget(form.submit, {
                         label: 'admin.domain.edit.submit',
                         attr: {
-                            class: 'inline-flex items-center px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors'
+                            class: 'inline-flex items-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors'
                         }
                     }) }}
                 </div>

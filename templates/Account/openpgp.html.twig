@@ -10,14 +10,14 @@
     <div class="max-w-3xl mx-auto" data-controller="modal delete-modal">
         {# Brief information explanation #}
         <div class="mb-8 text-center">
-            <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
+            <p class="text-lg text-description leading-relaxed max-w-3xl mx-auto">
                 {{ "openpgp.information-details"|trans|raw }}
             </p>
         </div>
 
         {# ── Your Email ──────────────────────────────────── #}
         <div class="mb-8">
-            <h2 class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+            <h2 class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
                 {{ ux_icon('heroicons:user', {'class': 'w-4 h-4'}) }}
                 {{ "openpgp.your-email"|trans }}
             </h2>
@@ -32,7 +32,7 @@
 
         {% if alias_identities|length > 0 %}
             <div class="mb-8">
-                <h2 class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+                <h2 class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
                     {{ ux_icon('heroicons:at-symbol', {'class': 'w-4 h-4'}) }}
                     {{ "openpgp.alias-addresses"|trans }}
                 </h2>

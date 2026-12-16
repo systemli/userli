@@ -55,6 +55,43 @@
   --destructive-subtle-foreground: var(--color-red-800);
   --destructive-icon: var(--color-red-400);
   --overlay: rgb(0 0 0 / 0.5);
+  --description: var(--color-gray-600);
+  --caption: var(--color-gray-500);
+  --brand: var(--color-blue-600);
+  --brand-soft: var(--color-blue-100);
+  --link: var(--brand);
+  --subtle: var(--color-gray-50);
+  --subtle-border: var(--color-gray-200);
+  --selected: var(--color-gray-900);
+  --selected-foreground: var(--color-white);
+  --destructive-soft: var(--color-red-100);
+  --success-soft: var(--color-green-100);
+  --success-subtle-foreground: var(--color-green-800);
+  --success-icon: var(--color-green-500);
+  --warning-soft: var(--color-yellow-100);
+  --warning-subtle-foreground: var(--color-yellow-800);
+  --info-subtle-foreground: var(--color-blue-800);
+  --navbar: color-mix(in oklab, var(--color-gray-900) 95%, transparent);
+  --navbar-border: color-mix(in oklab, var(--color-gray-700) 50%, transparent);
+  --navbar-foreground: var(--color-white);
+  --navbar-muted-foreground: var(--color-gray-300);
+  --navbar-hover-foreground: var(--color-gray-200);
+  --navbar-accent: color-mix(in oklab, var(--color-white) 10%, transparent);
+  --navbar-active: color-mix(in oklab, var(--color-white) 20%, transparent);
+  --navbar-ring: color-mix(in oklab, var(--color-white) 50%, transparent);
+  --sidebar: color-mix(in oklab, var(--color-gray-50) 80%, transparent);
+  --sidebar-border: color-mix(in oklab, var(--color-gray-200) 60%, transparent);
+  --sidebar-accent: color-mix(in oklab, var(--color-white) 50%, transparent);
+  --brand-subtle: var(--color-blue-50);
+  --brand-subtle-hover: var(--color-blue-100);
+  --info-subtle: var(--color-blue-50);
+  --info-subtle-border: var(--color-blue-200);
+  --success-subtle: var(--color-green-50);
+  --success-subtle-border: var(--color-green-200);
+  --input-hover: var(--color-gray-50);
+  --destructive-solid: var(--color-red-600);
+  --destructive-solid-hover: var(--color-red-700);
+  --destructive-solid-foreground: var(--color-white);
 }
 
 .dark {
@@ -95,6 +132,32 @@
   --destructive-subtle-border: var(--color-red-800);
   --destructive-subtle-foreground: var(--color-red-200);
   --destructive-icon: var(--color-red-500);
+  --description: var(--color-gray-300);
+  --caption: var(--color-gray-300);
+  --brand: var(--color-blue-400);
+  --brand-soft: color-mix(in oklab, var(--color-blue-900) 50%, transparent);
+  --subtle: var(--color-gray-700);
+  --subtle-border: var(--color-gray-600);
+  --selected: var(--color-gray-700);
+  --destructive-soft: color-mix(in oklab, var(--color-red-900) 50%, transparent);
+  --success-soft: color-mix(in oklab, var(--color-green-900) 50%, transparent);
+  --success-subtle-foreground: var(--color-green-200);
+  --success-icon: var(--color-green-400);
+  --warning-soft: color-mix(in oklab, var(--color-yellow-900) 50%, transparent);
+  --warning-subtle-foreground: var(--color-yellow-200);
+  --info-subtle-foreground: var(--color-blue-200);
+  --sidebar: color-mix(in oklab, var(--color-gray-800) 80%, transparent);
+  --sidebar-border: color-mix(in oklab, var(--color-gray-700) 60%, transparent);
+  --sidebar-accent: color-mix(in oklab, var(--color-gray-700) 50%, transparent);
+  --brand-subtle: color-mix(in oklab, var(--color-blue-900) 50%, transparent);
+  --brand-subtle-hover: var(--color-blue-900);
+  --info-subtle: color-mix(in oklab, var(--color-blue-900) 30%, transparent);
+  --info-subtle-border: var(--color-blue-800);
+  --success-subtle: color-mix(in oklab, var(--color-green-900) 30%, transparent);
+  --success-subtle-border: var(--color-green-800);
+  --input-hover: var(--color-gray-600);
+  --destructive-solid: var(--color-red-500);
+  --destructive-solid-hover: var(--color-red-600);
 }
 
 /* Exposes the tokens above as Tailwind utilities (bg-primary, text-muted-foreground, ...) */
@@ -137,6 +200,43 @@
   --color-destructive-subtle-foreground: var(--destructive-subtle-foreground);
   --color-destructive-icon: var(--destructive-icon);
   --color-overlay: var(--overlay);
+  --color-description: var(--description);
+  --color-caption: var(--caption);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-link: var(--link);
+  --color-subtle: var(--subtle);
+  --color-subtle-border: var(--subtle-border);
+  --color-selected: var(--selected);
+  --color-selected-foreground: var(--selected-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success-soft: var(--success-soft);
+  --color-success-subtle-foreground: var(--success-subtle-foreground);
+  --color-success-icon: var(--success-icon);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-subtle-foreground: var(--warning-subtle-foreground);
+  --color-info-subtle-foreground: var(--info-subtle-foreground);
+  --color-navbar: var(--navbar);
+  --color-navbar-border: var(--navbar-border);
+  --color-navbar-foreground: var(--navbar-foreground);
+  --color-navbar-muted-foreground: var(--navbar-muted-foreground);
+  --color-navbar-hover-foreground: var(--navbar-hover-foreground);
+  --color-navbar-accent: var(--navbar-accent);
+  --color-navbar-active: var(--navbar-active);
+  --color-navbar-ring: var(--navbar-ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-subtle-hover: var(--brand-subtle-hover);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-subtle-border: var(--info-subtle-border);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-subtle-border: var(--success-subtle-border);
+  --color-input-hover: var(--input-hover);
+  --color-destructive-solid: var(--destructive-solid);
+  --color-destructive-solid-hover: var(--destructive-solid-hover);
+  --color-destructive-solid-foreground: var(--destructive-solid-foreground);
 }
 
 /* Radius scale derived from --radius (default 0.25rem = Tailwind's defaults) */

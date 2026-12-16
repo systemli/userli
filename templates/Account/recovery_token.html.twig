@@ -12,14 +12,14 @@
     <div class="max-w-5xl mx-auto">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <!-- Left column: Form or Token -->
-                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+                    <div class="bg-card rounded-xl shadow-sm border border-border p-6 sm:p-8">
                         {% if recovery_token is defined %}
                             <!-- Token display -->
                             <div class="flex items-center mb-4">
-                                <div class="w-10 h-10 bg-yellow-100 dark:bg-yellow-900/50 rounded-xl flex items-center justify-center mr-3">
+                                <div class="w-10 h-10 bg-warning-soft rounded-xl flex items-center justify-center mr-3">
                                     {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-yellow-600 dark:text-yellow-400'}) }}
                                 </div>
-                                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                                <h3 class="text-lg font-semibold text-foreground">
                                     {{ "recovery-token.created-headline"|trans }}
                                 </h3>
                             </div>
@@ -31,17 +31,17 @@
                                 <div class="bg-yellow-50 dark:bg-yellow-900/30 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-6">
                                     <div class="flex">
                                         {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-yellow-400 dark:text-yellow-500 mt-0.5 mr-3'}) }}
-                                        <div class="text-sm text-yellow-800 dark:text-yellow-200">
+                                        <div class="text-sm text-warning-subtle-foreground">
                                             <p>{{ "recovery-token.set"|trans }}</p>
                                             <p class="mt-1">{{ 'recovery-token.set-extra'|trans }}</p>
                                         </div>
                                     </div>
                                 </div>
                             {% else %}
-                                <div class="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg p-4 mb-6">
+                                <div class="bg-destructive-subtle border border-destructive-subtle-border rounded-lg p-4 mb-6">
                                     <div class="flex">
-                                        {{ ux_icon('heroicons:x-circle', {'class': 'w-5 h-5 text-red-400 dark:text-red-500 mt-0.5 mr-3'}) }}
-                                        <div class="text-sm text-red-800 dark:text-red-200">
+                                        {{ ux_icon('heroicons:x-circle', {'class': 'w-5 h-5 text-destructive-icon mt-0.5 mr-3'}) }}
+                                        <div class="text-sm text-destructive-subtle-foreground">
                                             {{ "recovery-token.unset"|trans }}
                                         </div>
                                     </div>
@@ -52,7 +52,7 @@
                             {{ form_errors(form) }}
 
                             <div>
-                                {{ form_label(form.password, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'}}) }}
+                                {{ form_label(form.password, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
                                 {{ form_errors(form.password) }}
                                 {{ form_widget(form.password, {
                                     'attr': {
@@ -74,17 +74,17 @@
                     </div>
 
                     <!-- Right column: Information -->
-                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+                    <div class="bg-card rounded-xl shadow-sm border border-border p-6 sm:p-8">
                         <div class="flex items-center mb-6">
-                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/50 rounded-full flex items-center justify-center mr-4">
-                                {{ ux_icon('heroicons:information-circle', {'class': 'w-5 h-5 text-blue-600 dark:text-blue-400'}) }}
+                            <div class="w-10 h-10 bg-brand-soft rounded-full flex items-center justify-center mr-4">
+                                {{ ux_icon('heroicons:information-circle', {'class': 'w-5 h-5 text-brand'}) }}
                             </div>
-                            <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100">{{ "openpgp.information"|trans }}</h2>
+                            <h2 class="text-xl font-semibold text-foreground">{{ "openpgp.information"|trans }}</h2>
                         </div>
 
-                        <div class="space-y-4 text-gray-700 dark:text-gray-300">
+                        <div class="space-y-4 text-label">
                             <p class="font-medium">{{ "recovery-token.created-info"|trans }}</p>
-                            <hr class="my-4 border-gray-200 dark:border-gray-700" />
+                            <hr class="my-4 border-border" />
                             <p>{{ "recovery-token.displayed-once"|trans }}</p>
                         </div>
                     </div>

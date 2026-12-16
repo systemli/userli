@@ -4,7 +4,7 @@
 {% form_theme form 'Form/fields.html.twig' %}
 
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:plus',
@@ -18,29 +18,29 @@
 
             <div class="space-y-6">
                 <div>
-                    {{ form_label(form.name, label_key, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'}}) }}
+                    {{ form_label(form.name, label_key, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
                     {{ form_errors(form.name) }}
                     {{ form_widget(form.name, {
                         attr: {
                             placeholder: placeholder_key,
-                            class: 'w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 transition-colors'
+                            class: 'w-full px-4 py-3 border border-input rounded-lg bg-input-background text-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-colors'
                         }
                     }) }}
-                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-300">
+                    <p class="mt-2 text-sm text-caption">
                         {{ help_key|trans }}
                     </p>
                 </div>
 
                 <div class="flex items-center justify-between pt-6">
                     <a href="{{ path(cancel_route) }}"
-                       class="inline-flex items-center px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors">
+                       class="inline-flex items-center px-6 py-3 text-sm font-medium text-label bg-input-background border border-input rounded-lg hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
                         {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-2'}) }}
                         {{ cancel_key|trans }}
                     </a>
                     {{ form_widget(form.submit, {
                         label: submit_key,
                         attr: {
-                            class: 'inline-flex items-center px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors'
+                            class: 'inline-flex items-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors'
                         }
                     }) }}
                 </div>

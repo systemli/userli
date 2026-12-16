@@ -38,27 +38,27 @@
 {% set modal_id = modal_id|default('confirm-modal-title') %}
 
 {% if variant == 'info' %}
-    {% set icon_bg = 'bg-blue-100 dark:bg-blue-900/50' %}
-    {% set icon_color = 'text-blue-600 dark:text-blue-400' %}
+    {% set icon_bg = 'bg-brand-soft' %}
+    {% set icon_color = 'text-brand' %}
     {% set icon_name = 'heroicons:arrow-path' %}
-    {% set btn_bg = 'bg-blue-600 dark:bg-blue-500 hover:bg-blue-700 dark:hover:bg-blue-600 focus:ring-blue-500' %}
+    {% set btn_bg = 'bg-primary text-primary-foreground hover:bg-primary-hover focus:ring-ring' %}
 {% else %}
-    {% set icon_bg = 'bg-red-100 dark:bg-red-900/50' %}
-    {% set icon_color = 'text-red-600 dark:text-red-400' %}
+    {% set icon_bg = 'bg-destructive-soft' %}
+    {% set icon_color = 'text-destructive' %}
     {% set icon_name = 'heroicons:exclamation-triangle' %}
-    {% set btn_bg = 'bg-red-600 dark:bg-red-500 hover:bg-red-700 dark:hover:bg-red-600 focus:ring-red-500' %}
+    {% set btn_bg = 'bg-destructive-solid text-destructive-solid-foreground hover:bg-destructive-solid-hover focus:ring-red-500' %}
 {% endif %}
 
 <div data-{{ ctrl }}-target="overlay"
      data-action="click->{{ ctrl }}#backdropClose"
      hidden data-state="closed"
-     class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity duration-200 data-[state=open]:opacity-100 data-[state=closed]:opacity-0"
+     class="fixed inset-0 z-50 flex items-center justify-center bg-overlay backdrop-blur-sm transition-opacity duration-200 data-[state=open]:opacity-100 data-[state=closed]:opacity-0"
      aria-modal="true"
      role="dialog"
      aria-labelledby="{{ modal_id }}">
 
     <div data-{{ ctrl }}-target="dialog"
-         class="relative w-full max-w-md mx-4 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-xl transition-all duration-200 transform data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=closed]:opacity-0 data-[state=closed]:scale-95" data-state="closed">
+         class="relative w-full max-w-md mx-4 bg-card rounded-2xl border border-border shadow-xl transition-all duration-200 transform data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=closed]:opacity-0 data-[state=closed]:scale-95" data-state="closed">
 
         <div class="p-6 sm:p-8">
             {# Modal header #}
@@ -69,12 +69,12 @@
                     </div>
                     <h3 id="{{ modal_id }}"
                         data-{{ ctrl }}-target="title"
-                        class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                        class="text-lg font-semibold text-foreground">
                     </h3>
                 </div>
                 <button type="button"
                         data-action="{{ ctrl }}#close"
-                        class="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">
+                        class="p-2 text-gray-400 hover:text-description rounded-lg hover:bg-accent transition-colors duration-200">
                     {{ ux_icon('heroicons:x-mark', {'class': 'w-5 h-5'}) }}
                 </button>
             </div>
@@ -88,13 +88,13 @@
             <div class="flex justify-end gap-3">
                 <button type="button"
                         data-action="{{ ctrl }}#close"
-                        class="px-5 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                        class="px-5 py-2.5 bg-muted text-label font-medium rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-card">
                     {{ cancel_label|trans }}
                 </button>
                 <button type="button"
                         data-action="{{ ctrl }}#confirm"
                         data-{{ ctrl }}-target="autofocus"
-                        class="px-5 py-2.5 {{ btn_bg }} text-white font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-gray-800">
+                        class="px-5 py-2.5 {{ btn_bg }} font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-card">
                     {{ confirm_label|trans }}
                 </button>
             </div>

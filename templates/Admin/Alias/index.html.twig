@@ -2,7 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.alias.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm"
+    <div class="bg-card rounded-xl border border-border shadow-sm"
          data-controller="modal">
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
@@ -15,7 +15,7 @@
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2">
                     <a href="{{ path('admin_alias_create') }}"
-                       class="inline-flex items-center px-4 py-2 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors">
+                       class="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
                         {{ ux_icon('heroicons:plus', {class: 'w-4 h-4 mr-2'}) }}
                         {{ 'admin.alias.create.button'|trans }}
                     </a>
@@ -37,11 +37,11 @@
                 } %}
 
                 <div>
-                    <label for="deleted-filter" class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-0.5">{{ 'admin.alias.filter.status'|trans }}</label>
+                    <label for="deleted-filter" class="block text-xs font-medium text-muted-foreground mb-0.5">{{ 'admin.alias.filter.status'|trans }}</label>
                     <select id="deleted-filter"
                             data-controller="navigate"
                             data-action="change->navigate#go"
-                            class="h-9 px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            class="h-9 px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring">
                         <option value="{{ path('admin_alias_index', {search: search, deleted: 'active', domain: selectedDomain}|filter(v => v)) }}"{% if deleted == 'active' %} selected{% endif %}>{{ 'admin.alias.filter.active'|trans }}</option>
                         <option value="{{ path('admin_alias_index', {search: search, deleted: 'deleted', domain: selectedDomain}|filter(v => v)) }}"{% if deleted == 'deleted' %} selected{% endif %}>{{ 'admin.alias.filter.deleted'|trans }}</option>
                         <option value="{{ path('admin_alias_index', {search: search, deleted: 'all', domain: selectedDomain}|filter(v => v)) }}"{% if deleted == 'all' %} selected{% endif %}>{{ 'admin.alias.filter.all'|trans }}</option>
@@ -68,18 +68,18 @@
                 } %}
                     {% block table_body %}
                         {% for alias in pagination.items %}
-                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                                <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">{{ alias.id }}</td>
-                                <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100 max-w-xs truncate" title="{{ alias.source }}">{{ alias.source }}</td>
-                                <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100 max-w-xs truncate" title="{{ alias.destination ?? '' }}">{{ alias.destination ?? '—' }}</td>
-                                <td class="hidden xl:table-cell px-4 py-3 text-sm text-gray-500 dark:text-gray-300">
+                            <tr class="hover:bg-subtle">
+                                <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ alias.id }}</td>
+                                <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ alias.source }}">{{ alias.source }}</td>
+                                <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ alias.destination ?? '' }}">{{ alias.destination ?? '—' }}</td>
+                                <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
                                     {{ alias.creationTime|format_datetime('short', 'short') }}
                                 </td>
                                 <td class="px-4 py-3">
                                     {% if alias.deleted %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 dark:bg-red-900/50 text-red-800 dark:text-red-200">{{ 'admin.alias.status.deleted'|trans }}</span>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive-soft text-destructive-subtle-foreground">{{ 'admin.alias.status.deleted'|trans }}</span>
                                     {% else %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200">{{ 'admin.alias.status.active'|trans }}</span>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.alias.status.active'|trans }}</span>
                                     {% endif %}
                                 </td>
                                 <td class="px-4 py-3 text-right">
@@ -88,7 +88,7 @@
                                             <a href="{{ path('admin_alias_edit', {id: alias.id}) }}"
                                                title="{{ 'admin.alias.actions.edit'|trans }}"
                                                data-controller="tooltip"
-                                               class="inline-flex items-center justify-center p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg transition-colors">
+                                               class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                                 {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4'}) }}
                                                 <span class="sr-only">{{ 'admin.alias.actions.edit'|trans }}</span>
                                             </a>
@@ -96,7 +96,7 @@
                                                 <a href="{{ path('admin_alias_convert', {id: alias.id}) }}"
                                                    title="{{ 'admin.alias.actions.convert'|trans }}"
                                                    data-controller="tooltip"
-                                                   class="inline-flex items-center justify-center p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg transition-colors">
+                                                   class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                                     {{ ux_icon('heroicons:user-plus', {class: 'w-4 h-4'}) }}
                                                     <span class="sr-only">{{ 'admin.alias.actions.convert'|trans }}</span>
                                                 </a>
@@ -110,7 +110,7 @@
                                                 <button type="submit"
                                                         title="{{ 'admin.alias.actions.delete'|trans }}"
                                                         data-controller="tooltip"
-                                                        class="inline-flex items-center justify-center p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg transition-colors">
+                                                        class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                                     {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
                                                     <span class="sr-only">{{ 'admin.alias.actions.delete'|trans }}</span>
                                                 </button>

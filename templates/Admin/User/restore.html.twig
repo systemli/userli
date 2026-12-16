@@ -8,23 +8,23 @@
 {% endblock %}
 
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
             <div class="flex items-center mb-6">
-                <div class="w-12 h-12 bg-green-100 dark:bg-green-900/50 rounded-xl flex items-center justify-center mr-4">
-                    {{ ux_icon('heroicons:arrow-path', {class: 'w-6 h-6 text-green-600 dark:text-green-400'}) }}
+                <div class="w-12 h-12 bg-success-soft rounded-xl flex items-center justify-center mr-4">
+                    {{ ux_icon('heroicons:arrow-path', {class: 'w-6 h-6 text-success'}) }}
                 </div>
                 <div>
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100">
+                    <h3 class="text-xl font-semibold text-foreground">
                         {{ 'admin.user.restore.form.title'|trans }}
                     </h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">{{ user.email }}</p>
+                    <p class="text-sm text-caption mt-1">{{ user.email }}</p>
                 </div>
             </div>
 
             <div class="mb-6">
                 <a href="{{ path('admin_user_show', {id: user.id}) }}"
-                   class="inline-flex items-center px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600">
+                   class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
                     {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.show.back_to_user'|trans }}
                 </a>
             </div>
@@ -47,7 +47,7 @@
                      data-password-strength-min-length-value="12"
                      data-password-strength-min-length-label-value="{{ "form.password-min-length"|trans({'%min%': 12}) }}"
                 >
-                    {{ form_label(form.plainPassword.first, 'admin.user.restore.form.password.label', {'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'}}) }}
+                    {{ form_label(form.plainPassword.first, 'admin.user.restore.form.password.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
                     {{ form_errors(form.plainPassword) }}
                     {{ form_widget(form.plainPassword.first, {'attr': {'data-password-strength-target': 'input', 'data-action': 'focus->password-strength#loadAndEvaluate:once input->password-strength#evaluate', 'autocomplete': 'new-password'}}) }}
                     {# Password strength meter #}
@@ -61,20 +61,20 @@
                 </div>
 
                 <div>
-                    {{ form_label(form.plainPassword.second, 'admin.user.restore.form.password_confirmation.label', {'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'}}) }}
+                    {{ form_label(form.plainPassword.second, 'admin.user.restore.form.password_confirmation.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
                     {{ form_widget(form.plainPassword.second) }}
                 </div>
 
                 <div class="flex items-center justify-between pt-6">
                     <a href="{{ path('admin_user_show', {id: user.id}) }}"
-                       class="inline-flex items-center px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors">
+                       class="inline-flex items-center px-6 py-3 text-sm font-medium text-label bg-input-background border border-input rounded-lg hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
                         {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-2'}) }}
                         {{ 'admin.user.form.cancel'|trans }}
                     </a>
                     {{ form_widget(form.submit, {
                         label: 'admin.user.restore.form.submit',
                         attr: {
-                            class: 'inline-flex items-center px-6 py-3 bg-green-600 dark:bg-green-500 text-white font-medium rounded-lg hover:bg-green-700 dark:hover:bg-green-600 focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors'
+                            class: 'inline-flex items-center px-6 py-3 bg-green-600 dark:bg-green-500 text-white font-medium rounded-lg hover:bg-green-700 dark:hover:bg-green-600 focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:ring-offset-card transition-colors'
                         }
                     }) }}
                 </div>

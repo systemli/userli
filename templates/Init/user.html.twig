@@ -10,39 +10,39 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Left column: Information (1/3) -->
                 <div class="lg:col-span-1">
-                    <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">{{ "init.title"|trans }}</h1>
+                    <h1 class="text-3xl font-bold text-foreground mb-6">{{ "init.title"|trans }}</h1>
 
                     <div class="prose prose-gray dark:prose-invert max-w-none">
-                        <p class="text-lg text-gray-600 dark:text-gray-300 mb-4">{{ "init_user.lead"|trans }}</p>
-                        <p class="text-gray-700 dark:text-gray-300">{{ "init_user.text"|trans({'%domain%': domain})|safe_html }}</p>
+                        <p class="text-lg text-description mb-4">{{ "init_user.lead"|trans }}</p>
+                        <p class="text-label">{{ "init_user.text"|trans({'%domain%': domain})|safe_html }}</p>
                     </div>
                 </div>
 
                 <!-- Right column: Form (2/3) -->
                 <div class="lg:col-span-2">
-                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+                    <div class="bg-card rounded-xl shadow-sm border border-border p-6 sm:p-8">
                         {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
                         {{ form_errors(form) }}
 
                         <div class="space-y-4">
                             <div>
-                                <label for="init_user_account" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{{ "init_user.account"|trans }}</label>
+                                <label for="init_user_account" class="block text-sm font-medium text-label mb-2">{{ "init_user.account"|trans }}</label>
                                 <input type="email"
                                        id="init_user_account"
                                        value="{{ admin_email }}"
                                        autocomplete="username"
                                        readonly
-                                       class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 font-mono cursor-default focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400" />
-                                <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ "init_user.account-help"|trans }}</p>
+                                       class="w-full px-4 py-3 border border-input rounded-lg bg-gray-50 dark:bg-gray-900 text-foreground font-mono cursor-default focus:ring-2 focus:ring-ring" />
+                                <p class="mt-2 text-sm text-muted-foreground">{{ "init_user.account-help"|trans }}</p>
                             </div>
                             <div>
-                                {{ form_label(form.password.first, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'}}) }}
+                                {{ form_label(form.password.first, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
                                 {{ form_errors(form.password.first) }}
                                 {{ form_widget(form.password.first) }}
                             </div>
 
                             <div>
-                                {{ form_label(form.password.second, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'}}) }}
+                                {{ form_label(form.password.second, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
                                 {{ form_widget(form.password.second) }}
                             </div>
                         </div>

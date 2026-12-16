@@ -53,8 +53,8 @@
         {% if group.role is not defined or is_granted(group.role) %}
             {% for item in group.items %}
                 {% if (item.role is not defined or is_granted(item.role)) and (item.hide_for is not defined or not is_granted(item.hide_for)) and item.section == current_section %}
-                    <span class="flex items-center text-sm font-medium text-gray-900 dark:text-gray-100">
-                        {{ ux_icon(item.icon, {class: 'w-4 h-4 mr-2 text-gray-600 dark:text-gray-300'}) }}
+                    <span class="flex items-center text-sm font-medium text-foreground">
+                        {{ ux_icon(item.icon, {class: 'w-4 h-4 mr-2 text-description'}) }}
                         {{ item.label|trans }}
                     </span>
                 {% endif %}
@@ -76,11 +76,11 @@
 
                 {% if visible_items|length > 0 %}
                     {% if not loop.first %}
-                        <div class="my-2 border-t border-gray-200/60 dark:border-gray-700/60"></div>
+                        <div class="my-2 border-t border-sidebar-border"></div>
                     {% endif %}
 
                     {% if group.label is defined %}
-                        <p class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                        <p class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-placeholder">
                             {{ group.label|trans }}
                         </p>
                     {% endif %}
@@ -90,7 +90,7 @@
                             {% set is_active = item.section == current_section %}
                             <a href="{{ path(item.route) }}"
                                {% if is_active %}aria-current="page"{% endif %}
-                               class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ is_active ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-white/50 dark:hover:bg-gray-700/50' }}">
+                               class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ is_active ? 'bg-input-background text-foreground shadow-sm' : 'text-description hover:text-foreground hover:bg-sidebar-accent' }}">
                                 {{ ux_icon(item.icon, {class: 'w-4 h-4 mr-2.5 flex-shrink-0'}) }}
                                 {{ item.label|trans }}
                             </a>

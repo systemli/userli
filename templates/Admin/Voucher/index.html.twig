@@ -2,7 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.voucher.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm"
+    <div class="bg-card rounded-xl border border-border shadow-sm"
          data-controller="modal">
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
@@ -28,7 +28,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                     {% if not invitationDisabled %}
                         <a href="{{ path('admin_voucher_create') }}"
-                           class="inline-flex items-center px-4 py-2 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors">
+                           class="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
                             {{ ux_icon('heroicons:plus', {class: 'w-4 h-4 mr-2'}) }}
                             {{ 'admin.voucher.create.button'|trans }}
                         </a>
@@ -51,11 +51,11 @@
                 } %}
 
                 <div>
-                    <label for="status-filter" class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-0.5">{{ 'admin.voucher.filter.status'|trans }}</label>
+                    <label for="status-filter" class="block text-xs font-medium text-muted-foreground mb-0.5">{{ 'admin.voucher.filter.status'|trans }}</label>
                     <select id="status-filter"
                             data-controller="navigate"
                             data-action="change->navigate#go"
-                            class="h-9 px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                            class="h-9 px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
                         <option value="{{ path('admin_voucher_index', {search: search, domain: selectedDomain}|filter(v => v)) }}"{% if status == '' %} selected{% endif %}>{{ 'admin.voucher.filter.all'|trans }}</option>
                         <option value="{{ path('admin_voucher_index', {search: search, domain: selectedDomain, status: 'redeemed'}|filter(v => v)) }}"{% if status == 'redeemed' %} selected{% endif %}>{{ 'admin.voucher.filter.redeemed'|trans }}</option>
                         <option value="{{ path('admin_voucher_index', {search: search, domain: selectedDomain, status: 'unredeemed'}|filter(v => v)) }}"{% if status == 'unredeemed' %} selected{% endif %}>{{ 'admin.voucher.filter.unredeemed'|trans }}</option>
@@ -83,19 +83,19 @@
                 } %}
                     {% block table_body %}
                         {% for voucher in pagination.items %}
-                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                                <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">{{ voucher.id }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-gray-900 dark:text-gray-100 max-w-[10rem] truncate" title="{{ voucher.code }}">{{ voucher.code }}</td>
-                                <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100 max-w-xs truncate" title="{{ voucher.user ? voucher.user.email : '' }}">{{ voucher.user ? voucher.user.email : '—' }}</td>
-                                <td class="px-4 py-3 text-sm text-gray-500 dark:text-gray-300">{{ voucher.domain ? voucher.domain.name : '—' }}</td>
-                                <td class="hidden xl:table-cell px-4 py-3 text-sm text-gray-500 dark:text-gray-300">
+                            <tr class="hover:bg-subtle">
+                                <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ voucher.id }}</td>
+                                <td class="px-4 py-3 text-sm font-mono text-foreground max-w-[10rem] truncate" title="{{ voucher.code }}">{{ voucher.code }}</td>
+                                <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ voucher.user ? voucher.user.email : '' }}">{{ voucher.user ? voucher.user.email : '—' }}</td>
+                                <td class="px-4 py-3 text-sm text-caption">{{ voucher.domain ? voucher.domain.name : '—' }}</td>
+                                <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
                                     {{ voucher.creationTime|format_datetime('short', 'short') }}
                                 </td>
                                 <td class="px-4 py-3">
                                     {% if voucher.redeemed %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200">{{ 'admin.voucher.status.redeemed'|trans }}</span>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.voucher.status.redeemed'|trans }}</span>
                                     {% else %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">{{ 'admin.voucher.status.unredeemed'|trans }}</span>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-gray-800 dark:text-gray-200">{{ 'admin.voucher.status.unredeemed'|trans }}</span>
                                     {% endif %}
                                 </td>
                                 <td class="px-4 py-3 text-right">
@@ -108,7 +108,7 @@
                                         <button type="submit"
                                                 title="{{ 'admin.voucher.actions.delete'|trans }}"
                                                 data-controller="tooltip"
-                                                class="inline-flex items-center justify-center p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg transition-colors">
+                                                class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                             {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
                                             <span class="sr-only">{{ 'admin.voucher.actions.delete'|trans }}</span>
                                         </button>

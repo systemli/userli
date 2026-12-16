@@ -4,7 +4,7 @@
 {% block title %}{{ setting('app_name') }} - {{ 'admin.maintenance.title'|trans }}{% endblock %}
 
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+    <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:building-library',
