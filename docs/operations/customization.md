@@ -103,6 +103,7 @@ Main variables:
 | `--destructive`, `--success`, `--warning`, `--info` | Status colors |
 | `--destructive-soft`, `--success-soft`, `--warning-soft` | Status badges and icon backgrounds |
 | `--info-subtle`, `--success-subtle`, `--warning-subtle`, `--destructive-subtle` (each with `-border` and `-foreground`) | Notice boxes |
+| `--info-toast`, `--success-toast`, `--warning-toast`, `--destructive-toast` (each with `-accent`) | Flash messages: background, and left border plus icons |
 | `--radius` | Base corner radius. Larger radii are multiples of it. |
 | `--font-sans`, `--font-mono` | Fonts |
 
