@@ -4,8 +4,7 @@
 {% block title %}{{ setting('app_name') }} - {{ 'admin.dashboard.title'|trans }}{% endblock %}
 
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:chart-bar-square" title="{{ 'admin.dashboard.title'|trans }}" description="{{ 'admin.dashboard.description'|trans }}" />
 
             {# Stats grid — visible to all admin roles #}
@@ -30,6 +29,5 @@
 
                 <twig:StatCard icon="heroicons:key" label="{{ 'admin.dashboard.stats.openpgp_keys'|trans }}" value="{{ stats.openpgp_keys|number_format }}" href="{{ path('admin_openpgp_key_index') }}" />
             </div>
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}

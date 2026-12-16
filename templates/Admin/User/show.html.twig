@@ -2,257 +2,254 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ user.email }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm"
-         data-controller="modal">
-            <div class="p-6 sm:p-8">
-                <div class="flex items-center mb-6">
-                    <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
-                        {{ ux_icon('heroicons:user', {class: 'w-6 h-6 text-brand'}) }}
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h3 class="text-xl font-semibold text-foreground">{{ user.email }}</h3>
-                            {% if user.deleted %}
-                                <twig:Badge variant="destructive">
-                                    {{ ux_icon('heroicons:x-mark') }}{{ 'admin.user.show.deleted'|trans }}
-                                </twig:Badge>
-                            {% endif %}
-                        </div>
-                    <p class="text-sm text-caption mt-1">{{ 'admin.user.show.description'|trans }}</p>
+    <twig:Card data-controller="modal">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
+                    {{ ux_icon('heroicons:user', {class: 'w-6 h-6 text-brand'}) }}
                 </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-xl font-semibold text-foreground">{{ user.email }}</h3>
+                        {% if user.deleted %}
+                            <twig:Badge variant="destructive">
+                                {{ ux_icon('heroicons:x-mark') }}{{ 'admin.user.show.deleted'|trans }}
+                            </twig:Badge>
+                        {% endif %}
+                    </div>
+                <p class="text-sm text-caption mt-1">{{ 'admin.user.show.description'|trans }}</p>
             </div>
+        </div>
 
-            {% if recovery_token is defined and recovery_token is not null %}
-                <div class="mb-6 p-5 bg-warning-subtle border border-warning-subtle-border rounded-lg">
-                    <div class="flex items-start">
-                        <div class="w-10 h-10 bg-warning-soft rounded-xl flex items-center justify-center mr-4 shrink-0">
-                            {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon'}) }}
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <h4 class="text-lg font-semibold text-foreground mb-1">
-                                {{ 'admin.user.restore.recovery_token_headline'|trans }}
-                            </h4>
-                            <p class="text-sm text-warning-subtle-foreground mb-1">
-                                {{ 'admin.user.restore.recovery_token_info'|trans }}
-                            </p>
-                            <p class="text-sm text-warning-subtle-foreground mb-4">
-                                {{ 'admin.user.restore.recovery_token_displayed_once'|trans }}
-                            </p>
-                            <div class="bg-input-background rounded border border-subtle-border">
-                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3">
-                                    <code class="font-stretch-semi-condensed text-sm font-mono text-foreground break-all select-all min-w-0 flex-1">{{ recovery_token }}</code>
-                                    <button type="button"
-                                            class="inline-flex items-center p-2 text-xs font-medium text-description bg-input-hover border border-gray-300 dark:border-gray-500 rounded-md hover:bg-gray-100 dark:hover:bg-gray-500 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 dark:focus:ring-offset-gray-700 transition-colors duration-200 self-end sm:self-auto flex-shrink-0"
-                                            data-controller="clipboard tooltip"
-                                            data-clipboard-content-value="{{ recovery_token }}"
-                                            data-action="clipboard#copy"
-                                            title="{{ 'copy-to-clipboard'|trans }}"
-                                            aria-label="{{ 'copy-to-clipboard'|trans }}">
-                                        {{ ux_icon('heroicons:clipboard', {class: 'w-4 h-4'}) }}
-                                    </button>
-                                </div>
+        {% if recovery_token is defined and recovery_token is not null %}
+            <div class="mb-6 p-5 bg-warning-subtle border border-warning-subtle-border rounded-lg">
+                <div class="flex items-start">
+                    <div class="w-10 h-10 bg-warning-soft rounded-xl flex items-center justify-center mr-4 shrink-0">
+                        {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon'}) }}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <h4 class="text-lg font-semibold text-foreground mb-1">
+                            {{ 'admin.user.restore.recovery_token_headline'|trans }}
+                        </h4>
+                        <p class="text-sm text-warning-subtle-foreground mb-1">
+                            {{ 'admin.user.restore.recovery_token_info'|trans }}
+                        </p>
+                        <p class="text-sm text-warning-subtle-foreground mb-4">
+                            {{ 'admin.user.restore.recovery_token_displayed_once'|trans }}
+                        </p>
+                        <div class="bg-input-background rounded border border-subtle-border">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3">
+                                <code class="font-stretch-semi-condensed text-sm font-mono text-foreground break-all select-all min-w-0 flex-1">{{ recovery_token }}</code>
+                                <button type="button"
+                                        class="inline-flex items-center p-2 text-xs font-medium text-description bg-input-hover border border-gray-300 dark:border-gray-500 rounded-md hover:bg-gray-100 dark:hover:bg-gray-500 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 dark:focus:ring-offset-gray-700 transition-colors duration-200 self-end sm:self-auto flex-shrink-0"
+                                        data-controller="clipboard tooltip"
+                                        data-clipboard-content-value="{{ recovery_token }}"
+                                        data-action="clipboard#copy"
+                                        title="{{ 'copy-to-clipboard'|trans }}"
+                                        aria-label="{{ 'copy-to-clipboard'|trans }}">
+                                    {{ ux_icon('heroicons:clipboard', {class: 'w-4 h-4'}) }}
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+        {% endif %}
+
+            <div class="mb-6 flex gap-2">
+                <twig:Button variant="outline" size="sm" href="{{ path('admin_user_index') }}">
+                    {{ ux_icon('heroicons:arrow-left', {class: 'size-4'}) }} {{ 'admin.user.show.back'|trans }}
+                </twig:Button>
+                {% if not user.deleted and is_granted('edit', user) %}
+                    <twig:Button variant="outline" size="sm" href="{{ path('admin_user_edit', {id: user.id}) }}">
+                        {{ ux_icon('heroicons:pencil-square', {class: 'size-4'}) }} {{ 'admin.user.actions.edit'|trans }}
+                    </twig:Button>
+                    <form method="post"
+                          action="{{ path('admin_user_delete', {id: user.id}) }}"
+                          data-action="submit->modal#open"
+                          data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
+                          data-modal-message-param="{{ 'admin.user.delete.confirm'|trans({'%email%': user.email})|e('html_attr') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete_user_' ~ user.id) }}">
+                        <button type="submit"
+                                class="inline-flex items-center px-3 py-1.5 text-sm text-red-700 dark:text-red-300 bg-input-background border border-input rounded-lg hover:bg-destructive-subtle">
+                            {{ ux_icon('heroicons:trash', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.actions.delete'|trans }}
+                        </button>
+                    </form>
+                {% elseif user.deleted and is_granted('edit', user) %}
+                    <a href="{{ path('admin_user_restore', {id: user.id}) }}"
+                       class="inline-flex items-center px-3 py-1.5 text-sm text-green-700 dark:text-green-300 bg-input-background border border-input rounded-lg hover:bg-success-subtle">
+                        {{ ux_icon('heroicons:arrow-path', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.actions.restore'|trans }}
+                    </a>
+                {% endif %}
+            </div>
+
+            {# Warning banners #}
+            {% if stats.password_compromised %}
+                <div class="mb-4 p-4 bg-warning-subtle border border-warning-subtle-border rounded-lg">
+                    <div class="flex items-center">
+                        {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon mr-2 shrink-0'}) }}
+                        <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.user.show.password_compromised'|trans }}</p>
+                    </div>
+                </div>
+            {% endif %}
+            {% if user.passwordChangeRequired %}
+                <div class="mb-4 p-4 bg-warning-subtle border border-warning-subtle-border rounded-lg">
+                    <div class="flex items-center">
+                        {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon mr-2 shrink-0'}) }}
+                        <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.user.show.password_change_required_warning'|trans }}</p>
+                    </div>
+                </div>
             {% endif %}
 
-                <div class="mb-6 flex gap-2">
-                    <twig:Button variant="outline" size="sm" href="{{ path('admin_user_index') }}">
-                        {{ ux_icon('heroicons:arrow-left', {class: 'size-4'}) }} {{ 'admin.user.show.back'|trans }}
-                    </twig:Button>
-                    {% if not user.deleted and is_granted('edit', user) %}
-                        <twig:Button variant="outline" size="sm" href="{{ path('admin_user_edit', {id: user.id}) }}">
-                            {{ ux_icon('heroicons:pencil-square', {class: 'size-4'}) }} {{ 'admin.user.actions.edit'|trans }}
-                        </twig:Button>
-                        <form method="post"
-                              action="{{ path('admin_user_delete', {id: user.id}) }}"
-                              data-action="submit->modal#open"
-                              data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
-                              data-modal-message-param="{{ 'admin.user.delete.confirm'|trans({'%email%': user.email})|e('html_attr') }}">
-                            <input type="hidden" name="_token" value="{{ csrf_token('delete_user_' ~ user.id) }}">
-                            <button type="submit"
-                                    class="inline-flex items-center px-3 py-1.5 text-sm text-red-700 dark:text-red-300 bg-input-background border border-input rounded-lg hover:bg-destructive-subtle">
-                                {{ ux_icon('heroicons:trash', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.actions.delete'|trans }}
-                            </button>
-                        </form>
-                    {% elseif user.deleted and is_granted('edit', user) %}
-                        <a href="{{ path('admin_user_restore', {id: user.id}) }}"
-                           class="inline-flex items-center px-3 py-1.5 text-sm text-green-700 dark:text-green-300 bg-input-background border border-input rounded-lg hover:bg-success-subtle">
-                            {{ ux_icon('heroicons:arrow-path', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.actions.restore'|trans }}
-                        </a>
-                    {% endif %}
+            {# User properties — compact info bar #}
+            <div class="mb-6 grid grid-cols-2 sm:grid-cols-4 divide-x divide-subtle-border p-4 bg-panel rounded-lg">
+                <div class="text-center px-3">
+                    <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.status'|trans }}</dt>
+                    <dd class="mt-1">
+                        {% if user.deleted %}
+                            <twig:Badge variant="destructive">{{ 'admin.user.status.deleted'|trans }}</twig:Badge>
+                        {% else %}
+                            <twig:Badge variant="success">{{ 'admin.user.status.active'|trans }}</twig:Badge>
+                        {% endif %}
+                    </dd>
                 </div>
-
-                {# Warning banners #}
-                {% if stats.password_compromised %}
-                    <div class="mb-4 p-4 bg-warning-subtle border border-warning-subtle-border rounded-lg">
-                        <div class="flex items-center">
-                            {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon mr-2 shrink-0'}) }}
-                            <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.user.show.password_compromised'|trans }}</p>
-                        </div>
-                    </div>
-                {% endif %}
-                {% if user.passwordChangeRequired %}
-                    <div class="mb-4 p-4 bg-warning-subtle border border-warning-subtle-border rounded-lg">
-                        <div class="flex items-center">
-                            {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon mr-2 shrink-0'}) }}
-                            <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.user.show.password_change_required_warning'|trans }}</p>
-                        </div>
-                    </div>
-                {% endif %}
-
-                {# User properties — compact info bar #}
-                <div class="mb-6 grid grid-cols-2 sm:grid-cols-4 divide-x divide-subtle-border p-4 bg-panel rounded-lg">
-                    <div class="text-center px-3">
-                        <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.status'|trans }}</dt>
-                        <dd class="mt-1">
-                            {% if user.deleted %}
-                                <twig:Badge variant="destructive">{{ 'admin.user.status.deleted'|trans }}</twig:Badge>
-                            {% else %}
-                                <twig:Badge variant="success">{{ 'admin.user.status.active'|trans }}</twig:Badge>
-                            {% endif %}
-                        </dd>
-                    </div>
-                    <div class="text-center px-3">
-                        <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.twofactor'|trans }}</dt>
-                        <dd class="mt-1">
-                            {% if user.twofactorEnabled %}
-                                <twig:Badge variant="success">{{ 'admin.user.show.enabled'|trans }}</twig:Badge>
-                            {% else %}
-                                <twig:Badge variant="muted">{{ 'admin.user.show.disabled'|trans }}</twig:Badge>
-                            {% endif %}
-                        </dd>
-                    </div>
-                    <div class="text-center px-3">
-                        <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.mailcrypt'|trans }}</dt>
-                        <dd class="mt-1">
-                            {% if user.mailCryptEnabled %}
-                                <twig:Badge variant="success">{{ 'admin.user.show.enabled'|trans }}</twig:Badge>
-                            {% else %}
-                                <twig:Badge variant="muted">{{ 'admin.user.show.disabled'|trans }}</twig:Badge>
-                            {% endif %}
-                        </dd>
-                    </div>
-                    <div class="text-center px-3">
-                        <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.recovery_token'|trans }}</dt>
-                        <dd class="mt-1">
-                            {% if user.recoverySecretBox %}
-                                <twig:Badge variant="success">{{ 'admin.user.show.recovery_token_yes'|trans }}</twig:Badge>
-                            {% else %}
-                                <twig:Badge variant="muted">{{ 'admin.user.show.recovery_token_no'|trans }}</twig:Badge>
-                            {% endif %}
-                        </dd>
-                    </div>
+                <div class="text-center px-3">
+                    <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.twofactor'|trans }}</dt>
+                    <dd class="mt-1">
+                        {% if user.twofactorEnabled %}
+                            <twig:Badge variant="success">{{ 'admin.user.show.enabled'|trans }}</twig:Badge>
+                        {% else %}
+                            <twig:Badge variant="muted">{{ 'admin.user.show.disabled'|trans }}</twig:Badge>
+                        {% endif %}
+                    </dd>
                 </div>
-
-                {# Activity: Last Login, Created, Invited By #}
-                <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 divide-x divide-subtle-border p-4 bg-panel rounded-lg">
-                    <div class="text-center px-3">
-                        <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.last_login'|trans }}</dt>
-                        <dd class="mt-1 text-sm text-foreground">{{ user.lastLoginTime ? user.lastLoginTime|format_datetime('short', 'short') : 'admin.user.show.never'|trans }}</dd>
-                    </div>
-                    <div class="text-center px-3">
-                        <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.created'|trans }}</dt>
-                        <dd class="mt-1 text-sm text-foreground">{{ user.creationTime ? user.creationTime|format_datetime('short', 'short') : '—' }}</dd>
-                    </div>
-                    <div class="text-center px-3">
-                        <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.invited_by'|trans }}</dt>
-                        <dd class="mt-1 text-sm text-foreground">{{ user.invitationVoucher and user.invitationVoucher.user ? user.invitationVoucher.user.email : '—' }}</dd>
-                    </div>
+                <div class="text-center px-3">
+                    <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.mailcrypt'|trans }}</dt>
+                    <dd class="mt-1">
+                        {% if user.mailCryptEnabled %}
+                            <twig:Badge variant="success">{{ 'admin.user.show.enabled'|trans }}</twig:Badge>
+                        {% else %}
+                            <twig:Badge variant="muted">{{ 'admin.user.show.disabled'|trans }}</twig:Badge>
+                        {% endif %}
+                    </dd>
                 </div>
-
-                {# Configuration: Roles, Quota, SMTP Limits #}
-                <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 divide-x divide-subtle-border p-4 bg-panel rounded-lg">
-                    <div class="text-center px-3">
-                        <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.roles'|trans }}</dt>
-                        <dd class="mt-1 flex flex-wrap justify-center gap-1">
-                            {% for role in user.roles %}
-                                {% set role_info = role_description(role) %}
-                                {% set role_variant = role == 'ROLE_SPAM' ? 'destructive' : (role == 'ROLE_SUSPICIOUS' ? 'warning' : 'neutral') %}
-                                {% component 'Badge' with {
-                                    variant: role_variant,
-                                    class: (role_variant == 'neutral' ? 'bg-neutral-soft text-label' : '') ~ (role_info ? ' cursor-help' : ''),
-                                    'data-controller': role_info ? 'tooltip' : false,
-                                    title: role_info ?: false,
-                                    tabindex: role_info ? '0' : false,
-                                } %}{% block content %}{{ role_label(role) }}{% endblock %}{% endcomponent %}
-                            {% endfor %}
-                        </dd>
-                    </div>
-                    <div class="text-center px-3">
-                        <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.quota'|trans }}</dt>
-                        <dd class="mt-1 text-sm text-foreground">{{ user.quota ? user.quota : 'admin.user.show.quota_default'|trans }}</dd>
-                    </div>
-                    <div class="text-center px-3">
-                        <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.smtp_limits'|trans }}</dt>
-                        <dd class="mt-1 text-sm text-foreground">
-                            {% if user.smtpQuotaLimits and (user.smtpQuotaLimits.per_hour is not null or user.smtpQuotaLimits.per_day is not null) %}
-                                {{ 'admin.user.show.smtp_limits_format'|trans({'%per_hour%': user.smtpQuotaLimits.per_hour, '%per_day%': user.smtpQuotaLimits.per_day}) }}
-                            {% else %}
-                                {{ 'admin.user.show.smtp_limits_default'|trans }}
-                            {% endif %}
-                        </dd>
-                    </div>
-                </div>
-
-                {# Related entities #}
-                <h4 class="text-sm font-semibold text-label uppercase tracking-wide mb-4">{{ 'admin.user.show.related_data'|trans }}</h4>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {# Aliases #}
-                    <a href="{{ path('admin_alias_index', {search: user.email}) }}"
-                       class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
-                        <div class="flex items-center mb-2">
-                            {{ ux_icon('heroicons:at-symbol', {class: 'w-5 h-5 shrink-0 text-success-icon mr-2'}) }}
-                            <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.aliases'|trans }}</span>
-                        </div>
-                        <p class="text-3xl font-bold text-foreground">{{ stats.aliases }}</p>
-                    </a>
-
-                    {# Vouchers #}
-                    <a href="{{ path('admin_voucher_index', {search: user.email}) }}"
-                       class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
-                        <div class="flex items-center mb-2">
-                            {{ ux_icon('heroicons:ticket', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
-                            <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.vouchers'|trans }}</span>
-                        </div>
-                        <p class="text-3xl font-bold text-foreground">{{ stats.vouchers }}</p>
-                        <p class="text-xs text-muted-foreground mt-1">{{ 'admin.user.show.vouchers_redeemed'|trans({'%count%': stats.vouchers_redeemed}) }}</p>
-                    </a>
-
-                    {# App Passwords #}
-                    <a href="{{ path('admin_app_password_index', {search: user.email}) }}"
-                       class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
-                        <div class="flex items-center mb-2">
-                            {{ ux_icon('heroicons:device-phone-mobile', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
-                            <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.app_passwords'|trans }}</span>
-                        </div>
-                        <p class="text-3xl font-bold text-foreground">{{ stats.app_passwords }}</p>
-                    </a>
-
-                    {# Security Keys #}
-                    <a href="{{ path('admin_security_key_index', {search: user.email}) }}"
-                       class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
-                        <div class="flex items-center mb-2">
-                            {{ ux_icon('heroicons:key', {class: 'w-5 h-5 shrink-0 text-warning-icon mr-2'}) }}
-                            <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.security_keys'|trans }}</span>
-                        </div>
-                        <p class="text-3xl font-bold text-foreground">{{ stats.security_keys }}</p>
-                    </a>
-
-                    {# OpenPGP Keys #}
-                    <a href="{{ path('admin_openpgp_key_index', {search: user.email}) }}"
-                       class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
-                        <div class="flex items-center mb-2">
-                            {{ ux_icon('heroicons:finger-print', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
-                            <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.openpgp_keys'|trans }}</span>
-                        </div>
-                        <p class="text-3xl font-bold text-foreground">{{ stats.openpgp_keys }}</p>
-                    </a>
+                <div class="text-center px-3">
+                    <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.recovery_token'|trans }}</dt>
+                    <dd class="mt-1">
+                        {% if user.recoverySecretBox %}
+                            <twig:Badge variant="success">{{ 'admin.user.show.recovery_token_yes'|trans }}</twig:Badge>
+                        {% else %}
+                            <twig:Badge variant="muted">{{ 'admin.user.show.recovery_token_no'|trans }}</twig:Badge>
+                        {% endif %}
+                    </dd>
                 </div>
             </div>
 
+            {# Activity: Last Login, Created, Invited By #}
+            <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 divide-x divide-subtle-border p-4 bg-panel rounded-lg">
+                <div class="text-center px-3">
+                    <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.last_login'|trans }}</dt>
+                    <dd class="mt-1 text-sm text-foreground">{{ user.lastLoginTime ? user.lastLoginTime|format_datetime('short', 'short') : 'admin.user.show.never'|trans }}</dd>
+                </div>
+                <div class="text-center px-3">
+                    <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.created'|trans }}</dt>
+                    <dd class="mt-1 text-sm text-foreground">{{ user.creationTime ? user.creationTime|format_datetime('short', 'short') : '—' }}</dd>
+                </div>
+                <div class="text-center px-3">
+                    <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.invited_by'|trans }}</dt>
+                    <dd class="mt-1 text-sm text-foreground">{{ user.invitationVoucher and user.invitationVoucher.user ? user.invitationVoucher.user.email : '—' }}</dd>
+                </div>
+            </div>
+
+            {# Configuration: Roles, Quota, SMTP Limits #}
+            <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 divide-x divide-subtle-border p-4 bg-panel rounded-lg">
+                <div class="text-center px-3">
+                    <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.roles'|trans }}</dt>
+                    <dd class="mt-1 flex flex-wrap justify-center gap-1">
+                        {% for role in user.roles %}
+                            {% set role_info = role_description(role) %}
+                            {% set role_variant = role == 'ROLE_SPAM' ? 'destructive' : (role == 'ROLE_SUSPICIOUS' ? 'warning' : 'neutral') %}
+                            <twig:Badge
+                                :variant="role_variant"
+                                class="{{ (role_variant == 'neutral' ? 'bg-neutral-soft text-label' : '') ~ (role_info ? ' cursor-help' : '') }}"
+                                :data-controller="role_info ? 'tooltip' : false"
+                                :title="role_info ?: false"
+                                :tabindex="role_info ? '0' : false"
+                            >{{ role_label(role) }}</twig:Badge>
+                        {% endfor %}
+                    </dd>
+                </div>
+                <div class="text-center px-3">
+                    <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.quota'|trans }}</dt>
+                    <dd class="mt-1 text-sm text-foreground">{{ user.quota ? user.quota : 'admin.user.show.quota_default'|trans }}</dd>
+                </div>
+                <div class="text-center px-3">
+                    <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.smtp_limits'|trans }}</dt>
+                    <dd class="mt-1 text-sm text-foreground">
+                        {% if user.smtpQuotaLimits and (user.smtpQuotaLimits.per_hour is not null or user.smtpQuotaLimits.per_day is not null) %}
+                            {{ 'admin.user.show.smtp_limits_format'|trans({'%per_hour%': user.smtpQuotaLimits.per_hour, '%per_day%': user.smtpQuotaLimits.per_day}) }}
+                        {% else %}
+                            {{ 'admin.user.show.smtp_limits_default'|trans }}
+                        {% endif %}
+                    </dd>
+                </div>
+            </div>
+
+            {# Related entities #}
+            <h4 class="text-sm font-semibold text-label uppercase tracking-wide mb-4">{{ 'admin.user.show.related_data'|trans }}</h4>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {# Aliases #}
+                <a href="{{ path('admin_alias_index', {search: user.email}) }}"
+                   class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
+                    <div class="flex items-center mb-2">
+                        {{ ux_icon('heroicons:at-symbol', {class: 'w-5 h-5 shrink-0 text-success-icon mr-2'}) }}
+                        <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.aliases'|trans }}</span>
+                    </div>
+                    <p class="text-3xl font-bold text-foreground">{{ stats.aliases }}</p>
+                </a>
+
+                {# Vouchers #}
+                <a href="{{ path('admin_voucher_index', {search: user.email}) }}"
+                   class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
+                    <div class="flex items-center mb-2">
+                        {{ ux_icon('heroicons:ticket', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
+                        <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.vouchers'|trans }}</span>
+                    </div>
+                    <p class="text-3xl font-bold text-foreground">{{ stats.vouchers }}</p>
+                    <p class="text-xs text-muted-foreground mt-1">{{ 'admin.user.show.vouchers_redeemed'|trans({'%count%': stats.vouchers_redeemed}) }}</p>
+                </a>
+
+                {# App Passwords #}
+                <a href="{{ path('admin_app_password_index', {search: user.email}) }}"
+                   class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
+                    <div class="flex items-center mb-2">
+                        {{ ux_icon('heroicons:device-phone-mobile', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
+                        <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.app_passwords'|trans }}</span>
+                    </div>
+                    <p class="text-3xl font-bold text-foreground">{{ stats.app_passwords }}</p>
+                </a>
+
+                {# Security Keys #}
+                <a href="{{ path('admin_security_key_index', {search: user.email}) }}"
+                   class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
+                    <div class="flex items-center mb-2">
+                        {{ ux_icon('heroicons:key', {class: 'w-5 h-5 shrink-0 text-warning-icon mr-2'}) }}
+                        <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.security_keys'|trans }}</span>
+                    </div>
+                    <p class="text-3xl font-bold text-foreground">{{ stats.security_keys }}</p>
+                </a>
+
+                {# OpenPGP Keys #}
+                <a href="{{ path('admin_openpgp_key_index', {search: user.email}) }}"
+                   class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
+                    <div class="flex items-center mb-2">
+                        {{ ux_icon('heroicons:finger-print', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
+                        <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.openpgp_keys'|trans }}</span>
+                    </div>
+                    <p class="text-3xl font-bold text-foreground">{{ stats.openpgp_keys }}</p>
+                </a>
+            </div>
+
         {% include 'Admin/_confirm_modal.html.twig' %}
-    </div>
+    </twig:Card>
 {% endblock %}

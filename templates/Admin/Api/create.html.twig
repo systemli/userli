@@ -6,8 +6,7 @@
 {% block title %}{{ setting('app_name') }} - {{ "admin.api.create.title"|trans }}{% endblock %}
 
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:plus" title="{{ 'admin.api.create.form.title'|trans }}" description="{{ 'admin.api.create.form.description'|trans }}" />
 
             {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
@@ -59,6 +58,5 @@
                 </div>
             </div>
             {{ form_end(form) }}
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}

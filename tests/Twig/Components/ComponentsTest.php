@@ -176,6 +176,8 @@ class ComponentsTest extends KernelTestCase
         self::assertStringContainsString('rounded-xl', $html);
         self::assertStringContainsString('bg-card', $html);
         self::assertStringContainsString('mt-4', $html);
+        self::assertStringContainsString('p-6 sm:p-8', $html);
+        self::assertStringNotContainsString('p-6', (string) $this->renderTwigComponent('Card', ['padding' => 'none'], content: 'Body'));
     }
 
     public function testCardTitleLevel(): void

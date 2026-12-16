@@ -9,8 +9,7 @@
 {% endblock %}
 
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" icon="{{ is_edit ? 'heroicons:pencil-square' : 'heroicons:plus' }}" title="{{ (is_edit ? 'admin.alias.form.title.edit' : 'admin.alias.form.title.create')|trans }}" description="{{ (is_edit ? 'admin.alias.form.description.edit' : 'admin.alias.form.description.create')|trans }}" />
 
             {{ form_start(form) }}
@@ -71,6 +70,5 @@
                 </div>
             </div>
             {{ form_end(form) }}
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}

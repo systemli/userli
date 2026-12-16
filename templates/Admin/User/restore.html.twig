@@ -8,8 +8,7 @@
 {% endblock %}
 
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" tone="success" icon="heroicons:arrow-path" title="{{ 'admin.user.restore.form.title'|trans }}" description="{{ user.email }}" />
 
             <div class="mb-6">
@@ -68,6 +67,5 @@
                 </div>
             </div>
             {{ form_end(form) }}
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}

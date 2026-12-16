@@ -2,9 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.webhook.delivery.title'|trans({'%id%': delivery.id}) }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm"
-         data-controller="modal">
-        <div class="p-6 sm:p-8 space-y-8">
+    <twig:Card data-controller="modal" class="space-y-8">
             <div class="flex items-start justify-between">
                 <twig:SectionHeader as="h3" icon="heroicons:paper-airplane" title="{{ 'admin.webhook.delivery.heading'|trans({'%id%': delivery.id}) }}" description="{{ 'admin.webhook.delivery.subtitle'|trans({'%endpoint%': endpoint.url}) }}" />
             </div>
@@ -99,7 +97,6 @@
                     {% endif %}
                 </div>
             {% endif %}
-        </div>
 
         {% if delivery.error and not delivery.success %}
             {% include 'Admin/_confirm_modal.html.twig' with {
@@ -108,5 +105,5 @@
                 modal_id: 'retry-confirm-title',
             } %}
         {% endif %}
-    </div>
+    </twig:Card>
 {% endblock %}
