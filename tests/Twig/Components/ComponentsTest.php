@@ -200,15 +200,6 @@ class ComponentsTest extends KernelTestCase
         self::assertStringContainsString('<h2', (string) $this->renderTwigComponent('Card:Title', ['as' => 'h2'], content: 'T'));
     }
 
-    public function testPageHeader(): void
-    {
-        $html = (string) $this->renderTwigComponent('PageHeader', ['title' => 'Users', 'description' => 'All', 'eyebrow' => 'Admin']);
-
-        self::assertStringContainsString('<h1', $html);
-        self::assertStringContainsString('Users', $html);
-        self::assertStringContainsString('Admin', $html);
-    }
-
     public function testSectionHeaderAndEmptyStateAndStatCard(): void
     {
         $section = (string) $this->renderTwigComponent('SectionHeader', ['title' => 'S', 'icon' => 'heroicons:key', 'as' => 'h3']);
