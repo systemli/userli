@@ -1,15 +1,19 @@
-{% props label = '', index = 1, state = 'upcoming', last = false %}
+{% props label = '', index = 1, state = 'upcoming', first = false, done_label = '' %}
 {% set circles = {
-    complete: 'border-primary bg-primary text-primary-foreground',
-    current: 'border-primary bg-background text-primary',
-    upcoming: 'border-border bg-background text-muted-foreground',
+    complete: 'bg-success-soft text-success-description',
+    current: 'bg-primary text-primary-foreground text-sm font-semibold',
+    upcoming: 'border border-input bg-card text-muted-foreground text-sm',
 } %}
-<li{% if state == 'current' %} aria-current="step"{% endif %} class="{{ ('flex items-center gap-2 ' ~ (last ? 'shrink-0' : 'flex-1 sm:flex-none') ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
-    <span aria-hidden="true" class="inline-flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-medium {{ circles[state]|default(circles.upcoming) }}">
-        {%- if state == 'complete' %}{{ ux_icon('heroicons:check', {class: 'size-4'}) }}{% else %}{{ index }}{% endif -%}
+<li class="relative flex-1 flex flex-col items-center text-center px-1"{% if state == 'current' %} aria-current="step"{% endif %}>
+    {% if not first %}
+        {# Line from the previous circle to this one, drawn behind both circles #}
+        <span class="absolute top-4 right-1/2 w-full h-0.5 -translate-y-1/2 {{ state == 'upcoming' ? 'bg-icon-muted' : 'bg-success-subtle-border' }}" aria-hidden="true"></span>
+    {% endif %}
+    <span class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center {{ circles[state] }}" aria-hidden="true">
+        {%- if state == 'complete' %}{{ ux_icon('heroicons:check', {'class': 'w-4 h-4', 'aria-hidden': 'true'}) }}{% else %}{{ index }}{% endif -%}
     </span>
-    <span class="text-sm font-medium {{ state == 'current' ? 'text-foreground' : 'hidden text-muted-foreground sm:inline' }}">
-        <span class="sr-only">{{ 'steps.step'|trans({'%current%': index}) }}: </span>{{ label }}
+    <span class="mt-2 text-xs {{ state == 'current' ? 'font-semibold text-foreground' : 'text-muted-foreground' }}">
+        {{ label }}
+        {% if state == 'complete' and done_label %}<span class="sr-only">({{ done_label }})</span>{% endif %}
     </span>
-    {%- if not last %}<span aria-hidden="true" class="h-px min-w-4 flex-1 bg-border sm:w-8 sm:flex-none"></span>{% endif -%}
 </li>

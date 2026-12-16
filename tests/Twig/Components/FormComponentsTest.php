@@ -122,11 +122,14 @@ class FormComponentsTest extends KernelTestCase
 
     public function testStepperMarksCurrentStep(): void
     {
-        $html = (string) $this->renderTwigComponent('Stepper', ['steps' => ['One', 'Two', 'Three'], 'current' => 2]);
+        $html = (string) $this->renderTwigComponent('Stepper', ['steps' => ['One', 'Two', 'Three'], 'current' => 2, 'label' => 'Progress', 'done_label' => 'done']);
 
         self::assertSame(1, substr_count($html, 'aria-current="step"'));
+        self::assertStringContainsString('aria-label="Progress"', $html);
         self::assertStringContainsString('One', $html);
         self::assertStringContainsString('Three', $html);
+        self::assertSame(1, substr_count($html, '(done)'));
+        self::assertSame(2, substr_count($html, 'h-0.5'));
     }
 
     public function testToastUsesAlertRoleForErrors(): void
