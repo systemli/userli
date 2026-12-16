@@ -6,7 +6,7 @@
     success: 'hover:text-success-subtle-foreground hover:bg-success-soft',
     destructive: 'hover:text-destructive hover:bg-destructive-soft',
 } %}
-{% set classes = 'inline-flex items-center justify-center p-1.5 text-muted-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring '
+{% set classes = 'inline-flex shrink-0 items-center justify-center p-1.5 text-muted-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring '
     ~ (tones[tone] ?? tones.neutral) ~ ' '
     ~ (grouped ? 'first:rounded-l-[7px] last:rounded-r-[7px]' : 'border border-subtle-border rounded-lg') %}
 {% set tag = href ? 'a' : 'button' %}
