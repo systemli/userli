@@ -26,7 +26,7 @@
                 } %}
 
                 {# Anchor navigation; the scrollspy controller highlights the section in view #}
-                <nav class="sticky top-0 z-20 -mx-2 rounded-lg border border-border bg-card/95 px-2 py-2 backdrop-blur" aria-label="{{ 'admin.form.sections'|trans }}" data-controller="scrollspy" data-scrollspy-offset-value="80">
+                <nav class="sticky top-24 z-20 -mx-2 rounded-lg border border-border bg-card/95 px-2 py-2 backdrop-blur" aria-label="{{ 'admin.form.sections'|trans }}" data-controller="scrollspy" data-scrollspy-offset-value="200">
                     <ul class="flex flex-wrap gap-1">
                         {% for category in categories|keys %}
                             <li>
@@ -39,7 +39,7 @@
                 </nav>
 
                 {% for category, fields in categories %}
-                    <div id="settings-{{ category }}" class="scroll-mt-20 space-y-6 border-b border-border pb-8">
+                    <div id="settings-{{ category }}" class="scroll-mt-48 space-y-6 border-b border-border pb-8">
                         <div class="flex items-center mb-6">
                             {% set category_icon = {
                                 'app': 'heroicons:computer-desktop',
