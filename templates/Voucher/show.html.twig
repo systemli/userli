@@ -20,7 +20,7 @@
         {% endif %}
 
         {# Main content card #}
-        <div class="bg-card rounded-2xl border border-border shadow-sm p-6 sm:p-8">
+        <twig:Card class="rounded-2xl">
             {# Voucher management section #}
             <div class="space-y-6">
                 {% if not invitations_enabled %}
@@ -101,15 +101,9 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                            <button type="button"
-                                                    class="inline-flex items-center p-2 border border-success-subtle-border rounded-lg text-sm font-medium text-success-description bg-card hover:bg-success-subtle focus:outline-none focus:ring-2 focus:ring-success focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200 cursor-pointer"
-                                                    title="{{ "copy-to-clipboard"|trans }}"
-                                                    data-controller="clipboard tooltip"
-                                                    data-clipboard-content-value="{{ url('register_voucher', {'voucher': voucher.code}) }}"
-                                                    data-action="clipboard#copy"
-                                                    aria-label="{{ "copy-to-clipboard"|trans }}">
-                                                {{ ux_icon('heroicons:clipboard', {'class': 'w-4 h-4'}) }}
-                                            </button>
+                                            <twig:RowAction icon="heroicons:clipboard" label="{{ 'copy-to-clipboard'|trans }}" type="button" tone="success"
+                                                    class="p-2 border-success-subtle-border bg-card text-success-description"
+                                                    data-controller="clipboard" data-clipboard-content-value="{{ url('register_voucher', {'voucher': voucher.code}) }}" data-action="clipboard#copy" />
                                         </div>
                                     </div>
                                 {% endif %}
@@ -171,6 +165,6 @@
                     {% endif %}
                 {% endif %}{# invitations_enabled #}
             </div>
-        </div>
+        </twig:Card>
     </div>
 {% endblock %}

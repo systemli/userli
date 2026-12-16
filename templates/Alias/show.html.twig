@@ -21,7 +21,7 @@
                 <!-- Two Column Layout for Alias Types -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <!-- Custom Aliases Column -->
-                    <div class="bg-card rounded-2xl border border-border shadow-sm hover:shadow-md transition-shadow duration-200">
+                    <twig:Card padding="none" class="rounded-2xl transition-shadow duration-200 hover:shadow-md">
                         <div class="p-6 sm:p-8">
                             <div class="flex items-center mb-6">
                                 <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
@@ -146,10 +146,10 @@
                                 {% endif %}
                             </div>
                         </div>
-                    </div>
+                    </twig:Card>
 
                     <!-- Random Aliases Column -->
-                    <div class="bg-card rounded-2xl border border-border shadow-sm hover:shadow-md transition-shadow duration-200">
+                    <twig:Card padding="none" class="rounded-2xl transition-shadow duration-200 hover:shadow-md">
                         <div class="p-6 sm:p-8">
                             <div class="flex items-center mb-6">
                                 <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
@@ -274,7 +274,7 @@
                                 {% endif %}
                             </div>
                         </div>
-                    </div>
+                    </twig:Card>
                 </div>
 
         {# Delete alias modal (confirm only, no password) #}

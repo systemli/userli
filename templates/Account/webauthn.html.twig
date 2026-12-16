@@ -12,7 +12,7 @@
     <div class="space-y-8" data-controller="modal">
         <div class="mb-6">{% include 'Account/_twofactor_back.html.twig' %}</div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="bg-card rounded-xl shadow-sm border border-border p-6 sm:p-8">
+            <twig:Card>
                 <div class="flex items-center mb-4">
                     <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
                         {{ ux_icon('heroicons:key', {'class': 'w-6 h-6 text-brand'}) }}
@@ -57,7 +57,7 @@
                 </div>
 
                 {{ form_end(form) }}
-            </div>
+            </twig:Card>
 
             {% include 'Account/_twofactor_info.html.twig' with {
                 info_title: 'account.webauthn.info-title',
@@ -69,7 +69,7 @@
             } %}
         </div>
 
-        <div class="bg-card rounded-xl shadow-sm border border-border p-6 sm:p-8">
+        <twig:Card>
             {% if credentials is empty %}
                 <div class="text-center py-8 text-caption">
                     {{ ux_icon('heroicons:key', {class: 'w-12 h-12 mx-auto mb-3 text-icon-muted'}) }}
@@ -97,7 +97,7 @@
                     {% endfor %}
                 </div>
             {% endif %}
-        </div>
+        </twig:Card>
 
         {% include '_delete_password_modal.html.twig' with {
             modal_title: 'account.webauthn.delete-title'|trans,

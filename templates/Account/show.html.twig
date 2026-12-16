@@ -31,10 +31,10 @@
                     <div class="flex-grow flex justify-center items-end">
                         <div class="flex-shrink-0">
                             {% if hasNotifications('password_compromised') %}
-                                <div class="inline-flex items-center px-2 py-1 bg-destructive-soft text-destructive-subtle-foreground text-xs font-medium rounded-full">
-                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {class: 'w-3 h-3 mr-1'}) }}
+                                <twig:Badge variant="destructive">
+                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'aria-hidden': 'true'}) }}
                                     {{ 'notifications.password_compromised.title'|trans }}
-                                </div>
+                                </twig:Badge>
                             {% endif %}
                         </div>
                     </div>
@@ -62,15 +62,15 @@
                     <div class="flex-grow flex justify-center items-end">
                         <div class="flex-shrink-0">
                             {% if user.twofactorEnabled %}
-                                <div class="inline-flex items-center px-2 py-1 bg-success-soft text-success-subtle-foreground text-xs font-medium rounded-full">
-                                    {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-3 h-3 mr-1'}) }}
+                                <twig:Badge variant="success">
+                                    {{ ux_icon('heroicons:check-circle-20-solid', {'aria-hidden': 'true'}) }}
                                     {{ "account.twofactor.enabled"|trans }}
-                                </div>
+                                </twig:Badge>
                             {% else %}
-                                <div class="inline-flex items-center px-2 py-1 bg-warning-soft text-warning-subtle-foreground text-xs font-medium rounded-full">
-                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {class: 'w-3 h-3 mr-1'}) }}
+                                <twig:Badge variant="warning">
+                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'aria-hidden': 'true'}) }}
                                     {{ "account.twofactor.disabled"|trans }}
-                                </div>
+                                </twig:Badge>
                             {% endif %}
                         </div>
                     </div>
@@ -98,15 +98,15 @@
                     <div class="flex-grow flex justify-center items-end">
                         <div class="flex-shrink-0">
                             {% if user.hasRecoverySecretBox %}
-                                <div class="inline-flex items-center px-2 py-1 bg-success-soft text-success-subtle-foreground text-xs font-medium rounded-full">
-                                    {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-3 h-3 mr-1'}) }}
+                                <twig:Badge variant="success">
+                                    {{ ux_icon('heroicons:check-circle-20-solid', {'aria-hidden': 'true'}) }}
                                     {{ "account.recovery.configured"|trans }}
-                                </div>
+                                </twig:Badge>
                             {% else %}
-                                <div class="inline-flex items-center px-2 py-1 bg-muted text-badge-foreground text-xs font-medium rounded-full">
-                                    {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-3 h-3 mr-1'}) }}
+                                <twig:Badge variant="neutral">
+                                    {{ ux_icon('heroicons:x-circle-20-solid', {'aria-hidden': 'true'}) }}
                                     {{ "account.recovery.not-configured"|trans }}
-                                </div>
+                                </twig:Badge>
                             {% endif %}
                         </div>
                     </div>
@@ -156,15 +156,15 @@
                         <div class="flex-grow flex justify-center items-end">
                             <div class="flex-shrink-0">
                                 {% if openpgp_key %}
-                                    <div class="inline-flex items-center px-2 py-1 bg-success-soft text-success-subtle-foreground text-xs font-medium rounded-full">
-                                        {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-3 h-3 mr-1'}) }}
+                                    <twig:Badge variant="success">
+                                        {{ ux_icon('heroicons:check-circle-20-solid', {'aria-hidden': 'true'}) }}
                                         {{ "account.openpgp.configured"|trans }}
-                                    </div>
+                                    </twig:Badge>
                                 {% else %}
-                                    <div class="inline-flex items-center px-2 py-1 bg-muted text-badge-foreground text-xs font-medium rounded-full">
-                                        {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-3 h-3 mr-1'}) }}
+                                    <twig:Badge variant="neutral">
+                                        {{ ux_icon('heroicons:x-circle-20-solid', {'aria-hidden': 'true'}) }}
                                         {{ "account.openpgp.not-configured"|trans }}
-                                    </div>
+                                    </twig:Badge>
                                 {% endif %}
                             </div>
                         </div>

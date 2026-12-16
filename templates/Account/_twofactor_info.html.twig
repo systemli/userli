@@ -14,7 +14,7 @@
     {icon: 'heroicons:device-phone-mobile', text: 'account.twofactor.info-simple'},
     {icon: 'heroicons:key', text: 'account.twofactor.info-backup'},
 ]) %}
-<div class="bg-card rounded-xl shadow-sm border border-border p-6 sm:p-8">
+<twig:Card>
     <div class="flex items-center mb-6">
         <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
             {{ ux_icon('heroicons:information-circle', {'class': 'w-6 h-6 text-brand'}) }}
@@ -54,4 +54,4 @@
             </div>
         {% endif %}
     </div>
-</div>
+</twig:Card>

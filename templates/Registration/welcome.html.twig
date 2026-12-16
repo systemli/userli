@@ -14,7 +14,7 @@
 
 {% block page_content %}
     <div>
-        <div class="bg-card rounded-xl shadow-sm border border-border p-8 sm:p-12">
+        <twig:Card class="p-8 sm:p-12">
             <div class="prose prose-lg dark:prose-invert max-w-none">
                 <h3>{{ 'welcome.setup.headline'|trans }}</h3>
                 {% if webmail_url is not empty %}
@@ -51,6 +51,6 @@
                     {{ ux_icon('heroicons:arrow-right', {'class': 'w-5 h-5'}) }}
                 </twig:Button>
             </div>
-        </div>
+        </twig:Card>
     </div>
 {% endblock %}
