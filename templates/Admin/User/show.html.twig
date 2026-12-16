@@ -13,9 +13,9 @@
                         <div class="flex items-center gap-2">
                             <h3 class="text-xl font-semibold text-foreground">{{ user.email }}</h3>
                             {% if user.deleted %}
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive-soft text-destructive-subtle-foreground">
-                                    {{ ux_icon('heroicons:x-mark', {class: 'w-3 h-3 mr-1'}) }}{{ 'admin.user.show.deleted'|trans }}
-                                </span>
+                                <twig:Badge variant="destructive">
+                                    {{ ux_icon('heroicons:x-mark') }}{{ 'admin.user.show.deleted'|trans }}
+                                </twig:Badge>
                             {% endif %}
                         </div>
                     <p class="text-sm text-caption mt-1">{{ 'admin.user.show.description'|trans }}</p>
@@ -110,9 +110,9 @@
                         <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.status'|trans }}</dt>
                         <dd class="mt-1">
                             {% if user.deleted %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-destructive-soft text-destructive-subtle-foreground">{{ 'admin.user.status.deleted'|trans }}</span>
+                                <twig:Badge variant="destructive">{{ 'admin.user.status.deleted'|trans }}</twig:Badge>
                             {% else %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.user.status.active'|trans }}</span>
+                                <twig:Badge variant="success">{{ 'admin.user.status.active'|trans }}</twig:Badge>
                             {% endif %}
                         </dd>
                     </div>
@@ -120,9 +120,9 @@
                         <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.twofactor'|trans }}</dt>
                         <dd class="mt-1">
                             {% if user.twofactorEnabled %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.user.show.enabled'|trans }}</span>
+                                <twig:Badge variant="success">{{ 'admin.user.show.enabled'|trans }}</twig:Badge>
                             {% else %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground">{{ 'admin.user.show.disabled'|trans }}</span>
+                                <twig:Badge variant="muted">{{ 'admin.user.show.disabled'|trans }}</twig:Badge>
                             {% endif %}
                         </dd>
                     </div>
@@ -130,9 +130,9 @@
                         <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.mailcrypt'|trans }}</dt>
                         <dd class="mt-1">
                             {% if user.mailCryptEnabled %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.user.show.enabled'|trans }}</span>
+                                <twig:Badge variant="success">{{ 'admin.user.show.enabled'|trans }}</twig:Badge>
                             {% else %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground">{{ 'admin.user.show.disabled'|trans }}</span>
+                                <twig:Badge variant="muted">{{ 'admin.user.show.disabled'|trans }}</twig:Badge>
                             {% endif %}
                         </dd>
                     </div>
@@ -140,9 +140,9 @@
                         <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.recovery_token'|trans }}</dt>
                         <dd class="mt-1">
                             {% if user.recoverySecretBox %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.user.show.recovery_token_yes'|trans }}</span>
+                                <twig:Badge variant="success">{{ 'admin.user.show.recovery_token_yes'|trans }}</twig:Badge>
                             {% else %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground">{{ 'admin.user.show.recovery_token_no'|trans }}</span>
+                                <twig:Badge variant="muted">{{ 'admin.user.show.recovery_token_no'|trans }}</twig:Badge>
                             {% endif %}
                         </dd>
                     </div>
@@ -171,15 +171,14 @@
                         <dd class="mt-1 flex flex-wrap justify-center gap-1">
                             {% for role in user.roles %}
                                 {% set role_info = role_description(role) %}
-                                {% if role == 'ROLE_SPAM' %}
-                                    {% set role_classes = 'bg-destructive-soft text-destructive-subtle-foreground' %}
-                                {% elseif role == 'ROLE_SUSPICIOUS' %}
-                                    {% set role_classes = 'bg-warning-soft text-warning-subtle-foreground' %}
-                                {% else %}
-                                    {% set role_classes = 'bg-neutral-soft text-label' %}
-                                {% endif %}
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium {{ role_classes }}{{ role_info ? ' cursor-help' : '' }}"
-                                    {%- if role_info %} data-controller="tooltip" title="{{ role_info }}" tabindex="0"{% endif %}>{{ role_label(role) }}</span>
+                                {% set role_variant = role == 'ROLE_SPAM' ? 'destructive' : (role == 'ROLE_SUSPICIOUS' ? 'warning' : 'neutral') %}
+                                {% component 'Badge' with {
+                                    variant: role_variant,
+                                    class: (role_variant == 'neutral' ? 'bg-neutral-soft text-label' : '') ~ (role_info ? ' cursor-help' : ''),
+                                    'data-controller': role_info ? 'tooltip' : false,
+                                    title: role_info ?: false,
+                                    tabindex: role_info ? '0' : false,
+                                } %}{% block content %}{{ role_label(role) }}{% endblock %}{% endcomponent %}
                             {% endfor %}
                         </dd>
                     </div>
