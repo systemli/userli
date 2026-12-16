@@ -120,17 +120,47 @@ variables as well (`--color-gray-50` to `--color-gray-950`, `--color-blue-*`,
 it, including the defaults of the variables above and the less common accents
 that have no variable of their own. The interface uses `gray` for neutral tones,
 `blue` for the brand color, and `red`, `green` and `amber` for errors, success
-and warnings:
+and warnings. This theme replaces blue with Tailwind's `teal` and gray with
+`stone`:
 
 ```css title="public/theme/theme.css"
 :root {
   /* Teal instead of blue */
   --color-blue-50: oklch(98.4% 0.014 180.72);
   --color-blue-100: oklch(95.3% 0.051 180.801);
-  /* ... */
+  --color-blue-200: oklch(91% 0.096 180.426);
+  --color-blue-300: oklch(85.5% 0.138 181.071);
+  --color-blue-400: oklch(77.7% 0.152 181.912);
+  --color-blue-500: oklch(70.4% 0.14 182.503);
+  --color-blue-600: oklch(60% 0.118 184.704);
+  --color-blue-700: oklch(51.1% 0.096 186.391);
+  --color-blue-800: oklch(43.7% 0.078 188.216);
+  --color-blue-900: oklch(38.6% 0.063 188.416);
   --color-blue-950: oklch(27.7% 0.046 192.524);
+
+  /* Warm grays */
+  --color-gray-50: oklch(98.5% 0.001 106.423);
+  --color-gray-100: oklch(97% 0.001 106.424);
+  --color-gray-200: oklch(92.3% 0.003 48.717);
+  --color-gray-300: oklch(86.9% 0.005 56.366);
+  --color-gray-400: oklch(70.9% 0.01 56.259);
+  --color-gray-500: oklch(55.3% 0.013 58.071);
+  --color-gray-600: oklch(44.4% 0.011 73.639);
+  --color-gray-700: oklch(37.4% 0.01 67.558);
+  --color-gray-800: oklch(26.8% 0.007 34.298);
+  --color-gray-900: oklch(21.6% 0.006 56.043);
+  --color-gray-950: oklch(14.7% 0.004 49.25);
+
+  /* Sharper corners */
+  --radius: 0.125rem;
 }
 ```
+
+![Admin user list with the example theme](../assets/images/theme-example.png){class="screenshot"}
+
+Dark mode is built from the same palettes, so it follows without extra rules:
+
+![Start page with the example theme in dark mode](../assets/images/theme-example-dark.png){class="screenshot"}
 
 Overriding a palette is the quickest way to restyle the whole interface. The
 variables above are for fine-tuning single roles.
