@@ -17,26 +17,17 @@
     <p class="mb-3 text-sm text-description">
         {{ "recovery-token.created-subtitle"|trans }}
     </p>
-    <div class="bg-input-background rounded border border-subtle-border">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3">
-            <code class="font-stretch-semi-condensed text-sm font-mono text-foreground break-all select-all min-w-0 flex-1">{{ recovery_token }}</code>
-            <div class="flex gap-2 self-end sm:self-auto flex-shrink-0">
-                <twig:RowAction icon="heroicons:clipboard"
-                               label="{{ 'copy-to-clipboard'|trans }}"
-                               type="button"
-                               data-controller="clipboard"
-                               data-clipboard-content-value="{{ recovery_token }}"
-                               data-action="clipboard#copy" />
-                <twig:RowAction icon="heroicons:arrow-down-tray"
-                               label="{{ 'recovery-token.download'|trans }}"
-                               type="button"
-                               data-controller="download"
-                               data-download-content-value="{{ token_file_content }}"
-                               data-download-filename-value="recovery-token-{{ token_email ?: 'userli' }}.txt"
-                               data-action="download#save" />
-            </div>
-        </div>
-    </div>
+    <twig:CopyField :value="recovery_token" condensed>
+        <twig:block name="actions">
+            <twig:RowAction icon="heroicons:arrow-down-tray"
+                           label="{{ 'recovery-token.download'|trans }}"
+                           type="button"
+                           data-controller="download"
+                           data-download-content-value="{{ token_file_content }}"
+                           data-download-filename-value="recovery-token-{{ token_email ?: 'userli' }}.txt"
+                           data-action="download#save" />
+        </twig:block>
+    </twig:CopyField>
 </div>
 
 <div class="mb-6 bg-warning-subtle border border-warning-subtle-border rounded-lg p-4" role="note">
