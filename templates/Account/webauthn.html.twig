@@ -55,9 +55,9 @@
             {% include 'Account/_twofactor_info.html.twig' with {
                 info_title: 'account.webauthn.info-title',
                 info_items: [
-                    {icon: 'heroicons:shield-check', text: 'account.webauthn.feature-phishing'},
-                    {icon: 'heroicons:key', text: 'account.webauthn.feature-devices'},
-                    {icon: 'heroicons:lifebuoy', text: 'account.webauthn.feature-backup'},
+                    {text: 'account.webauthn.feature-phishing'},
+                    {text: 'account.webauthn.feature-devices'},
+                    {text: 'account.webauthn.feature-backup', limit: true},
                 ],
             } %}
         </div>

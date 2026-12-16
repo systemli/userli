@@ -1,52 +1,22 @@
 {#
-    Two-factor authentication information section - shared across all 2FA templates.
+    Two-factor explanation, shared across the 2FA and security key templates.
 
     Variables (optional):
         info_title – translation key of the heading
-        info_items – list of {icon, text} with heroicon names and translation keys
+        info_items – list of {text, limit?} with translation keys
 
-    A hint about app passwords for mail programs is always added: a warning when they are required,
-    a recommendation otherwise.
+    The app password item is always added: a limitation when app passwords are required, a recommendation otherwise.
 #}
 {% set info_title = info_title|default('account.twofactor.info-title') %}
 {% set info_items = info_items|default([
-    {icon: 'heroicons:lock-closed', text: 'account.twofactor.info-security'},
-    {icon: 'heroicons:device-phone-mobile', text: 'account.twofactor.info-simple'},
-    {icon: 'heroicons:key', text: 'account.twofactor.info-backup'},
+    {text: 'account.twofactor.info-security'},
+    {text: 'account.twofactor.info-simple'},
+    {text: 'account.twofactor.info-backup'},
 ]) %}
-<twig:Card>
-    <twig:SectionHeader icon="heroicons:information-circle" class="mb-6" :title="info_title|trans" />
-
-    <div class="space-y-4">
-        {% for item in info_items %}
-            <div class="flex items-start">
-                <div class="w-6 h-6 bg-brand-soft rounded-full flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
-                    {{ ux_icon(item.icon, {'class': 'w-3 h-3 text-brand'}) }}
-                </div>
-                <p class="text-sm text-label leading-relaxed">{{ item.text|trans }}</p>
-            </div>
-        {% endfor %}
-
-        {% if setting('twofactor_app_passwords_required') %}
-            <div class="flex items-start">
-                <div class="w-6 h-6 bg-warning-soft rounded-full flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
-                    {{ ux_icon('heroicons:envelope', {'class': 'w-3 h-3 text-warning-icon'}) }}
-                </div>
-                <p class="text-sm text-label leading-relaxed">
-                    {{ "account.twofactor.info-app-passwords"|trans }}
-                    <a href="{{ path('account_app_passwords') }}" class="text-link hover:text-link-hover focus:outline-none focus:underline transition-colors duration-200">{{ "account.twofactor.info-app-passwords-link"|trans }}</a>
-                </p>
-            </div>
-        {% else %}
-            <div class="flex items-start">
-                <div class="w-6 h-6 bg-brand-soft rounded-full flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
-                    {{ ux_icon('heroicons:envelope', {'class': 'w-3 h-3 text-brand'}) }}
-                </div>
-                <p class="text-sm text-label leading-relaxed">
-                    {{ "account.twofactor.info-app-passwords-recommended"|trans }}
-                    <a href="{{ path('account_app_passwords') }}" class="text-link hover:text-link-hover focus:outline-none focus:underline transition-colors duration-200">{{ "account.twofactor.info-app-passwords-link"|trans }}</a>
-                </p>
-            </div>
-        {% endif %}
-    </div>
-</twig:Card>
+{% set app_passwords_required = setting('twofactor_app_passwords_required') %}
+{% set items = info_items|map(item => {text: item.text|trans, limit: item.limit ?? false})|merge([{
+    text: (app_passwords_required ? 'account.twofactor.info-app-passwords' : 'account.twofactor.info-app-passwords-recommended')|trans,
+    limit: app_passwords_required,
+    link: {href: path('account_app_passwords'), label: 'account.twofactor.info-app-passwords-link'|trans},
+}]) %}
+<twig:InfoCard :title="info_title|trans" :items="items" />
