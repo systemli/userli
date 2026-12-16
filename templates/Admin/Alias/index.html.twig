@@ -2,9 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.alias.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm"
-         data-controller="modal">
-        <div class="p-6 sm:p-8">
+    <twig:Card data-controller="modal">
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:at-symbol" title="{{ 'admin.alias.heading'|trans }}" description="{{ 'admin.alias.description'|trans }}" />
 
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -46,54 +44,50 @@
             {% if pagination.items is empty %}
                 <twig:EmptyState icon="heroicons:at-symbol" title="{{ 'admin.alias.table.empty-title'|trans }}" description="{{ 'admin.alias.table.empty-description'|trans }}" />
             {% else %}
-                {% embed 'Admin/_table.html.twig' with {
-                    headers: [
-                        {label: 'admin.table.id', class: 'hidden xl:table-cell'},
-                        {label: 'admin.alias.table.source'},
-                        {label: 'admin.alias.table.destination'},
-                        {label: 'admin.table.created', class: 'hidden xl:table-cell'},
-                        {label: 'admin.alias.table.status'},
-                        {label: 'admin.table.actions', align: 'right'},
-                    ]
-                } %}
-                    {% block table_body %}
-                        {% for alias in pagination.items %}
-                            <tr class="hover:bg-subtle">
-                                <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ alias.id }}</td>
-                                <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ alias.source }}">{{ alias.source }}</td>
-                                <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ alias.destination ?? '' }}">{{ alias.destination ?? '—' }}</td>
-                                <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
-                                    {{ alias.creationTime|format_datetime('short', 'short') }}
-                                </td>
-                                <td class="px-4 py-3">
-                                    {% if alias.deleted %}
-                                        <twig:Badge variant="destructive">{{ 'admin.alias.status.deleted'|trans }}</twig:Badge>
-                                    {% else %}
-                                        <twig:Badge variant="success">{{ 'admin.alias.status.active'|trans }}</twig:Badge>
-                                    {% endif %}
-                                </td>
-                                <td class="px-4 py-3 text-right">
-                                    <div class="inline-flex items-center gap-1">
-                                        {% if not alias.deleted %}
-                                            <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.alias.actions.edit'|trans }}" href="{{ path('admin_alias_edit', {id: alias.id}) }}" />
-                                            {% if not alias.random %}
-                                                <twig:RowAction icon="heroicons:user-plus" label="{{ 'admin.alias.actions.convert'|trans }}" href="{{ path('admin_alias_convert', {id: alias.id}) }}" />
-                                            {% endif %}
-                                            <form method="post"
-                                                  action="{{ path('admin_alias_delete', {id: alias.id}) }}"
-                                                  data-action="submit->modal#open"
-                                                  data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
-                                                  data-modal-message-param="{{ 'admin.alias.delete.confirm'|trans({'%source%': alias.source})|e('html_attr') }}">                                                <input type="hidden" name="_token"
-                                                       value="{{ csrf_token('delete_alias_' ~ alias.id) }}">
-                                                <twig:RowAction icon="heroicons:trash" label="{{ 'admin.alias.actions.delete'|trans }}" />
-                                            </form>
+                <twig:Table :headers="[
+                    {label: 'admin.table.id', class: 'hidden xl:table-cell'},
+                    {label: 'admin.alias.table.source'},
+                    {label: 'admin.alias.table.destination'},
+                    {label: 'admin.table.created', class: 'hidden xl:table-cell'},
+                    {label: 'admin.alias.table.status'},
+                    {label: 'admin.table.actions', align: 'right'},
+                ]">
+                    {% for alias in pagination.items %}
+                        <tr class="hover:bg-subtle">
+                            <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ alias.id }}</td>
+                            <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ alias.source }}">{{ alias.source }}</td>
+                            <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ alias.destination ?? '' }}">{{ alias.destination ?? '—' }}</td>
+                            <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
+                                {{ alias.creationTime|format_datetime('short', 'short') }}
+                            </td>
+                            <td class="px-4 py-3">
+                                {% if alias.deleted %}
+                                    <twig:Badge variant="destructive">{{ 'admin.alias.status.deleted'|trans }}</twig:Badge>
+                                {% else %}
+                                    <twig:Badge variant="success">{{ 'admin.alias.status.active'|trans }}</twig:Badge>
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3 text-right">
+                                <div class="inline-flex items-center gap-1">
+                                    {% if not alias.deleted %}
+                                        <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.alias.actions.edit'|trans }}" href="{{ path('admin_alias_edit', {id: alias.id}) }}" />
+                                        {% if not alias.random %}
+                                            <twig:RowAction icon="heroicons:user-plus" label="{{ 'admin.alias.actions.convert'|trans }}" href="{{ path('admin_alias_convert', {id: alias.id}) }}" />
                                         {% endif %}
-                                    </div>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    {% endblock %}
-                {% endembed %}
+                                        <form method="post"
+                                              action="{{ path('admin_alias_delete', {id: alias.id}) }}"
+                                              data-action="submit->modal#open"
+                                              data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
+                                              data-modal-message-param="{{ 'admin.alias.delete.confirm'|trans({'%source%': alias.source})|e('html_attr') }}">                                                <input type="hidden" name="_token"
+                                                   value="{{ csrf_token('delete_alias_' ~ alias.id) }}">
+                                            <twig:RowAction icon="heroicons:trash" label="{{ 'admin.alias.actions.delete'|trans }}" />
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </twig:Table>
 
                 {{ component('Pagination', {
                     index_route: 'admin_alias_index',
@@ -106,8 +100,7 @@
                     extra_params: {deleted: deleted, domain: selectedDomain}|filter(v => v and v not in ['active', 'all']),
                 }) }}
             {% endif %}
-        </div>
 
         {% include 'Admin/_confirm_modal.html.twig' %}
-    </div>
+    </twig:Card>
 {% endblock %}

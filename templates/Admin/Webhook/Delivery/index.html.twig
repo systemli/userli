@@ -2,9 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.webhook.deliveries.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm"
-         data-controller="modal">
-        <div class="p-6 sm:p-8">
+    <twig:Card data-controller="modal">
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:paper-airplane" title="{{ 'admin.webhook.deliveries.heading'|trans }}" description="{{ 'admin.webhook.deliveries.subtitle'|trans }}" />
 
             <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -39,59 +37,55 @@
                 </div>
             </div>
 
-            {% embed 'Admin/_table.html.twig' with {
-                headers: [
-                    {label: 'admin.table.id', class: 'hidden xl:table-cell'},
-                    {label: 'admin.webhook.deliveries.table.event'},
-                    {label: 'admin.webhook.deliveries.table.status'},
-                    {label: 'admin.webhook.deliveries.table.dispatched'},
-                    {label: 'admin.table.actions', align: 'right'},
-                ]
-            } %}
-                {% block table_body %}
-                    {% for delivery in deliveries %}
-                        <tr class="hover:bg-subtle">
-                            <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ delivery.id }}</td>
-                            <td class="px-4 py-3">
-                                <twig:Badge variant="brand">{{ delivery.type }}</twig:Badge>
-                            </td>
-                            <td class="px-4 py-3">
-                                {% if delivery.success %}
-                                    <twig:Badge variant="success">{{ 'admin.webhook.deliveries.status.delivered'|trans }}</twig:Badge>
-                                {% elseif delivery.error %}
-                                    <twig:Badge variant="destructive">{{ 'admin.webhook.deliveries.status.failed'|trans }}</twig:Badge>
-                                {% else %}
-                                    <twig:Badge>{{ 'admin.webhook.deliveries.status.pending'|trans }}</twig:Badge>
+            <twig:Table :headers="[
+                {label: 'admin.table.id', class: 'hidden xl:table-cell'},
+                {label: 'admin.webhook.deliveries.table.event'},
+                {label: 'admin.webhook.deliveries.table.status'},
+                {label: 'admin.webhook.deliveries.table.dispatched'},
+                {label: 'admin.table.actions', align: 'right'},
+            ]">
+                {% for delivery in deliveries %}
+                    <tr class="hover:bg-subtle">
+                        <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ delivery.id }}</td>
+                        <td class="px-4 py-3">
+                            <twig:Badge variant="brand">{{ delivery.type }}</twig:Badge>
+                        </td>
+                        <td class="px-4 py-3">
+                            {% if delivery.success %}
+                                <twig:Badge variant="success">{{ 'admin.webhook.deliveries.status.delivered'|trans }}</twig:Badge>
+                            {% elseif delivery.error %}
+                                <twig:Badge variant="destructive">{{ 'admin.webhook.deliveries.status.failed'|trans }}</twig:Badge>
+                            {% else %}
+                                <twig:Badge>{{ 'admin.webhook.deliveries.status.pending'|trans }}</twig:Badge>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-3 text-sm text-caption">
+                            {{ delivery.dispatchedTime|format_datetime('none', 'medium') }}
+                        </td>
+                        <td class="px-4 py-3 text-right">
+                            <span class="inline-flex items-center rounded-lg border border-subtle-border divide-x divide-subtle-border">
+                                <twig:RowAction icon="heroicons:eye" label="{{ 'admin.webhook.deliveries.detail.action'|trans }}" href="{{ path('admin_webhook_delivery_show', {id: delivery.id}) }}" grouped />
+                                {% if delivery.error and not delivery.success %}
+                                    <form method="post"
+                                          action="{{ path('admin_webhook_delivery_retry', {id: delivery.id}) }}"
+                                          data-action="submit->modal#open"
+                                          data-modal-title-param="{{ 'admin.webhook.deliveries.retry.confirm-title'|trans|e('html_attr') }}"
+                                          data-modal-message-param="{{ 'admin.webhook.deliveries.retry.confirm'|trans|e('html_attr') }}">
+                                        <input type="hidden" name="_token"
+                                               value="{{ csrf_token('retry_delivery_' ~ delivery.id) }}">
+                                        <twig:RowAction icon="heroicons:arrow-path" label="{{ 'admin.webhook.deliveries.retry.action'|trans }}" grouped />
+                                    </form>
                                 {% endif %}
-                            </td>
-                            <td class="px-4 py-3 text-sm text-caption">
-                                {{ delivery.dispatchedTime|format_datetime('none', 'medium') }}
-                            </td>
-                            <td class="px-4 py-3 text-right">
-                                <span class="inline-flex items-center rounded-lg border border-subtle-border divide-x divide-subtle-border">
-                                    <twig:RowAction icon="heroicons:eye" label="{{ 'admin.webhook.deliveries.detail.action'|trans }}" href="{{ path('admin_webhook_delivery_show', {id: delivery.id}) }}" grouped />
-                                    {% if delivery.error and not delivery.success %}
-                                        <form method="post"
-                                              action="{{ path('admin_webhook_delivery_retry', {id: delivery.id}) }}"
-                                              data-action="submit->modal#open"
-                                              data-modal-title-param="{{ 'admin.webhook.deliveries.retry.confirm-title'|trans|e('html_attr') }}"
-                                              data-modal-message-param="{{ 'admin.webhook.deliveries.retry.confirm'|trans|e('html_attr') }}">
-                                            <input type="hidden" name="_token"
-                                                   value="{{ csrf_token('retry_delivery_' ~ delivery.id) }}">
-                                            <twig:RowAction icon="heroicons:arrow-path" label="{{ 'admin.webhook.deliveries.retry.action'|trans }}" grouped />
-                                        </form>
-                                    {% endif %}
-                                </span>
-                            </td>
-                        </tr>
-                    {% else %}
-                        <tr>
-                            <td colspan="5"
-                                class="px-4 py-6 text-center text-sm text-caption">{{ 'admin.webhook.deliveries.empty'|trans }}</td>
-                        </tr>
-                    {% endfor %}
-                {% endblock %}
-            {% endembed %}
+                            </span>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5"
+                            class="px-4 py-6 text-center text-sm text-caption">{{ 'admin.webhook.deliveries.empty'|trans }}</td>
+                    </tr>
+                {% endfor %}
+            </twig:Table>
 
             {% if totalPages > 1 %}
                 <div class="mt-6 flex items-center justify-between border-t border-border pt-4">
@@ -115,7 +109,6 @@
                     </div>
                 </div>
             {% endif %}
-        </div>
 
         {% if deliveries|filter(d => d.error and not d.success)|length > 0 %}
             {% include 'Admin/_confirm_modal.html.twig' with {
@@ -124,5 +117,5 @@
                 modal_id: 'retry-confirm-title',
             } %}
         {% endif %}
-    </div>
+    </twig:Card>
 {% endblock %}

@@ -2,8 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.announcement.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:megaphone" title="{{ 'admin.announcement.heading'|trans }}" description="{{ 'admin.announcement.description'|trans }}" />
 
             <div class="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
@@ -22,56 +21,52 @@
             {% if pagination.items is empty %}
                 <twig:EmptyState icon="heroicons:megaphone" title="{{ 'admin.announcement.table.empty-title'|trans }}" description="{{ 'admin.announcement.table.empty-description'|trans }}" />
             {% else %}
-                {% embed 'Admin/_table.html.twig' with {
-                    headers: [
-                        {label: 'admin.announcement.table.subject'},
-                        {label: 'admin.announcement.table.domain'},
-                        {label: 'admin.announcement.table.author'},
-                        {label: 'admin.announcement.table.recipients'},
-                        {label: 'admin.announcement.table.delivery'},
-                        {label: 'admin.announcement.table.status'},
-                        {label: 'admin.table.created'},
-                    ]
-                } %}
-                    {% block table_body %}
-                        {% for announcement in pagination.items %}
-                            <tr class="hover:bg-subtle">
-                                <td class="px-4 py-3 text-sm font-medium text-foreground">
-                                    <details>
-                                        <summary class="cursor-pointer">{{ announcement.subject }}</summary>
-                                        <pre class="mt-2 whitespace-pre-wrap break-words font-mono text-xs text-label">{{ announcement.body }}</pre>
-                                    </details>
-                                </td>
-                                <td class="px-4 py-3 text-sm text-foreground">{{ announcement.domain.name }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-foreground">{{ announcement.author ? announcement.author.email : '–' }}</td>
-                                <td class="px-4 py-3 text-sm text-foreground">{{ announcement.recipientCount }}</td>
-                                <td class="px-4 py-3 text-sm text-caption whitespace-nowrap">
-                                    {% if announcement.status.value == 'queued' %}
-                                        –
-                                    {% else %}
-                                        <span class="text-green-700 dark:text-green-300">{{ 'admin.announcement.delivery.sent'|trans({'%count%': announcement.sentCount}) }}</span><br>
-                                        {% if announcement.notSentCount > 0 %}
-                                            <span class="text-red-700 dark:text-red-300">{{ 'admin.announcement.delivery.not-sent'|trans({'%count%': announcement.notSentCount}) }}</span><br>
-                                        {% endif %}
-                                        {% if announcement.pendingCount > 0 %}
-                                            <span>{{ 'admin.announcement.delivery.pending'|trans({'%count%': announcement.pendingCount}) }}</span>
-                                        {% endif %}
+                <twig:Table :headers="[
+                    {label: 'admin.announcement.table.subject'},
+                    {label: 'admin.announcement.table.domain'},
+                    {label: 'admin.announcement.table.author'},
+                    {label: 'admin.announcement.table.recipients'},
+                    {label: 'admin.announcement.table.delivery'},
+                    {label: 'admin.announcement.table.status'},
+                    {label: 'admin.table.created'},
+                ]">
+                    {% for announcement in pagination.items %}
+                        <tr class="hover:bg-subtle">
+                            <td class="px-4 py-3 text-sm font-medium text-foreground">
+                                <details>
+                                    <summary class="cursor-pointer">{{ announcement.subject }}</summary>
+                                    <pre class="mt-2 whitespace-pre-wrap break-words font-mono text-xs text-label">{{ announcement.body }}</pre>
+                                </details>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-foreground">{{ announcement.domain.name }}</td>
+                            <td class="px-4 py-3 text-sm font-mono text-foreground">{{ announcement.author ? announcement.author.email : '–' }}</td>
+                            <td class="px-4 py-3 text-sm text-foreground">{{ announcement.recipientCount }}</td>
+                            <td class="px-4 py-3 text-sm text-caption whitespace-nowrap">
+                                {% if announcement.status.value == 'queued' %}
+                                    –
+                                {% else %}
+                                    <span class="text-green-700 dark:text-green-300">{{ 'admin.announcement.delivery.sent'|trans({'%count%': announcement.sentCount}) }}</span><br>
+                                    {% if announcement.notSentCount > 0 %}
+                                        <span class="text-red-700 dark:text-red-300">{{ 'admin.announcement.delivery.not-sent'|trans({'%count%': announcement.notSentCount}) }}</span><br>
                                     {% endif %}
-                                </td>
-                                <td class="px-4 py-3">
-                                    {% set display_status = announcement.status.value in ['queued', 'failed'] ? announcement.status.value : (announcement.delivered ? 'sent' : 'delivering') %}
-                                    {% set status_variants = {sent: 'success', failed: 'destructive'} %}
-                                    <twig:Badge variant="{{ status_variants[display_status] ?? 'warning' }}">
-                                        {{ ('admin.announcement.status.' ~ display_status)|trans }}
-                                    </twig:Badge>
-                                </td>
-                                <td class="px-4 py-3 text-sm text-caption">
-                                    {{ announcement.creationTime|format_datetime('short', 'short') }}
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    {% endblock %}
-                {% endembed %}
+                                    {% if announcement.pendingCount > 0 %}
+                                        <span>{{ 'admin.announcement.delivery.pending'|trans({'%count%': announcement.pendingCount}) }}</span>
+                                    {% endif %}
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3">
+                                {% set display_status = announcement.status.value in ['queued', 'failed'] ? announcement.status.value : (announcement.delivered ? 'sent' : 'delivering') %}
+                                {% set status_variants = {sent: 'success', failed: 'destructive'} %}
+                                <twig:Badge variant="{{ status_variants[display_status] ?? 'warning' }}">
+                                    {{ ('admin.announcement.status.' ~ display_status)|trans }}
+                                </twig:Badge>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-caption">
+                                {{ announcement.creationTime|format_datetime('short', 'short') }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </twig:Table>
 
                 {{ component('Pagination', {
                     index_route: 'admin_announcement_index',
@@ -84,6 +79,5 @@
                     extra_params: {domain: selectedDomain},
                 }) }}
             {% endif %}
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}

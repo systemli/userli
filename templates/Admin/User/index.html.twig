@@ -2,9 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.user.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm"
-         data-controller="modal">
-        <div class="p-6 sm:p-8">
+    <twig:Card data-controller="modal">
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:users" title="{{ 'admin.user.heading'|trans }}" description="{{ 'admin.user.description'|trans }}" />
 
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -83,77 +81,73 @@
             {% if pagination.items is empty %}
                 <twig:EmptyState icon="heroicons:users" title="{{ 'admin.user.table.empty-title'|trans }}" description="{{ 'admin.user.table.empty-description'|trans }}" />
             {% else %}
-                {% embed 'Admin/_table.html.twig' with {
-                    headers: [
-                        {label: 'admin.table.id', class: 'hidden xl:table-cell'},
-                        {label: 'admin.user.table.email'},
-                        {label: 'admin.table.created', class: 'hidden xl:table-cell'},
-                        {label: 'admin.user.table.roles'},
-                        {label: 'admin.user.table.twofactor', class: 'hidden lg:table-cell', align: 'center'},
-                        {label: 'admin.user.table.mailcrypt', class: 'hidden lg:table-cell', align: 'center'},
-                        {label: 'admin.user.table.status', align: 'center'},
-                        {label: 'admin.table.actions', align: 'right'},
-                    ]
-                } %}
-                    {% block table_body %}
-                        {% for user in pagination.items %}
-                            <tr class="hover:bg-subtle">
-                                <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ user.id }}</td>
-                                <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ user.email }}">{{ user.email }}</td>
-                                <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
-                                    {{ user.creationTime|format_datetime('short', 'short') }}
-                                </td>
-                                <td class="px-4 py-3">
-                                    <div class="flex flex-wrap gap-1">
-                                        {% for role in user.roles %}
-                                            <twig:Badge>{{ role_label(role) }}</twig:Badge>
-                                        {% endfor %}
-                                    </div>
-                                </td>
-                                <td class="hidden lg:table-cell px-4 py-3 text-center">
-                                    {% if user.twofactorEnabled %}
-                                        {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.filter.enabled'|trans}) }}
+                <twig:Table :headers="[
+                    {label: 'admin.table.id', class: 'hidden xl:table-cell'},
+                    {label: 'admin.user.table.email'},
+                    {label: 'admin.table.created', class: 'hidden xl:table-cell'},
+                    {label: 'admin.user.table.roles'},
+                    {label: 'admin.user.table.twofactor', class: 'hidden lg:table-cell', align: 'center'},
+                    {label: 'admin.user.table.mailcrypt', class: 'hidden lg:table-cell', align: 'center'},
+                    {label: 'admin.user.table.status', align: 'center'},
+                    {label: 'admin.table.actions', align: 'right'},
+                ]">
+                    {% for user in pagination.items %}
+                        <tr class="hover:bg-subtle">
+                            <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ user.id }}</td>
+                            <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ user.email }}">{{ user.email }}</td>
+                            <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
+                                {{ user.creationTime|format_datetime('short', 'short') }}
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex flex-wrap gap-1">
+                                    {% for role in user.roles %}
+                                        <twig:Badge>{{ role_label(role) }}</twig:Badge>
+                                    {% endfor %}
+                                </div>
+                            </td>
+                            <td class="hidden lg:table-cell px-4 py-3 text-center">
+                                {% if user.twofactorEnabled %}
+                                    {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.filter.enabled'|trans}) }}
+                                {% else %}
+                                    {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-icon-muted inline', title: 'admin.user.filter.disabled'|trans}) }}
+                                {% endif %}
+                            </td>
+                            <td class="hidden lg:table-cell px-4 py-3 text-center">
+                                {% if user.mailCryptEnabled %}
+                                    {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.filter.enabled'|trans}) }}
+                                {% else %}
+                                    {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-icon-muted inline', title: 'admin.user.filter.disabled'|trans}) }}
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                {% if user.deleted %}
+                                    {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-red-500 dark:text-red-400 inline', title: 'admin.user.status.deleted'|trans}) }}
+                                {% else %}
+                                    {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.status.active'|trans}) }}
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3 text-right">
+                                <div class="inline-flex items-center gap-1">
+                                    <twig:RowAction icon="heroicons:eye" label="{{ 'admin.user.actions.show'|trans }}" href="{{ path('admin_user_show', {id: user.id}) }}" />
+                                    {% if not user.deleted %}
+                                        <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.user.actions.edit'|trans }}" href="{{ path('admin_user_edit', {id: user.id}) }}" />
+                                        <form method="post"
+                                              action="{{ path('admin_user_delete', {id: user.id}) }}"
+                                              data-action="submit->modal#open"
+                                              data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
+                                              data-modal-message-param="{{ 'admin.user.delete.confirm'|trans({'%email%': user.email})|e('html_attr') }}">
+                                            <input type="hidden" name="_token"
+                                                   value="{{ csrf_token('delete_user_' ~ user.id) }}">
+                                            <twig:RowAction icon="heroicons:trash" label="{{ 'admin.user.actions.delete'|trans }}" />
+                                        </form>
                                     {% else %}
-                                        {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-icon-muted inline', title: 'admin.user.filter.disabled'|trans}) }}
+                                        <twig:RowAction icon="heroicons:arrow-path" label="{{ 'admin.user.actions.restore'|trans }}" href="{{ path('admin_user_restore', {id: user.id}) }}" tone="success" />
                                     {% endif %}
-                                </td>
-                                <td class="hidden lg:table-cell px-4 py-3 text-center">
-                                    {% if user.mailCryptEnabled %}
-                                        {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.filter.enabled'|trans}) }}
-                                    {% else %}
-                                        {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-icon-muted inline', title: 'admin.user.filter.disabled'|trans}) }}
-                                    {% endif %}
-                                </td>
-                                <td class="px-4 py-3 text-center">
-                                    {% if user.deleted %}
-                                        {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-red-500 dark:text-red-400 inline', title: 'admin.user.status.deleted'|trans}) }}
-                                    {% else %}
-                                        {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.status.active'|trans}) }}
-                                    {% endif %}
-                                </td>
-                                <td class="px-4 py-3 text-right">
-                                    <div class="inline-flex items-center gap-1">
-                                        <twig:RowAction icon="heroicons:eye" label="{{ 'admin.user.actions.show'|trans }}" href="{{ path('admin_user_show', {id: user.id}) }}" />
-                                        {% if not user.deleted %}
-                                            <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.user.actions.edit'|trans }}" href="{{ path('admin_user_edit', {id: user.id}) }}" />
-                                            <form method="post"
-                                                  action="{{ path('admin_user_delete', {id: user.id}) }}"
-                                                  data-action="submit->modal#open"
-                                                  data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
-                                                  data-modal-message-param="{{ 'admin.user.delete.confirm'|trans({'%email%': user.email})|e('html_attr') }}">
-                                                <input type="hidden" name="_token"
-                                                       value="{{ csrf_token('delete_user_' ~ user.id) }}">
-                                                <twig:RowAction icon="heroicons:trash" label="{{ 'admin.user.actions.delete'|trans }}" />
-                                            </form>
-                                        {% else %}
-                                            <twig:RowAction icon="heroicons:arrow-path" label="{{ 'admin.user.actions.restore'|trans }}" href="{{ path('admin_user_restore', {id: user.id}) }}" tone="success" />
-                                        {% endif %}
-                                    </div>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    {% endblock %}
-                {% endembed %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </twig:Table>
 
                 {{ component('Pagination', {
                     index_route: 'admin_user_index',
@@ -166,8 +160,7 @@
                     extra_params: {deleted: deleted, role: role, mailCrypt: mailCrypt, twofactor: twofactor, domain: selectedDomain}|filter(v => v and v not in ['active', 'all']),
                 }) }}
             {% endif %}
-        </div>
 
         {% include 'Admin/_confirm_modal.html.twig' %}
-    </div>
+    </twig:Card>
 {% endblock %}

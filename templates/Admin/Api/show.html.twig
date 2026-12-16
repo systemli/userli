@@ -4,9 +4,7 @@
 {% block title %}{{ setting('app_name') }} - {{ "admin.api.title"|trans }}{% endblock %}
 
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm"
-         data-controller="modal">
-        <div class="p-6 sm:p-8">
+    <twig:Card data-controller="modal">
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:key" title="{{ 'admin.api.table.title'|trans }}" description="{{ 'admin.api.table.description'|trans }}" />
 
             {% if newToken is defined and newToken is not null %}
@@ -42,59 +40,54 @@
             {% if tokens is empty %}
                 <twig:EmptyState icon="heroicons:key" title="{{ 'admin.api.table.empty-title'|trans }}" description="{{ 'admin.api.table.empty-description'|trans }}" />
             {% else %}
-                {% embed 'Admin/_table.html.twig' with {
-                    headers: [
-                        {label: 'admin.table.id', class: 'hidden xl:table-cell'},
-                        {label: 'admin.table.name'},
-                        {label: 'admin.api.table.scopes'},
-                        {label: 'admin.table.created'},
-                        {label: 'admin.api.table.last-used', class: 'hidden xl:table-cell'},
-                        {label: 'admin.table.actions', align: 'right'},
-                    ]
-                } %}
-                    {% block table_body %}
-                        {% for token in tokens %}
-                            <tr class="hover:bg-subtle">
-                                <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">
-                                    {{ token.id }}
-                                </td>
-                                <td class="px-4 py-3 text-sm font-mono text-foreground max-w-xs truncate" title="{{ token.name|e }}">{{ token.name|e }}</td>
-                                <td class="px-4 py-3">
-                                    <div class="flex flex-wrap gap-1">
-                                        {% for scope in token.scopes %}
-                                            <twig:Badge variant="brand">
-                                                {{ scope|e }}
-                                            </twig:Badge>
-                                        {% endfor %}
-                                    </div>
-                                </td>
-                                <td class="px-4 py-3 text-sm text-caption">
-                                    {{ token.creationTime|format_datetime('short', 'short') }}
-                                </td>
-                                <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
-                                    {% if token.lastUsedTime %}
-                                        {{ token.lastUsedTime|format_datetime('short', 'short') }}
-                                    {% else %}
-                                        <span class="text-placeholder italic">{{ "admin.api.table.never-used"|trans }}</span>
-                                    {% endif %}
-                                </td>
-                                <td class="px-4 py-3 text-right">
-                                    <form method="POST"
-                                          action="{{ path('admin_api_delete', {'id': token.id}) }}"
-                                          data-action="submit->modal#open"
-                                          data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
-                                          data-modal-message-param="{{ 'admin.api.delete.confirm'|trans({'%name%': token.name})|e('html_attr') }}">
-                                        <input type="hidden" name="_token" value="{{ csrf_token('delete_api_token_' ~ token.id) }}">
-                                        <twig:RowAction icon="heroicons:trash" label="{{ 'admin.api.table.delete'|trans }}" />
-                                    </form>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    {% endblock %}
-                {% endembed %}
+                <twig:Table :headers="[
+                    {label: 'admin.table.id', class: 'hidden xl:table-cell'},
+                    {label: 'admin.table.name'},
+                    {label: 'admin.api.table.scopes'},
+                    {label: 'admin.table.created'},
+                    {label: 'admin.api.table.last-used', class: 'hidden xl:table-cell'},
+                    {label: 'admin.table.actions', align: 'right'},
+                ]">
+                    {% for token in tokens %}
+                        <tr class="hover:bg-subtle">
+                            <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">
+                                {{ token.id }}
+                            </td>
+                            <td class="px-4 py-3 text-sm font-mono text-foreground max-w-xs truncate" title="{{ token.name|e }}">{{ token.name|e }}</td>
+                            <td class="px-4 py-3">
+                                <div class="flex flex-wrap gap-1">
+                                    {% for scope in token.scopes %}
+                                        <twig:Badge variant="brand">
+                                            {{ scope|e }}
+                                        </twig:Badge>
+                                    {% endfor %}
+                                </div>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-caption">
+                                {{ token.creationTime|format_datetime('short', 'short') }}
+                            </td>
+                            <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
+                                {% if token.lastUsedTime %}
+                                    {{ token.lastUsedTime|format_datetime('short', 'short') }}
+                                {% else %}
+                                    <span class="text-placeholder italic">{{ "admin.api.table.never-used"|trans }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-4 py-3 text-right">
+                                <form method="POST"
+                                      action="{{ path('admin_api_delete', {'id': token.id}) }}"
+                                      data-action="submit->modal#open"
+                                      data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
+                                      data-modal-message-param="{{ 'admin.api.delete.confirm'|trans({'%name%': token.name})|e('html_attr') }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete_api_token_' ~ token.id) }}">
+                                    <twig:RowAction icon="heroicons:trash" label="{{ 'admin.api.table.delete'|trans }}" />
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </twig:Table>
             {% endif %}
-        </div>
 
         {% include 'Admin/_confirm_modal.html.twig' %}
-    </div>
+    </twig:Card>
 {% endblock %}

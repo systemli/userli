@@ -2,8 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.user-notification.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:bell-alert" title="{{ 'admin.user-notification.heading'|trans }}" description="{{ 'admin.user-notification.description'|trans }}" />
 
             <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -48,29 +47,25 @@
             {% if pagination.items is empty %}
                 <twig:EmptyState icon="heroicons:bell-alert" title="{{ 'admin.user-notification.table.empty-title'|trans }}" description="{{ 'admin.user-notification.table.empty-description'|trans }}" />
             {% else %}
-                {% embed 'Admin/_table.html.twig' with {
-                    headers: [
-                        {label: 'admin.table.id'},
-                        {label: 'admin.user-notification.table.user'},
-                        {label: 'admin.user-notification.table.type'},
-                        {label: 'admin.table.created'},
-                    ]
-                } %}
-                    {% block table_body %}
-                        {% for notification in pagination.items %}
-                            <tr class="hover:bg-subtle">
-                                <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ notification.id }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-foreground">{{ notification.user }}</td>
-                                <td class="px-4 py-3">
-                                    <twig:Badge variant="warning">{{ notification.type.value }}</twig:Badge>
-                                </td>
-                                <td class="px-4 py-3 text-sm text-caption">
-                                    {{ notification.creationTime|format_datetime('short', 'short') }}
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    {% endblock %}
-                {% endembed %}
+                <twig:Table :headers="[
+                    {label: 'admin.table.id'},
+                    {label: 'admin.user-notification.table.user'},
+                    {label: 'admin.user-notification.table.type'},
+                    {label: 'admin.table.created'},
+                ]">
+                    {% for notification in pagination.items %}
+                        <tr class="hover:bg-subtle">
+                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ notification.id }}</td>
+                            <td class="px-4 py-3 text-sm font-mono text-foreground">{{ notification.user }}</td>
+                            <td class="px-4 py-3">
+                                <twig:Badge variant="warning">{{ notification.type.value }}</twig:Badge>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-caption">
+                                {{ notification.creationTime|format_datetime('short', 'short') }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </twig:Table>
 
                 {% if pagination.totalPages > 1 %}
                     <div class="mt-6 flex items-center justify-between border-t border-border pt-4">
@@ -95,6 +90,5 @@
                     </div>
                 {% endif %}
             {% endif %}
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}
