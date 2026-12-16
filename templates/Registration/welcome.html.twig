@@ -1,5 +1,7 @@
 {% extends 'base_page.html.twig' %}
 
+{% set page_width = 'medium' %}
+
 {% set project_name = setting('project_name') %}
 {% set app_url = setting('app_url') %}
 {% set webmail_url = setting('webmail_url') %}
@@ -11,7 +13,7 @@
 {% block page_subtitle %}{{ "welcome.lead"|trans }}{% endblock %}
 
 {% block page_content %}
-    <div class="max-w-4xl mx-auto">
+    <div>
         <div class="bg-card rounded-xl shadow-sm border border-border p-8 sm:p-12">
             <div class="prose prose-lg dark:prose-invert max-w-none">
                 <h3>{{ 'welcome.setup.headline'|trans }}</h3>

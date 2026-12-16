@@ -27,7 +27,7 @@
 {% endmacro %}
 
 {% block page_content %}
-    <div class="max-w-5xl mx-auto space-y-8" data-controller="modal">
+    <div class="space-y-8" data-controller="modal">
         <div class="flex items-center justify-between gap-4 bg-card rounded-xl shadow-sm border border-border p-6" data-twofactor-status>
             <div class="flex items-center">
                 <div class="w-12 h-12 {{ user.twofactorEnabled ? 'bg-success-soft' : 'bg-warning-soft' }} rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
