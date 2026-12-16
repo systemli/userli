@@ -1,0 +1,16 @@
+{# Clickable card for dashboard tiles: a link with href, otherwise a button (type="button").
+   Lifts on hover; tone sets the hover border and focus ring. Layout classes (block, flex flex-col) come from the caller. #}
+{% props href = null, tone = 'neutral' %}
+{% set tones = {
+    neutral: 'hover:border-interactive-hover-border focus:ring-ring',
+    muted: 'hover:border-control-border focus:ring-ring',
+    success: 'hover:border-success-subtle-border focus:ring-success',
+    destructive: 'hover:border-destructive-subtle-border focus:ring-destructive',
+} %}
+{% set classes = 'h-full rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background '
+    ~ (tones[tone] ?? tones.neutral) %}
+{% set tag = href ? 'a' : 'button' %}
+<{{ tag }} {% if href %}href="{{ href }}"{% else %}type="button"{% endif %}
+    class="{{ (classes ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+</{{ tag }}>

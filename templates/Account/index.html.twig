@@ -29,11 +29,7 @@
                         {% set url = webmail_url %}
                     {% endif %}
                     <div class="group h-full">
-                        <a href="https://{{ url|escape("url") }}"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="block h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-                           aria-describedby="webmail-desc">
+                        <twig:LinkCard href="https://{{ url|escape('url') }}" target="_blank" rel="noopener noreferrer" aria-describedby="webmail-desc" class="block">
                             <div class="p-6 text-center">
                                 <div class="w-16 h-16 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
                                     {{ ux_icon('heroicons:envelope', {class: 'w-full h-full text-brand'}) }}
@@ -45,16 +41,14 @@
                                     {{ "start.webmail-desc"|trans }}
                                 </p>
                             </div>
-                        </a>
+                        </twig:LinkCard>
                     </div>
                 {% endif %}
 
                 {# Invite Codes card #}
                 {% if show_vouchers %}
                     <div class="group h-full">
-                        <a href="{{ path('vouchers') }}"
-                           class="block h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-success-subtle-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-success focus:ring-offset-2 focus:ring-offset-background"
-                           aria-describedby="vouchers-desc">
+                        <twig:LinkCard href="{{ path('vouchers') }}" aria-describedby="vouchers-desc" tone="success" class="block">
                             <div class="p-6 text-center">
                                 <div class="w-16 h-16 mx-auto mb-4 p-3 bg-success-subtle rounded-xl group-hover:bg-success-soft transition-colors duration-200">
                                     {{ ux_icon('heroicons:gift', {class: 'w-full h-full text-success'}) }}
@@ -66,15 +60,13 @@
                                     {{ "start.vouchers-desc"|trans }}
                                 </p>
                             </div>
-                        </a>
+                        </twig:LinkCard>
                     </div>
                 {% endif %}
 
                 {# Aliases card #}
                 <div class="group h-full">
-                    <a href="{{ path('aliases') }}"
-                       class="block h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-                       aria-describedby="aliases-desc">
+                    <twig:LinkCard href="{{ path('aliases') }}" aria-describedby="aliases-desc" class="block">
                         <div class="p-6 text-center">
                             <div class="w-16 h-16 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
                                 {{ ux_icon('heroicons:at-symbol', {class: 'w-full h-full text-brand'}) }}
@@ -86,14 +78,12 @@
                                 {{ "start.aliases-desc"|trans }}
                             </p>
                         </div>
-                    </a>
+                    </twig:LinkCard>
                 </div>
 
                 {# Account Settings card #}
                 <div class="group h-full">
-                    <a href="{{ path('account_settings') }}"
-                       class="block h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-control-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-                       aria-describedby="account-desc">
+                    <twig:LinkCard href="{{ path('account_settings') }}" aria-describedby="account-desc" tone="muted" class="block">
                         <div class="p-6 text-center">
                             <div class="w-16 h-16 mx-auto mb-4 p-3 bg-subtle rounded-xl group-hover:bg-muted transition-colors duration-200">
                                 {{ ux_icon('heroicons:cog-6-tooth', {class: 'w-full h-full text-description'}) }}
@@ -105,7 +95,7 @@
                                 {{ "start.account-settings-desc"|trans }}
                             </p>
                         </div>
-                    </a>
+                    </twig:LinkCard>
                 </div>
         </div>
 {% endblock %}
