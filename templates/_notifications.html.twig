@@ -1,39 +1,29 @@
 {% if hasNotifications('password_compromised') %}
-    <div class="mb-6 bg-destructive-subtle border border-destructive-subtle-border rounded-lg p-4" role="alert" aria-live="polite">
-        <div class="flex items-start">
-            {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-destructive-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-            <div class="flex-1 text-sm text-destructive-description leading-relaxed">
-                <p class="mb-3">
-                    <strong class="font-semibold">{{ 'notifications.password_compromised.title'|trans }}:</strong>
-                    {{ 'notifications.password_compromised.message'|trans }}
-                </p>
-                <div class="sm:inline-flex sm:items-center">
-                    <twig:Button variant="destructive" size="sm" href="{{ path('account_password') }}" class="w-full sm:w-auto rounded-md text-xs">{{ 'notifications.password_compromised.button'|trans }}</twig:Button>
-                </div>
-            </div>
+    <twig:Alert variant="destructive" icon="heroicons:exclamation-triangle" class="mb-6 text-destructive-description leading-relaxed" role="alert" aria-live="polite">
+        <p class="mb-3">
+            <strong class="font-semibold">{{ 'notifications.password_compromised.title'|trans }}:</strong>
+            {{ 'notifications.password_compromised.message'|trans }}
+        </p>
+        <div class="sm:inline-flex sm:items-center">
+            <twig:Button variant="destructive" size="sm" href="{{ path('account_password') }}" class="w-full sm:w-auto rounded-md text-xs">{{ 'notifications.password_compromised.button'|trans }}</twig:Button>
         </div>
-    </div>
+    </twig:Alert>
 {% endif %}
 {% set recovery_start_time = activeRecoveryStartTime() %}
 {% if recovery_start_time %}
-    <div class="mb-6 bg-destructive-subtle border border-destructive-subtle-border rounded-lg p-4" role="alert" aria-live="polite">
-        <div class="flex items-start">
-            {{ ux_icon('heroicons:shield-exclamation', {'class': 'w-5 h-5 text-destructive-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-            <div class="flex-1 text-sm text-destructive-description leading-relaxed">
-                <p class="mb-3">
-                    <strong class="font-semibold">{{ 'notifications.recovery_in_progress.title'|trans }}:</strong>
-                    {{ 'notifications.recovery_in_progress.message'|trans({'%time%': recovery_start_time|format_datetime('medium', 'short')}) }}
-                </p>
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <twig:Button variant="destructive" size="sm" href="{{ path('account_recovery_token') }}" class="rounded-md text-xs">{{ 'notifications.recovery_in_progress.button'|trans }}</twig:Button>
-                    <form method="post" action="{{ path('account_recovery_cancel') }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('account_recovery_cancel') }}">
-                        <twig:Button variant="outline" size="sm" type="submit" class="w-full sm:w-auto rounded-md border-destructive-subtle-border bg-card text-xs text-destructive-description hover:bg-destructive-subtle">
-                            {{- 'notifications.recovery_in_progress.cancel'|trans -}}
-                        </twig:Button>
-                    </form>
-                </div>
-            </div>
+    <twig:Alert variant="destructive" icon="heroicons:shield-exclamation" class="mb-6 text-destructive-description leading-relaxed" role="alert" aria-live="polite">
+        <p class="mb-3">
+            <strong class="font-semibold">{{ 'notifications.recovery_in_progress.title'|trans }}:</strong>
+            {{ 'notifications.recovery_in_progress.message'|trans({'%time%': recovery_start_time|format_datetime('medium', 'short')}) }}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2">
+            <twig:Button variant="destructive" size="sm" href="{{ path('account_recovery_token') }}" class="rounded-md text-xs">{{ 'notifications.recovery_in_progress.button'|trans }}</twig:Button>
+            <form method="post" action="{{ path('account_recovery_cancel') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('account_recovery_cancel') }}">
+                <twig:Button variant="outline" size="sm" type="submit" class="w-full sm:w-auto rounded-md border-destructive-subtle-border bg-card text-xs text-destructive-description hover:bg-destructive-subtle">
+                    {{- 'notifications.recovery_in_progress.cancel'|trans -}}
+                </twig:Button>
+            </form>
         </div>
-    </div>
+    </twig:Alert>
 {% endif %}

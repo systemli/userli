@@ -20,16 +20,11 @@
     {{ form_widget(form.email, {'attr': {'data-modal-target': 'emailField'}}) }}
 
     {% if form.vars.errors|length > 0 %}
-        <div class="bg-destructive-subtle border border-destructive-subtle-border rounded-lg p-4" role="alert">
-            <div class="flex">
-                {{ ux_icon('heroicons:x-circle-20-solid', {'class': 'w-5 h-5 text-destructive-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-                <div class="text-sm text-destructive-description">
-                    {% for error in form.vars.errors %}
-                        <p class="{% if not loop.last %}mb-2{% endif %}">{{ error.message }}</p>
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
+        <twig:Alert variant="destructive" icon="heroicons:x-circle-20-solid" class="text-destructive-description" role="alert">
+            {% for error in form.vars.errors %}
+                <p class="{% if not loop.last %}mb-2{% endif %}">{{ error.message }}</p>
+            {% endfor %}
+        </twig:Alert>
     {% endif %}
 
     <div class="space-y-5">

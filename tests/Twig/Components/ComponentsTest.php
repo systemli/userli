@@ -157,26 +157,30 @@ class ComponentsTest extends KernelTestCase
 
     public static function alertVariants(): iterable
     {
-        yield ['default', 'status'];
-        yield ['destructive', 'alert'];
-        yield ['warning', 'status'];
-        yield ['success', 'status'];
-        yield ['info', 'status'];
+        yield ['info', 'bg-info-subtle', 'text-info-icon'];
+        yield ['success', 'bg-success-subtle', 'text-success-icon'];
+        yield ['warning', 'bg-warning-subtle', 'text-warning-icon'];
+        yield ['destructive', 'bg-destructive-subtle', 'text-destructive-icon'];
     }
 
     #[DataProvider('alertVariants')]
-    public function testAlertRole(string $variant, string $role): void
+    public function testAlertVariant(string $variant, string $background, string $iconColor): void
     {
-        $html = (string) $this->renderTwigComponent('Alert', ['variant' => $variant], content: 'Hi');
+        $html = (string) $this->renderTwigComponent('Alert', ['variant' => $variant, 'icon' => 'heroicons:information-circle'], content: 'Hi');
 
-        self::assertStringContainsString('role="'.$role.'"', $html);
+        self::assertStringContainsString($background, $html);
+        self::assertStringContainsString($iconColor, $html);
+        self::assertStringContainsString('<svg', $html);
     }
 
-    public function testAlertIcon(): void
+    public function testAlertPassesRoleAndOverridesTextColor(): void
     {
-        $html = (string) $this->renderTwigComponent('Alert', ['icon' => 'heroicons:information-circle'], content: 'Hi');
+        $html = (string) $this->renderTwigComponent('Alert', ['variant' => 'destructive', 'role' => 'alert', 'class' => 'text-destructive-description'], content: 'Hi');
 
-        self::assertStringContainsString('<svg', $html);
+        self::assertStringContainsString('role="alert"', $html);
+        self::assertStringContainsString('text-destructive-description', $html);
+        self::assertStringNotContainsString('text-destructive-subtle-foreground', $html);
+        self::assertStringNotContainsString('<svg', $html);
     }
 
     public function testCard(): void

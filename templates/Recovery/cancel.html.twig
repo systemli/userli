@@ -40,15 +40,10 @@
 
 {% block step_content %}
     {% if state == 'confirm' %}
-        <div class="mb-6 bg-warning-subtle border border-warning-subtle-border rounded-lg p-4" role="note">
-            <div class="flex">
-                {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-warning-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-                <div class="text-sm text-warning-subtle-foreground">
-                    <p>{{ 'recovery-cancel.warning'|trans }}</p>
-                    <p class="mt-2">{{ 'recovery-cancel.next-step'|trans }}</p>
-                </div>
-            </div>
-        </div>
+        <twig:Alert variant="warning" icon="heroicons:exclamation-triangle" class="mb-6" role="note">
+            <p>{{ 'recovery-cancel.warning'|trans }}</p>
+            <p class="mt-2">{{ 'recovery-cancel.next-step'|trans }}</p>
+        </twig:Alert>
 
         {# Posts back to the signed URL, the signature is checked again #}
         <form method="post" action="{{ app.request.requestUri }}" class="flex flex-col sm:flex-row gap-3">
@@ -61,15 +56,10 @@
             </twig:Button>
         </form>
     {% elseif state == 'cancelled' %}
-        <div class="mb-6 bg-success-subtle border border-success-subtle-border rounded-lg p-4">
-            <div class="flex">
-                {{ ux_icon('heroicons:check-circle-solid', {'class': 'w-5 h-5 text-success-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-                <div class="text-sm text-success-subtle-foreground">
-                    <p>{{ 'recovery-cancel.done-text'|trans }}</p>
-                    <p class="mt-2 font-medium">{{ 'recovery-cancel.done-next-step'|trans }}</p>
-                </div>
-            </div>
-        </div>
+        <twig:Alert variant="success" icon="heroicons:check-circle-solid" class="mb-6">
+            <p>{{ 'recovery-cancel.done-text'|trans }}</p>
+            <p class="mt-2 font-medium">{{ 'recovery-cancel.done-next-step'|trans }}</p>
+        </twig:Alert>
 
         <div class="flex justify-center">
             <twig:Button size="lg" href="{{ path('account_recovery_token') }}">

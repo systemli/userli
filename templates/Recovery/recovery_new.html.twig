@@ -5,12 +5,9 @@
 {% endblock %}
 
 {% block recovery_content %}
-    <div class="mb-6 bg-info-subtle border border-info-subtle-border rounded-lg p-4">
-        <div class="flex">
-            {{ ux_icon('heroicons:information-circle-solid', {'class': 'w-5 h-5 text-info-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-            <p class="text-sm text-info-subtle-foreground">{{ "recovery.intro"|trans({'%hours%': delay_hours}) }}</p>
-        </div>
-    </div>
+    <twig:Alert variant="info" icon="heroicons:information-circle-solid" class="mb-6">
+        <p>{{ "recovery.intro"|trans({'%hours%': delay_hours}) }}</p>
+    </twig:Alert>
 
     {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
     {{ form_errors(form) }}

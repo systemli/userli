@@ -5,33 +5,21 @@
 {% endblock %}
 
 {% block recovery_content %}
-    <div class="mb-6 bg-success-subtle border border-success-subtle-border rounded-lg p-4">
-        <div class="flex">
-            {# Heroicon: check-circle (solid) #}
-            {{ ux_icon('heroicons:check-circle-solid', {'class': 'w-5 h-5 text-success-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-            <div class="text-sm text-success-subtle-foreground">
-                <p>
-                    {% if pending %}
-                        {{ "recovery.pending"|trans }}
-                        {{ "recovery.time-left"|trans({'%hours%': time_left.hours, '%minutes%': time_left.minutes}) }}
-                    {% else %}
-                        {{ "recovery.started"|trans({'%hours%': delay_hours}) }}
-                    {% endif %}
-                </p>
-            </div>
-        </div>
-    </div>
+    <twig:Alert variant="success" icon="heroicons:check-circle-solid" class="mb-6">
+        <p>
+            {% if pending %}
+                {{ "recovery.pending"|trans }}
+                {{ "recovery.time-left"|trans({'%hours%': time_left.hours, '%minutes%': time_left.minutes}) }}
+            {% else %}
+                {{ "recovery.started"|trans({'%hours%': delay_hours}) }}
+            {% endif %}
+        </p>
+    </twig:Alert>
 
-    <div class="bg-info-subtle border border-info-subtle-border rounded-lg p-4">
-        <div class="flex">
-            {# Heroicon: clock (solid) #}
-            {{ ux_icon('heroicons:clock', {'class': 'w-5 h-5 text-info-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-            <div class="text-sm text-info-subtle-foreground">
-                <p class="font-medium">{{ "recovery.waiting-time"|trans({'%time%': active_time|format_datetime('medium', 'short')}) }}</p>
-                <p class="mt-2">{{ "recovery.come-back"|trans({'%url%': url('recovery')}) }}</p>
-            </div>
-        </div>
-    </div>
+    <twig:Alert variant="info" icon="heroicons:clock">
+        <p class="font-medium">{{ "recovery.waiting-time"|trans({'%time%': active_time|format_datetime('medium', 'short')}) }}</p>
+        <p class="mt-2">{{ "recovery.come-back"|trans({'%url%': url('recovery')}) }}</p>
+    </twig:Alert>
 
     <div class="mt-6 flex justify-center">
         <twig:Button size="lg" href="{{ url('index') }}">
