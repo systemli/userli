@@ -29,7 +29,7 @@
 
     <div class="space-y-5">
         <div>
-            {{ form_label(form.keyFile, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+            {{ form_label(form.keyFile) }}
             {% if form.keyFile.vars.errors|length > 0 %}
                 <div class="text-sm text-destructive mb-2">
                     {% for error in form.keyFile.vars.errors %}
@@ -47,7 +47,7 @@
         </div>
 
         <div>
-            {{ form_label(form.keyText, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+            {{ form_label(form.keyText) }}
             {% if form.keyText.vars.errors|length > 0 %}
                 <div class="text-sm text-destructive mb-2">
                     {% for error in form.keyText.vars.errors %}
@@ -55,7 +55,7 @@
                     {% endfor %}
                 </div>
             {% endif %}
-            {{ form_widget(form.keyText, {'attr': {'class': 'block w-full py-3 border border-input rounded-lg shadow-sm placeholder-placeholder focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent bg-input-background text-foreground font-mono text-sm transition-colors duration-200', 'rows': '8', 'placeholder': 'openpgp-key-text-placeholder'|trans}}) }}
+            {{ form_widget(form.keyText, {'attr': {'class': 'shadow-sm placeholder-placeholder focus:border-transparent font-mono text-sm', 'rows': '8', 'placeholder': 'openpgp-key-text-placeholder'|trans}}) }}
         </div>
 
         <div class="flex justify-end gap-3 pt-2">

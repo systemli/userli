@@ -25,7 +25,7 @@
 
             <div class="space-y-6">
                 <div>
-                    {{ form_label(form.email, 'admin.user.form.email.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.email, 'admin.user.form.email.label') }}
                     {{ form_errors(form.email) }}
                     {{ form_widget(form.email) }}
                     <p class="mt-2 text-sm text-caption">
@@ -38,7 +38,7 @@
                      data-password-strength-min-length-value="12"
                      data-password-strength-min-length-label-value="{{ "form.password-min-length"|trans({'%min%': 12}) }}"
                 >
-                    {{ form_label(form.plainPassword.first, 'admin.user.form.password.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.plainPassword.first, 'admin.user.form.password.label') }}
                     {{ form_errors(form.plainPassword) }}
                     {{ form_widget(form.plainPassword.first, {'attr': {'data-password-strength-target': 'input', 'data-action': 'focus->password-strength#loadAndEvaluate:once input->password-strength#evaluate', 'autocomplete': 'new-password'}}) }}
                     {# Password strength meter #}
@@ -60,12 +60,12 @@
                 </div>
 
                 <div>
-                    {{ form_label(form.plainPassword.second, 'admin.user.form.password_confirmation.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.plainPassword.second, 'admin.user.form.password_confirmation.label') }}
                     {{ form_widget(form.plainPassword.second) }}
                 </div>
 
                 <div>
-                    {{ form_label(form.roles, 'admin.user.form.roles.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.roles, 'admin.user.form.roles.label') }}
                     {{ form_errors(form.roles) }}
                     <div class="space-y-3">
                         {% for child in form.roles %}
@@ -87,7 +87,7 @@
                 </div>
 
                 <div>
-                    {{ form_label(form.quota, 'admin.user.form.quota.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.quota, 'admin.user.form.quota.label') }}
                     {{ form_errors(form.quota) }}
                     {{ form_widget(form.quota) }}
                     <p class="mt-2 text-sm text-caption">
@@ -96,7 +96,7 @@
                 </div>
 
                 <div>
-                    {{ form_label(form.smtpQuotaLimits, 'admin.user.form.smtp_quota_limits.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.smtpQuotaLimits, 'admin.user.form.smtp_quota_limits.label') }}
                     {{ form_errors(form.smtpQuotaLimits) }}
                     {{ form_widget(form.smtpQuotaLimits) }}
                     <p class="mt-2 text-sm text-caption">
@@ -106,7 +106,7 @@
 
                 <div class="flex items-center gap-3">
                     {{ form_widget(form.totpConfirmed) }}
-                    {{ form_label(form.totpConfirmed, 'admin.user.form.totp.label', {'label_attr': {'class': 'text-sm font-medium text-label'}}) }}
+                    {{ form_label(form.totpConfirmed, 'admin.user.form.totp.label') }}
                     {{ form_errors(form.totpConfirmed) }}
                 </div>
                 {% if form.totpConfirmed.vars.disabled %}
@@ -124,7 +124,7 @@
 
                 <div class="flex items-center gap-3">
                     {{ form_widget(form.passwordChangeRequired) }}
-                    {{ form_label(form.passwordChangeRequired, 'admin.user.form.password_change_required.label', {'label_attr': {'class': 'text-sm font-medium text-label'}}) }}
+                    {{ form_label(form.passwordChangeRequired, 'admin.user.form.password_change_required.label') }}
                     {{ form_errors(form.passwordChangeRequired) }}
                 </div>
                 <p class="-mt-4 text-sm text-caption">
@@ -137,10 +137,7 @@
                         {{ 'admin.user.form.cancel'|trans }}
                     </twig:Button>
                     {{ form_widget(form.submit, {
-                        label: is_edit ? 'admin.user.form.submit.save' : 'admin.user.form.submit.create',
-                        attr: {
-                            class: ''
-                        }
+                        label: is_edit ? 'admin.user.form.submit.save' : 'admin.user.form.submit.create'
                     }) }}
                 </div>
             </div>

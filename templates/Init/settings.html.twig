@@ -77,7 +77,7 @@
                                                         </label>
                                                         <div>
                                                             {{ form_label(form[fieldName], null, {
-                                                                'label_attr': {'class': 'block text-sm font-medium text-label cursor-pointer', 'for': form[fieldName].vars.id}
+                                                                'label_attr': {'class': 'cursor-pointer', 'for': form[fieldName].vars.id}
                                                             }) }}
                                                             <p class="mt-1 text-xs text-caption">{{ ("admin.form." ~ fieldName ~ ".help")|trans }}</p>
                                                         </div>
@@ -85,9 +85,7 @@
                                                     </div>
                                                 {% else %}
                                                     <div class="space-y-2">
-                                                        {{ form_label(form[fieldName], null, {
-                                                            'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}
-                                                        }) }}
+                                                        {{ form_label(form[fieldName]) }}
                                                         {{ form_errors(form[fieldName]) }}
                                                         {{ form_widget(form[fieldName]) }}
                                                         <p class="mt-1 text-xs text-caption">{{ ("admin.form." ~ fieldName ~ ".help")|trans }}</p>

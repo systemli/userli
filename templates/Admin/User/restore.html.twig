@@ -35,7 +35,7 @@
                      data-password-strength-min-length-value="12"
                      data-password-strength-min-length-label-value="{{ "form.password-min-length"|trans({'%min%': 12}) }}"
                 >
-                    {{ form_label(form.plainPassword.first, 'admin.user.restore.form.password.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.plainPassword.first, 'admin.user.restore.form.password.label') }}
                     {{ form_errors(form.plainPassword) }}
                     {{ form_widget(form.plainPassword.first, {'attr': {'data-password-strength-target': 'input', 'data-action': 'focus->password-strength#loadAndEvaluate:once input->password-strength#evaluate', 'autocomplete': 'new-password'}}) }}
                     {# Password strength meter #}
@@ -49,7 +49,7 @@
                 </div>
 
                 <div>
-                    {{ form_label(form.plainPassword.second, 'admin.user.restore.form.password_confirmation.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.plainPassword.second, 'admin.user.restore.form.password_confirmation.label') }}
                     {{ form_widget(form.plainPassword.second) }}
                 </div>
 
@@ -61,7 +61,7 @@
                     {{ form_widget(form.submit, {
                         label: 'admin.user.restore.form.submit',
                         attr: {
-                            class: '', variant: 'success'
+                            variant: 'success'
                         }
                     }) }}
                 </div>

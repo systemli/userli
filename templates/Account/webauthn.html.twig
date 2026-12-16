@@ -39,13 +39,13 @@
                 </p>
 
                 <div>
-                    {{ form_label(form.name, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.name) }}
                     {{ form_errors(form.name) }}
                     {{ form_widget(form.name) }}
                 </div>
 
                 <div>
-                    {{ form_label(form.password, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.password) }}
                     {{ form_errors(form.password) }}
                     {{ form_widget(form.password) }}
                 </div>

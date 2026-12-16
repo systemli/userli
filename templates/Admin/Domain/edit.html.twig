@@ -27,7 +27,7 @@
                         <twig:Switch:Track />
                     </label>
                     <div>
-                        {{ form_label(form.invitationEnabled, null, {'label_attr': {'class': 'block text-sm font-medium text-label cursor-pointer'}}) }}
+                        {{ form_label(form.invitationEnabled, null, {'label_attr': {'class': 'cursor-pointer'}}) }}
                         {{ form_help(form.invitationEnabled) }}
                         {{ form_errors(form.invitationEnabled) }}
                     </div>
@@ -55,11 +55,11 @@
                 <div class="hidden"
                      data-invitation-settings-target="limitSection"
                 >
-                    {{ form_label(form.invitationLimit, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.invitationLimit) }}
                     {{ form_errors(form.invitationLimit) }}
                     {{ form_widget(form.invitationLimit, {
                         attr: {
-                            class: 'w-32 px-4 py-3 border border-input rounded-lg bg-input-background text-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-colors',
+                            class: 'w-32',
                             'data-invitation-settings-target': 'limitInput',
                             'data-action': 'change->invitation-settings#limitChanged',
                         }
@@ -71,11 +71,11 @@
                 <div class="hidden"
                      data-invitation-settings-target="waitingPeriodSection"
                 >
-                    {{ form_label(form.waitingPeriodDays, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.waitingPeriodDays) }}
                     {{ form_errors(form.waitingPeriodDays) }}
                     {{ form_widget(form.waitingPeriodDays, {
                         attr: {
-                            class: 'w-32 px-4 py-3 border border-input rounded-lg bg-input-background text-foreground focus:ring-2 focus:ring-ring focus:border-ring transition-colors'
+                            class: 'w-32'
                         }
                     }) }}
                     {{ form_help(form.waitingPeriodDays) }}
@@ -87,10 +87,7 @@
                         {{ 'admin.domain.form.cancel'|trans }}
                     </twig:Button>
                     {{ form_widget(form.submit, {
-                        label: 'admin.domain.edit.submit',
-                        attr: {
-                            class: ''
-                        }
+                        label: 'admin.domain.edit.submit'
                     }) }}
                 </div>
             </div>

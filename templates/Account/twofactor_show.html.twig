@@ -35,7 +35,7 @@
                         {{ form_errors(form) }}
 
                         <div>
-                            {{ form_label(form.password, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                            {{ form_label(form.password) }}
                             {{ form_errors(form.password) }}
                             {{ form_widget(form.password, {
                                 'attr': {
@@ -75,7 +75,7 @@
                         {{ form_errors(disableForm) }}
 
                         <div>
-                            {{ form_label(disableForm.password, null, {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                            {{ form_label(disableForm.password) }}
                             {{ form_errors(disableForm.password) }}
                             {{ form_widget(disableForm.password, {
                                 'attr': {

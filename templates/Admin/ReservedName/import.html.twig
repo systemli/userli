@@ -14,7 +14,7 @@
 
             <div class="space-y-6">
                 <div>
-                    {{ form_label(form.file, 'admin.reserved-name.import.form.file.label', {'label_attr': {'class': 'block text-sm font-medium text-label mb-2'}}) }}
+                    {{ form_label(form.file, 'admin.reserved-name.import.form.file.label') }}
                     {{ form_errors(form.file) }}
                     {{ form_widget(form.file, {
                         attr: {
@@ -33,10 +33,7 @@
                         {{ 'admin.reserved-name.form.cancel'|trans }}
                     </twig:Button>
                     {{ form_widget(form.submit, {
-                        label: 'admin.reserved-name.import.form.submit',
-                        attr: {
-                            class: ''
-                        }
+                        label: 'admin.reserved-name.import.form.submit'
                     }) }}
                 </div>
             </div>

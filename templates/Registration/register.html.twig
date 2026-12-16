@@ -86,11 +86,7 @@
 
                             {# Email field with domain suffix #}
                             <div class="space-y-2">
-                                {{ form_label(form.email, null, {
-                                    'label_attr': {
-                                        'class': 'block text-sm font-medium text-label'
-                                    }
-                                }) }}
+                                {{ form_label(form.email) }}
                                 <div class="relative">
                                     {{ form_widget(form.email, {
                                         'attr': {
@@ -119,15 +115,11 @@
                                      data-password-strength-min-length-value="12"
                                      data-password-strength-min-length-label-value="{{ "form.password-min-length"|trans({'%min%': 12}) }}"
                                 >
-                                    {{ form_label(form.password.first, null, {
-                                        'label_attr': {
-                                            'class': 'block text-sm font-medium text-label'
-                                        }
-                                    }) }}
+                                    {{ form_label(form.password.first) }}
                                     <div class="relative">
                                         {{ form_widget(form.password.first, {
                                             'attr': {
-                                                'class': 'block w-full py-3 border border-input rounded-lg text-foreground placeholder-muted-foreground bg-input-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring sm:text-sm transition-colors duration-200' ~ (form.password.first.vars.errors|length > 0 ? ' border-destructive focus:ring-destructive focus:border-destructive' : ''),
+                                                'class': 'placeholder-muted-foreground sm:text-sm' ~ (form.password.first.vars.errors|length > 0 ? ' border-destructive focus:ring-destructive focus:border-destructive' : ''),
                                                 'autocomplete': 'new-password',
                                                 'data-password-strength-target': 'input',
                                                 'data-action': 'focus->password-strength#loadAndEvaluate:once input->password-strength#evaluate',
@@ -154,15 +146,11 @@
 
                                 {# Password confirmation field #}
                                 <div class="space-y-2">
-                                    {{ form_label(form.password.second, null, {
-                                        'label_attr': {
-                                            'class': 'block text-sm font-medium text-label'
-                                        }
-                                    }) }}
+                                    {{ form_label(form.password.second) }}
                                     <div class="relative">
                                         {{ form_widget(form.password.second, {
                                             'attr': {
-                                                'class': 'block w-full py-3 border border-input rounded-lg text-foreground placeholder-muted-foreground bg-input-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring sm:text-sm transition-colors duration-200' ~ (form.password.second.vars.errors|length > 0 ? ' border-destructive focus:ring-destructive focus:border-destructive' : ''),
+                                                'class': 'placeholder-muted-foreground sm:text-sm' ~ (form.password.second.vars.errors|length > 0 ? ' border-destructive focus:ring-destructive focus:border-destructive' : ''),
                                                 'autocomplete': 'new-password',
                                                 'aria-describedby': form.password.second.vars.errors|length > 0 ? 'password-confirm-error' : null
                                             }
