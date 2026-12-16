@@ -150,5 +150,15 @@ class FormComponentsTest extends KernelTestCase
 
         self::assertStringContainsString('href="/account"', $html);
         self::assertStringContainsString('aria-current="page"', $html);
+        self::assertStringContainsString('bg-navbar-active', $html);
+    }
+
+    public function testNavLinkMenuVariant(): void
+    {
+        $html = (string) $this->renderTwigComponent('NavLink', ['href' => '/aliases', 'variant' => 'menu', 'icon' => 'heroicons:at-symbol'], content: 'Aliases');
+
+        self::assertStringNotContainsString('aria-current', $html);
+        self::assertStringContainsString('text-label', $html);
+        self::assertStringContainsString('<svg', $html);
     }
 }

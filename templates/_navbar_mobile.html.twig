@@ -16,46 +16,7 @@
 
         {# Main Navigation #}
         <div class="p-3 sm:p-4 space-y-1 sm:space-y-2">
-            <a href="{{ path('account') }}"
-               class="flex items-center px-3 sm:px-4 py-2 sm:py-3 rounded-2xl text-sm sm:text-base font-medium transition-all duration-300 {{ current_route == 'account' ? 'bg-selected text-selected-foreground shadow-lg' : 'text-label hover:bg-accent hover:text-foreground' }}"
-               {{ current_route == 'account' ? 'aria-current="page"' : '' }}>
-                {{ ux_icon('heroicons:home-solid', {class: 'w-4 h-4 sm:w-5 sm:h-5 mr-3 flex-shrink-0'}) }}
-                {{ "navbar.home"|trans }}
-            </a>
-
-            {% if app.user.domain.invitationSettings.enabled and not is_granted('ROLE_SUSPICIOUS') %}
-                <a href="{{ path('vouchers') }}"
-                   class="flex items-center px-3 sm:px-4 py-2 sm:py-3 rounded-2xl text-sm sm:text-base font-medium transition-all duration-300 {{ current_route == 'vouchers' ? 'bg-selected text-selected-foreground shadow-lg' : 'text-label hover:bg-accent hover:text-foreground' }}"
-                   {{ current_route == 'vouchers' ? 'aria-current="page"' : '' }}>
-                    {{ ux_icon('heroicons:ticket-solid', {class: 'w-4 h-4 sm:w-5 sm:h-5 mr-3 flex-shrink-0'}) }}
-                    {{ "navbar.vouchers"|trans }}
-                </a>
-            {% endif %}
-
-            {% if not is_granted('ROLE_SPAM') %}
-                <a href="{{ path('aliases') }}"
-                   class="flex items-center px-3 sm:px-4 py-2 sm:py-3 rounded-2xl text-sm sm:text-base font-medium transition-all duration-300 {{ current_route == 'aliases' ? 'bg-selected text-selected-foreground shadow-lg' : 'text-label hover:bg-accent hover:text-foreground' }}"
-                   {{ current_route == 'aliases' ? 'aria-current="page"' : '' }}>
-                    {{ ux_icon('heroicons:at-symbol', {class: 'w-4 h-4 sm:w-5 sm:h-5 mr-3 flex-shrink-0'}) }}
-                    {{ "navbar.aliases"|trans }}
-                </a>
-            {% endif %}
-
-            <a href="{{ path('account_settings') }}"
-               class="flex items-center px-3 sm:px-4 py-2 sm:py-3 rounded-2xl text-sm sm:text-base font-medium transition-all duration-300 {{ current_route == 'account_settings' ? 'bg-selected text-selected-foreground shadow-lg' : 'text-label hover:bg-accent hover:text-foreground' }}"
-               {{ current_route == 'account_settings' ? 'aria-current="page"' : '' }}>
-                {{ ux_icon('heroicons:cog-6-tooth-solid', {class: 'w-4 h-4 sm:w-5 sm:h-5 mr-3 flex-shrink-0'}) }}
-                {{ "navbar.account"|trans }}
-            </a>
-
-            {% if is_granted('ROLE_DOMAIN_ADMIN') %}
-                <a href="{{ path('admin_dashboard') }}"
-                   class="flex items-center px-3 sm:px-4 py-2 sm:py-3 rounded-2xl text-sm sm:text-base font-medium transition-all duration-300 {{ current_route starts with 'admin' ? 'bg-selected text-selected-foreground shadow-lg' : 'text-label hover:bg-accent hover:text-foreground' }}"
-                   {{ current_route starts with 'admin' ? 'aria-current="page"' : '' }}>
-                    {{ ux_icon('heroicons:shield-check-solid', {class: 'w-4 h-4 sm:w-5 sm:h-5 mr-3 flex-shrink-0'}) }}
-                    {{ "navbar_right.admin"|trans }}
-                </a>
-            {% endif %}
+            {% include '_navbar_links.html.twig' with {variant: 'menu'} %}
         </div>
 
         {# Language Switcher Section #}

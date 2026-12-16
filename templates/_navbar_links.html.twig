@@ -1,0 +1,21 @@
+{#
+    Primary navigation links, shared by the desktop, tablet and mobile navbars.
+
+    Variables:
+        variant    – NavLink variant: navbar | menu
+        link_class – extra classes for every link (optional)
+#}
+{% set items = [{route: 'account', icon: 'heroicons:home-solid', label: 'navbar.home'|trans, active: current_route == 'account'}] %}
+{% if app.user.domain.invitationSettings.enabled and not is_granted('ROLE_SUSPICIOUS') %}
+    {% set items = items|merge([{route: 'vouchers', icon: 'heroicons:ticket-solid', label: 'navbar.vouchers'|trans, active: current_route == 'vouchers'}]) %}
+{% endif %}
+{% if not is_granted('ROLE_SPAM') %}
+    {% set items = items|merge([{route: 'aliases', icon: 'heroicons:at-symbol', label: 'navbar.aliases'|trans, active: current_route == 'aliases'}]) %}
+{% endif %}
+{% set items = items|merge([{route: 'account_settings', icon: 'heroicons:cog-6-tooth-solid', label: 'navbar.account'|trans, active: current_route == 'account_settings'}]) %}
+{% if is_granted('ROLE_DOMAIN_ADMIN') %}
+    {% set items = items|merge([{route: 'admin_dashboard', icon: 'heroicons:shield-check-solid', label: 'navbar_right.admin'|trans, active: current_route starts with 'admin'}]) %}
+{% endif %}
+{% for item in items %}
+    <twig:NavLink :href="path(item.route)" :icon="item.icon" :active="item.active" :variant="variant" class="{{ link_class|default('') }}" title="{{ item.label }}">{{ item.label }}</twig:NavLink>
+{% endfor %}
