@@ -42,9 +42,15 @@ start:
   openpgp-settings: OpenPGP
 
 index:
+  voucher-info:
+    title: Warum Einladungen?
+    intro: "%project_name% wächst über Vertrauensnetzwerke: Neue Konten entstehen nur über Einladungen aus der Community."
+    benefit-trust: Alle hier wurden von einer Person eingeladen, die sie kennt. So bleibt der Dienst eine Gemeinschaft statt eines anonymen Massenangebots.
+    benefit-link: Jeder Code gilt einmal und führt direkt zur Registrierung. Teile den Link persönlich.
+    benefit-quota: Nach %waitingPeriodDays% Tagen bekommst du %limit% Codes.
+    limit-trust: "Lade nur Menschen ein, denen du vertraust: Missbrauchte Konten schaden allen auf dem Server."
   title: Verwalte dein E-Mail-Konto
   voucher-subtitle: Lade Freund:innen ein
-  voucher-explanation-short: Nutze deine Einladungscodes um Freund:innen einzuladen. Du erhältst standardmäßig %limit% Einladungen nach %waitingPeriodDays% Tagen.
   voucher-limit: Du hast keine Einladungscodes mehr verfügbar.
   voucher-disable: Du bekommst am %date% Uhr %limit% Einladungscodes gutgeschrieben. Dies dient der Vermeidung von Massenregistrierungen und Spam.
   voucher-waiting-title: Wartezeit für neue Einladungscodes
@@ -355,6 +361,13 @@ roles:
   suspicious:
     label: Verdächtig
 recovery-token:
+  info:
+    title: Warum ein Wiederherstellungscode?
+    intro: Dein Postfach ist mit deinem Passwort verschlüsselt. Selbst wir können es ohne dein Passwort nicht öffnen.
+    benefit-reset: Hast du dein Passwort vergessen, setzt du mit dem Code ein neues und behältst alle E-Mails.
+    limit-lost: Ohne Passwort und ohne Code sind deine verschlüsselten E-Mails verloren. Wir können sie nicht wiederherstellen.
+    limit-once: Der Code wird nur einmal angezeigt. Speichere ihn in einem Passwort-Manager oder drucke ihn aus.
+    limit-secret: Wer den Code hat, kann dein Passwort zurücksetzen. Bewahre ihn so sicher auf wie dein Passwort.
   download: Als Textdatei herunterladen
   store-hint: Speichere ihn in einem Passwort-Manager oder drucke ihn aus. Ohne Passwort und Code sind deine verschlüsselten E-Mails verloren.
   file-content: |
@@ -564,12 +577,16 @@ init_settings:
     configured_successfully: Die Einstellungen wurden erfolgreich konfiguriert. Deine Userli-Installation ist jetzt einsatzbereit!
     login_hint: Du kannst dich jetzt mit <strong>%email%</strong> und dem gewählten Passwort anmelden.
 openpgp:
+  info:
+    title: Warum den OpenPGP-Schlüssel veröffentlichen?
+    intro: Mit OpenPGP verschlüsseln andere E-Mails an dich so, dass nur du sie lesen kannst. Dafür brauchen sie deinen öffentlichen Schlüssel.
+    benefit-wkd: "Wir veröffentlichen ihn im Web Key Directory: Mailprogramme wie Thunderbird finden ihn dann automatisch über deine Adresse."
+    benefit-no-keyserver: Kein Schlüsseltausch per Hand und keine Keyserver, auf denen alte Schlüssel ewig liegen bleiben.
+    benefit-aliases: Funktioniert auch für deine Aliase, jeweils mit eigenem Schlüssel.
+    limit-public-only: Lade nur den öffentlichen Schlüssel hoch, nie den privaten.
+    limit-copies: Löschst du den Schlüssel hier, verschwindet er aus dem Verzeichnis. Kopien bei anderen bleiben.
   delete-button: Löschen
   information: Information
-  information-details: >
-    Hier kannst du deinen OpenPGP-Schlüssel hochladen, damit er in unserem <a target="_blank" href="https://gnupg.org/faq/wkd.html">Web Key
-    Directory</a> veröffentlicht wird.
-    Damit hilfst du Freund:innen, deinen Schlüssel automatisch und sicher zu finden.
   keyid-label: "Schlüssel-ID:"
   fingerprint-label: "Fingerprint:"
   expiretime-label: "Ablaufdatum:"

@@ -1,7 +1,5 @@
 {% extends 'base_page.html.twig' %}
 
-{% set page_width = 'medium' %}
-
 {% block title %}{{ setting('app_name') }} - {{ "start.vouchers"|trans }}{% endblock %}
 
 {% block page_title %}{{ "start.vouchers"|trans }}{% endblock %}
@@ -9,16 +7,17 @@
 {% block page_subtitle %}{{ "index.voucher-subtitle"|trans }}{% endblock %}
 
 {% block page_content %}
-    <div>
-        {# Brief motivational explanation #}
-        {% if user.domain.invitationSettings.limit > 0 %}
-            <div class="mb-8 text-center">
-                <p class="text-lg text-description leading-relaxed max-w-3xl mx-auto">
-                    {{ "index.voucher-explanation-short"|trans({'%limit%': user.domain.invitationSettings.limit, '%waitingPeriodDays%': waiting_period_days}) }}
-                </p>
-            </div>
-        {% endif %}
+    {% set limit = user.domain.invitationSettings.limit %}
+    {% set info_items = [
+        {text: 'index.voucher-info.benefit-trust'|trans},
+        {text: 'index.voucher-info.benefit-link'|trans},
+    ] %}
+    {% if limit > 0 %}
+        {% set info_items = info_items|merge([{text: 'index.voucher-info.benefit-quota'|trans({'%limit%': limit, '%waitingPeriodDays%': waiting_period_days})}]) %}
+    {% endif %}
+    {% set info_items = info_items|merge([{text: 'index.voucher-info.limit-trust'|trans, limit: true}]) %}
 
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
         {# Main content card #}
         <twig:Card class="rounded-2xl">
             {# Voucher management section #}
@@ -151,5 +150,7 @@
                 {% endif %}{# invitations_enabled #}
             </div>
         </twig:Card>
+
+        <twig:InfoCard class="self-start" :title="'index.voucher-info.title'|trans" :intro="'index.voucher-info.intro'|trans({'%project_name%': setting('project_name')})" :items="info_items" />
     </div>
 {% endblock %}
