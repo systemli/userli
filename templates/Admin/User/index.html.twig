@@ -134,21 +134,9 @@
                                 </td>
                                 <td class="px-4 py-3 text-right">
                                     <div class="inline-flex items-center gap-1">
-                                        <a href="{{ path('admin_user_show', {id: user.id}) }}"
-                                           title="{{ 'admin.user.actions.show'|trans }}"
-                                           data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
-                                            {{ ux_icon('heroicons:eye', {class: 'w-4 h-4'}) }}
-                                            <span class="sr-only">{{ 'admin.user.actions.show'|trans }}</span>
-                                        </a>
+                                        <twig:RowAction icon="heroicons:eye" label="{{ 'admin.user.actions.show'|trans }}" href="{{ path('admin_user_show', {id: user.id}) }}" />
                                         {% if not user.deleted %}
-                                            <a href="{{ path('admin_user_edit', {id: user.id}) }}"
-                                               title="{{ 'admin.user.actions.edit'|trans }}"
-                                               data-controller="tooltip"
-                                               class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
-                                                {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4'}) }}
-                                                <span class="sr-only">{{ 'admin.user.actions.edit'|trans }}</span>
-                                            </a>
+                                            <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.user.actions.edit'|trans }}" href="{{ path('admin_user_edit', {id: user.id}) }}" />
                                             <form method="post"
                                                   action="{{ path('admin_user_delete', {id: user.id}) }}"
                                                   data-action="submit->modal#open"
@@ -156,22 +144,10 @@
                                                   data-modal-message-param="{{ 'admin.user.delete.confirm'|trans({'%email%': user.email})|e('html_attr') }}">
                                                 <input type="hidden" name="_token"
                                                        value="{{ csrf_token('delete_user_' ~ user.id) }}">
-                                                <button type="submit"
-                                                        title="{{ 'admin.user.actions.delete'|trans }}"
-                                                        data-controller="tooltip"
-                                                        class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
-                                                    {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
-                                                    <span class="sr-only">{{ 'admin.user.actions.delete'|trans }}</span>
-                                                </button>
+                                                <twig:RowAction icon="heroicons:trash" label="{{ 'admin.user.actions.delete'|trans }}" />
                                             </form>
                                         {% else %}
-                                            <a href="{{ path('admin_user_restore', {id: user.id}) }}"
-                                               title="{{ 'admin.user.actions.restore'|trans }}"
-                                               data-controller="tooltip"
-                                               class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-green-700 dark:hover:text-green-200 hover:bg-green-100 dark:hover:bg-green-700 border border-subtle-border rounded-lg transition-colors">
-                                                {{ ux_icon('heroicons:arrow-path', {class: 'w-4 h-4'}) }}
-                                                <span class="sr-only">{{ 'admin.user.actions.restore'|trans }}</span>
-                                            </a>
+                                            <twig:RowAction icon="heroicons:arrow-path" label="{{ 'admin.user.actions.restore'|trans }}" href="{{ path('admin_user_restore', {id: user.id}) }}" tone="success" />
                                         {% endif %}
                                     </div>
                                 </td>

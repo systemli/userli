@@ -57,33 +57,15 @@
                                 </td>
                                 <td class="px-4 py-3 text-right">
                                     <span class="inline-flex items-center rounded-lg border border-subtle-border divide-x divide-subtle-border">
-                                        <a href="{{ path('admin_webhook_delivery_index', {id: endpoint.id}) }}"
-                                           title="{{ 'admin.webhook.actions.deliveries'|trans }}"
-                                           data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
-                                            {{ ux_icon('heroicons:paper-airplane', {class: 'w-4 h-4'}) }}
-                                            <span class="sr-only">{{ 'admin.webhook.actions.deliveries'|trans }}</span>
-                                        </a>
-                                        <a href="{{ path('admin_webhook_endpoint_edit', {id: endpoint.id}) }}"
-                                           title="{{ 'admin.webhook.actions.edit'|trans }}"
-                                           data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
-                                            {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4'}) }}
-                                            <span class="sr-only">{{ 'admin.webhook.actions.edit'|trans }}</span>
-                                        </a>
+                                        <twig:RowAction icon="heroicons:paper-airplane" label="{{ 'admin.webhook.actions.deliveries'|trans }}" href="{{ path('admin_webhook_delivery_index', {id: endpoint.id}) }}" grouped />
+                                        <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.webhook.actions.edit'|trans }}" href="{{ path('admin_webhook_endpoint_edit', {id: endpoint.id}) }}" grouped />
                                         <form method="post"
                                               action="{{ path('admin_webhook_endpoint_delete', {id: endpoint.id}) }}"
                                               data-action="submit->modal#open"
                                               data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
                                               data-modal-message-param="{{ 'admin.webhook.delete.confirm'|trans({'%url%': endpoint.url})|e('html_attr') }}">                                            <input type="hidden" name="_token"
                                                    value="{{ csrf_token('delete_webhook_endpoint_' ~ endpoint.id) }}">
-                                            <button type="submit"
-                                                    title="{{ 'admin.webhook.actions.delete'|trans }}"
-                                                    data-controller="tooltip"
-                                                    class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
-                                                {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
-                                                <span class="sr-only">{{ 'admin.webhook.actions.delete'|trans }}</span>
-                                            </button>
+                                            <twig:RowAction icon="heroicons:trash" label="{{ 'admin.webhook.actions.delete'|trans }}" grouped />
                                         </form>
                                     </span>
                                 </td>

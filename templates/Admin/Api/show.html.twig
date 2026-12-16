@@ -86,13 +86,7 @@
                                           data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
                                           data-modal-message-param="{{ 'admin.api.delete.confirm'|trans({'%name%': token.name})|e('html_attr') }}">
                                         <input type="hidden" name="_token" value="{{ csrf_token('delete_api_token_' ~ token.id) }}">
-                                        <button type="submit"
-                                                title="{{ "admin.api.table.delete"|trans }}"
-                                                data-controller="tooltip"
-                                                class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
-                                            {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
-                                            <span class="sr-only">{{ "admin.api.table.delete"|trans }}</span>
-                                        </button>
+                                        <twig:RowAction icon="heroicons:trash" label="{{ 'admin.api.table.delete'|trans }}" />
                                     </form>
                                 </td>
                             </tr>

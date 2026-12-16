@@ -76,21 +76,9 @@
                                 <td class="px-4 py-3 text-right">
                                     <div class="inline-flex items-center gap-1">
                                         {% if not alias.deleted %}
-                                            <a href="{{ path('admin_alias_edit', {id: alias.id}) }}"
-                                               title="{{ 'admin.alias.actions.edit'|trans }}"
-                                               data-controller="tooltip"
-                                               class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
-                                                {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4'}) }}
-                                                <span class="sr-only">{{ 'admin.alias.actions.edit'|trans }}</span>
-                                            </a>
+                                            <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.alias.actions.edit'|trans }}" href="{{ path('admin_alias_edit', {id: alias.id}) }}" />
                                             {% if not alias.random %}
-                                                <a href="{{ path('admin_alias_convert', {id: alias.id}) }}"
-                                                   title="{{ 'admin.alias.actions.convert'|trans }}"
-                                                   data-controller="tooltip"
-                                                   class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
-                                                    {{ ux_icon('heroicons:user-plus', {class: 'w-4 h-4'}) }}
-                                                    <span class="sr-only">{{ 'admin.alias.actions.convert'|trans }}</span>
-                                                </a>
+                                                <twig:RowAction icon="heroicons:user-plus" label="{{ 'admin.alias.actions.convert'|trans }}" href="{{ path('admin_alias_convert', {id: alias.id}) }}" />
                                             {% endif %}
                                             <form method="post"
                                                   action="{{ path('admin_alias_delete', {id: alias.id}) }}"
@@ -98,13 +86,7 @@
                                                   data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
                                                   data-modal-message-param="{{ 'admin.alias.delete.confirm'|trans({'%source%': alias.source})|e('html_attr') }}">                                                <input type="hidden" name="_token"
                                                        value="{{ csrf_token('delete_alias_' ~ alias.id) }}">
-                                                <button type="submit"
-                                                        title="{{ 'admin.alias.actions.delete'|trans }}"
-                                                        data-controller="tooltip"
-                                                        class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
-                                                    {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
-                                                    <span class="sr-only">{{ 'admin.alias.actions.delete'|trans }}</span>
-                                                </button>
+                                                <twig:RowAction icon="heroicons:trash" label="{{ 'admin.alias.actions.delete'|trans }}" />
                                             </form>
                                         {% endif %}
                                     </div>
