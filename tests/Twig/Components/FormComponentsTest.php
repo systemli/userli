@@ -55,6 +55,20 @@ class FormComponentsTest extends KernelTestCase
         self::assertStringContainsString('role="switch"', (string) $this->renderTwigComponent('Switch', ['name' => 'c']));
     }
 
+    public function testSwitchPairsAPeerInputWithTheTrack(): void
+    {
+        $html = (string) $this->renderTwigComponent('Switch', ['name' => 'c', 'class' => 'mt-1']);
+
+        self::assertStringContainsString('<label class="', $html);
+        self::assertStringContainsString('mt-1', $html);
+        self::assertStringContainsString('class="peer sr-only"', $html);
+        self::assertStringContainsString('peer-checked:bg-primary', $html);
+
+        $track = (string) $this->renderTwigComponent('Switch:Track');
+        self::assertStringContainsString('aria-hidden="true"', $track);
+        self::assertStringContainsString('bg-neutral-soft', $track);
+    }
+
     public function testTextareaEscapesValue(): void
     {
         $html = (string) $this->renderTwigComponent('Textarea', ['value' => '<script>x</script>']);
