@@ -8,16 +8,14 @@
 
                 <div class="mb-6 flex gap-2">
                     {% if is_granted('ROLE_ADMIN') %}
-                        <a href="{{ path('admin_domain_index') }}"
-                           class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
-                            {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.domain.show.back'|trans }}
-                        </a>
+                        <twig:Button variant="outline" size="sm" href="{{ path('admin_domain_index') }}">
+                            {{ ux_icon('heroicons:arrow-left', {class: 'size-4'}) }} {{ 'admin.domain.show.back'|trans }}
+                        </twig:Button>
                     {% endif %}
                     {% if is_granted('edit', domain) %}
-                        <a href="{{ path('admin_domain_edit', {id: domain.id}) }}"
-                           class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
-                            {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.domain.actions.edit'|trans }}
-                        </a>
+                        <twig:Button variant="outline" size="sm" href="{{ path('admin_domain_edit', {id: domain.id}) }}">
+                            {{ ux_icon('heroicons:pencil-square', {class: 'size-4'}) }} {{ 'admin.domain.actions.edit'|trans }}
+                        </twig:Button>
                     {% endif %}
                 </div>
 

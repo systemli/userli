@@ -58,15 +58,13 @@
             {% endif %}
 
                 <div class="mb-6 flex gap-2">
-                    <a href="{{ path('admin_user_index') }}"
-                       class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
-                        {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.show.back'|trans }}
-                    </a>
+                    <twig:Button variant="outline" size="sm" href="{{ path('admin_user_index') }}">
+                        {{ ux_icon('heroicons:arrow-left', {class: 'size-4'}) }} {{ 'admin.user.show.back'|trans }}
+                    </twig:Button>
                     {% if not user.deleted and is_granted('edit', user) %}
-                        <a href="{{ path('admin_user_edit', {id: user.id}) }}"
-                           class="inline-flex items-center px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
-                            {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.actions.edit'|trans }}
-                        </a>
+                        <twig:Button variant="outline" size="sm" href="{{ path('admin_user_edit', {id: user.id}) }}">
+                            {{ ux_icon('heroicons:pencil-square', {class: 'size-4'}) }} {{ 'admin.user.actions.edit'|trans }}
+                        </twig:Button>
                         <form method="post"
                               action="{{ path('admin_user_delete', {id: user.id}) }}"
                               data-action="submit->modal#open"

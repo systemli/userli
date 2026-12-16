@@ -27,11 +27,10 @@
                 </div>
 
                 <div class="flex items-center justify-between pt-6">
-                    <a href="{{ path(cancel_route) }}"
-                       class="inline-flex items-center px-6 py-3 text-sm font-medium text-label bg-input-background border border-input rounded-lg hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
-                        {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-2'}) }}
+                    <twig:Button variant="outline" size="lg" href="{{ path(cancel_route) }}">
+                        {{ ux_icon('heroicons:arrow-left', {class: 'size-4'}) }}
                         {{ cancel_key|trans }}
-                    </a>
+                    </twig:Button>
                     {{ form_widget(form.submit, {
                         label: submit_key,
                         attr: {

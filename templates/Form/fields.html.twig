@@ -198,7 +198,7 @@
     {% endif %}
     {% set button_attrs = attr|filter((v, k) => k not in ['class', 'variant', 'size'])|merge({id: id, name: full_name}) %}
     {% if disabled %}{% set button_attrs = button_attrs|merge({disabled: true}) %}{% endif %}
-    <twig:Button :type="type|default('button')" class="h-auto px-6 py-3 rounded-lg text-base shadow-none hover:bg-primary-hover focus-visible:ring-ring focus-visible:ring-offset-card duration-200 disabled:pointer-events-auto disabled:cursor-not-allowed {{ attr.class|default('') }}" {{ ...button_attrs }}>
+    <twig:Button :type="type|default('button')" size="lg" class="{{ attr.class|default('') }}" {{ ...button_attrs }}>
         {%- if label is not same as(false) %}{{ label|trans(label_translation_parameters|default({}), translation_domain) }}{% endif -%}
     </twig:Button>
 {% endblock button_widget %}
