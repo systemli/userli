@@ -145,6 +145,16 @@ class ComponentsTest extends KernelTestCase
         self::assertStringContainsString('first:rounded-l-[7px]', $button);
     }
 
+    public function testRowActionMergesControllersAndSupportsDestructiveTone(): void
+    {
+        $html = (string) $this->renderTwigComponent('RowAction', ['icon' => 'heroicons:clipboard', 'label' => 'Copy', 'type' => 'button', 'data-controller' => 'clipboard', 'tone' => 'destructive']);
+
+        self::assertStringContainsString('data-controller="tooltip clipboard"', $html);
+        self::assertSame(1, substr_count($html, 'data-controller='));
+        self::assertStringContainsString('type="button"', $html);
+        self::assertStringContainsString('hover:text-destructive', $html);
+    }
+
     public static function alertVariants(): iterable
     {
         yield ['default', 'status'];

@@ -120,15 +120,12 @@
                                                 {% endif %}
                                             </div>
                                             <div class="flex items-center space-x-2 flex-shrink-0">
-                                                <button type="button"
-                                                        class="inline-flex items-center p-2 text-label bg-muted rounded hover:bg-neutral-soft focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 focus:ring-offset-subtle transition-colors"
-                                                        data-controller="clipboard tooltip"
-                                                        data-clipboard-content-value="{{ alias.source }}"
-                                                        data-action="clipboard#copy"
-                                                        title="{{ "copy-to-clipboard"|trans }}"
-                                                        aria-label="{{ "copy-to-clipboard"|trans }}">
-                                                    {{ ux_icon('heroicons:clipboard', {class: 'w-4 h-4'}) }}
-                                                </button>
+                                                <twig:RowAction icon="heroicons:clipboard"
+                                                               label="{{ 'copy-to-clipboard'|trans }}"
+                                                               type="button"
+                                                               data-controller="clipboard"
+                                                               data-clipboard-content-value="{{ alias.source }}"
+                                                               data-action="clipboard#copy" />
                                                 {% if is_granted('delete', alias) %}
                                                     <form method="post"
                                                           action="{{ path('alias_delete_submit', {'id': alias.id}) }}"
@@ -137,13 +134,10 @@
                                                           data-delete-modal-message-param="{{ 'delete.alias.lead_specific'|trans({'%alias%': alias.source})|e('html_attr') }}"
                                                           class="inline-flex">
                                                         <input type="hidden" name="_token" value="{{ csrf_token('delete_alias_' ~ alias.id) }}">
-                                                        <button type="submit"
-                                                                class="inline-flex items-center p-2 text-destructive bg-destructive-soft rounded hover:bg-destructive-subtle-border focus:outline-none focus:ring-2 focus:ring-destructive focus:ring-offset-1 focus:ring-offset-subtle transition-colors"
-                                                                title="{{ "alias.delete"|trans }}"
-                                                                aria-label="{{ "alias.delete"|trans }} {{ alias.source }}"
-                                                                data-controller="tooltip">
-                                                            {{ ux_icon('heroicons:x-mark', {class: 'w-4 h-4'}) }}
-                                                        </button>
+                                                        <twig:RowAction icon="heroicons:x-mark"
+                                                                       label="{{ 'alias.delete'|trans }}"
+                                                                       tone="destructive"
+                                                                       aria-label="{{ 'alias.delete'|trans }} {{ alias.source }}" />
                                                     </form>
                                                 {% endif %}
                                             </div>
@@ -256,15 +250,12 @@
                                                 {% endif %}
                                             </div>
                                             <div class="flex items-center space-x-2 flex-shrink-0">
-                                                <button type="button"
-                                                        class="inline-flex items-center p-2 text-label bg-muted rounded hover:bg-neutral-soft focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 focus:ring-offset-subtle transition-colors"
-                                                        data-controller="clipboard tooltip"
-                                                        data-clipboard-content-value="{{ alias.source }}"
-                                                        data-action="clipboard#copy"
-                                                        title="{{ "copy-to-clipboard"|trans }}"
-                                                        aria-label="{{ "copy-to-clipboard"|trans }}">
-                                                {{ ux_icon('heroicons:clipboard', {'class': 'w-4 h-4'}) }}
-                                                </button>
+                                                <twig:RowAction icon="heroicons:clipboard"
+                                                               label="{{ 'copy-to-clipboard'|trans }}"
+                                                               type="button"
+                                                               data-controller="clipboard"
+                                                               data-clipboard-content-value="{{ alias.source }}"
+                                                               data-action="clipboard#copy" />
                                                 <form method="post"
                                                       action="{{ path('alias_delete_submit', {'id': alias.id}) }}"
                                                       data-action="submit->delete-modal#open"
@@ -272,13 +263,10 @@
                                                       data-delete-modal-message-param="{{ 'delete.alias.lead_specific'|trans({'%alias%': alias.source})|e('html_attr') }}"
                                                       class="inline-flex">
                                                     <input type="hidden" name="_token" value="{{ csrf_token('delete_alias_' ~ alias.id) }}">
-                                                    <button type="submit"
-                                                            class="inline-flex items-center p-2 text-destructive bg-destructive-soft rounded hover:bg-destructive-subtle-border focus:outline-none focus:ring-2 focus:ring-destructive focus:ring-offset-1 focus:ring-offset-subtle transition-colors"
-                                                            title="{{ "alias.delete"|trans }}"
-                                                            aria-label="{{ "alias.delete"|trans }} {{ alias.source }}"
-                                                            data-controller="tooltip">
-                                                        {{ ux_icon('heroicons:x-mark', {'class': 'w-4 h-4'}) }}
-                                                    </button>
+                                                    <twig:RowAction icon="heroicons:x-mark"
+                                                                   label="{{ 'alias.delete'|trans }}"
+                                                                   tone="destructive"
+                                                                   aria-label="{{ 'alias.delete'|trans }} {{ alias.source }}" />
                                                 </form>
                                             </div>
                                         </div>

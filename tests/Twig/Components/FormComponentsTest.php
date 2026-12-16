@@ -97,6 +97,19 @@ class FormComponentsTest extends KernelTestCase
         self::assertMatchesRegularExpression('/<div hidden /', $html);
     }
 
+    public function testDialogRendersHeaderWithIconAndTitle(): void
+    {
+        $static = (string) $this->renderTwigComponent('Dialog', ['id' => 'pw', 'title' => 'Delete account', 'icon' => 'heroicons:exclamation-triangle']);
+        self::assertStringContainsString('<h3 id="pw-title"', $static);
+        self::assertStringContainsString('Delete account', $static);
+        self::assertStringContainsString('bg-destructive-soft', $static);
+        self::assertStringContainsString('data-action="modal#close"', $static);
+
+        $dynamic = (string) $this->renderTwigComponent('Dialog', ['id' => 'retry', 'controller' => 'delete-modal', 'title_target' => true, 'icon' => 'heroicons:arrow-path', 'tone' => 'brand']);
+        self::assertStringContainsString('data-delete-modal-target="title"', $dynamic);
+        self::assertStringContainsString('bg-brand-soft', $dynamic);
+    }
+
     public function testDropdownMenuStartsClosed(): void
     {
         $html = (string) $this->renderTwigComponent('DropdownMenu');

@@ -86,15 +86,13 @@
                                     {% if item.lastUsedTime %}{{ "account.webauthn.last-used"|trans({'%when%': item.lastUsedTime|last_use}) }}{% else %}{{ "account.webauthn.never-used"|trans }}{% endif %}
                                 </span>
                             </div>
-                            <button type="button"
-                                    data-action="modal#open"
-                                    data-modal-action-param="{{ path('account_webauthn_delete', {id: item.id}) }}"
-                                    class="inline-flex items-center p-2 text-destructive bg-destructive-soft rounded hover:bg-destructive-subtle-border focus:outline-none focus:ring-2 focus:ring-destructive focus:ring-offset-1 focus:ring-offset-subtle transition-colors"
-                                    title="{{ "account.webauthn.delete"|trans }}"
-                                    aria-label="{{ "account.webauthn.delete"|trans }} {{ item.name }}"
-                                    data-controller="tooltip">
-                                {{ ux_icon('heroicons:x-mark', {class: 'w-4 h-4'}) }}
-                            </button>
+                            <twig:RowAction icon="heroicons:x-mark"
+                                           label="{{ 'account.webauthn.delete'|trans }}"
+                                           type="button"
+                                           tone="destructive"
+                                           data-action="modal#open"
+                                           data-modal-action-param="{{ path('account_webauthn_delete', {id: item.id}) }}"
+                                           aria-label="{{ 'account.webauthn.delete'|trans }} {{ item.name }}" />
                         </div>
                     {% endfor %}
                 </div>
@@ -106,7 +104,7 @@
             modal_description: 'account.webauthn.delete-description'|trans,
             modal_submit_label: 'account.webauthn.delete'|trans,
             modal_password_label: 'form.password'|trans,
-            modal_id: 'delete-webauthn-modal-title',
+            modal_id: 'delete-webauthn-modal',
         } %}
     </div>
 {% endblock %}
