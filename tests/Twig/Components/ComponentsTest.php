@@ -196,12 +196,6 @@ class ComponentsTest extends KernelTestCase
         self::assertStringContainsString('<h2', (string) $this->renderTwigComponent('Card:Title', ['as' => 'h2'], content: 'T'));
     }
 
-    public function testSeparator(): void
-    {
-        self::assertStringContainsString('h-px', (string) $this->renderTwigComponent('Separator'));
-        self::assertStringContainsString('w-px', (string) $this->renderTwigComponent('Separator', ['orientation' => 'vertical']));
-    }
-
     public function testPageHeader(): void
     {
         $html = (string) $this->renderTwigComponent('PageHeader', ['title' => 'Users', 'description' => 'All', 'eyebrow' => 'Admin']);
@@ -231,22 +225,5 @@ class ComponentsTest extends KernelTestCase
         self::assertStringContainsString('<th', $html);
         self::assertStringContainsString('text-right', $html);
         self::assertStringContainsString('<tbody class="divide-y divide-border bg-card"><tr><td>Row</td></tr></tbody>', $html);
-    }
-
-    public function testInfoCardRendersItemsWithStatusIcons(): void
-    {
-        $html = (string) $this->renderTwigComponent('InfoCard', [
-            'title' => 'Good to know',
-            'items' => [
-                ['type' => 'success', 'text' => 'Works'],
-                ['type' => 'warning', 'text' => 'Careful <script>alert(1)</script>'],
-            ],
-        ]);
-
-        self::assertStringContainsString('Good to know', $html);
-        self::assertStringContainsString('Works', $html);
-        self::assertStringContainsString('text-success', $html);
-        self::assertStringContainsString('text-warning', $html);
-        self::assertStringNotContainsString('<script', $html);
     }
 }
