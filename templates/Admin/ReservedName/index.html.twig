@@ -2,9 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.reserved-name.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm"
-         data-controller="modal">
-        <div class="p-6 sm:p-8">
+    <twig:Card data-controller="modal">
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:shield-exclamation" title="{{ 'admin.reserved-name.heading'|trans }}" description="{{ 'admin.reserved-name.description'|trans }}" />
 
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -36,36 +34,32 @@
             {% if pagination.items is empty %}
                 <twig:EmptyState icon="heroicons:shield-exclamation" title="{{ 'admin.reserved-name.table.empty-title'|trans }}" description="{{ 'admin.reserved-name.table.empty-description'|trans }}" />
             {% else %}
-                {% embed 'Admin/_table.html.twig' with {
-                    headers: [
-                        {label: 'admin.table.id'},
-                        {label: 'admin.table.name'},
-                        {label: 'admin.table.created'},
-                        {label: 'admin.table.actions', align: 'right'},
-                    ]
-                } %}
-                    {% block table_body %}
-                        {% for reservedName in pagination.items %}
-                            <tr class="hover:bg-subtle">
-                                <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ reservedName.id }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-foreground">{{ reservedName.name }}</td>
-                                <td class="px-4 py-3 text-sm text-caption">
-                                    {{ reservedName.creationTime|format_datetime('short', 'short') }}
-                                </td>
-                                <td class="px-4 py-3 text-right">
-                                    <form method="post"
-                                          action="{{ path('admin_reserved_name_delete', {id: reservedName.id}) }}"
-                                          data-action="submit->modal#open"
-                                          data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
-                                          data-modal-message-param="{{ 'admin.reserved-name.delete.confirm'|trans({'%name%': reservedName.name})|e('html_attr') }}">                                        <input type="hidden" name="_token"
-                                               value="{{ csrf_token('delete_reserved_name_' ~ reservedName.id) }}">
-                                        <twig:RowAction icon="heroicons:trash" label="{{ 'admin.reserved-name.actions.delete'|trans }}" />
-                                    </form>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    {% endblock %}
-                {% endembed %}
+                <twig:Table :headers="[
+                    {label: 'admin.table.id'},
+                    {label: 'admin.table.name'},
+                    {label: 'admin.table.created'},
+                    {label: 'admin.table.actions', align: 'right'},
+                ]">
+                    {% for reservedName in pagination.items %}
+                        <tr class="hover:bg-subtle">
+                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ reservedName.id }}</td>
+                            <td class="px-4 py-3 text-sm font-mono text-foreground">{{ reservedName.name }}</td>
+                            <td class="px-4 py-3 text-sm text-caption">
+                                {{ reservedName.creationTime|format_datetime('short', 'short') }}
+                            </td>
+                            <td class="px-4 py-3 text-right">
+                                <form method="post"
+                                      action="{{ path('admin_reserved_name_delete', {id: reservedName.id}) }}"
+                                      data-action="submit->modal#open"
+                                      data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
+                                      data-modal-message-param="{{ 'admin.reserved-name.delete.confirm'|trans({'%name%': reservedName.name})|e('html_attr') }}">                                        <input type="hidden" name="_token"
+                                           value="{{ csrf_token('delete_reserved_name_' ~ reservedName.id) }}">
+                                    <twig:RowAction icon="heroicons:trash" label="{{ 'admin.reserved-name.actions.delete'|trans }}" />
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </twig:Table>
 
                 {{ component('Pagination', {
                     index_route: 'admin_reserved_name_index',
@@ -77,8 +71,7 @@
                     search: search,
                 }) }}
             {% endif %}
-        </div>
 
         {% include 'Admin/_confirm_modal.html.twig' %}
-    </div>
+    </twig:Card>
 {% endblock %}

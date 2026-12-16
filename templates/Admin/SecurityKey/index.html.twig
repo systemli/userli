@@ -2,8 +2,7 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.security-key.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:key" title="{{ 'admin.security-key.heading'|trans }}" description="{{ 'admin.security-key.description'|trans }}" />
 
             <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -26,27 +25,23 @@
             {% if pagination.items is empty %}
                 <twig:EmptyState icon="heroicons:key" title="{{ 'admin.security-key.table.empty-title'|trans }}" description="{{ 'admin.security-key.table.empty-description'|trans }}" />
             {% else %}
-                {% embed 'Admin/_table.html.twig' with {
-                    headers: [
-                        {label: 'admin.table.id'},
-                        {label: 'admin.security-key.table.email'},
-                        {label: 'admin.table.name'},
-                        {label: 'admin.security-key.table.created'},
-                        {label: 'admin.security-key.table.last-used'},
-                    ]
-                } %}
-                    {% block table_body %}
-                        {% for item in pagination.items %}
-                            <tr class="hover:bg-subtle">
-                                <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ item.id }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-foreground">{{ item.user.email }}</td>
-                                <td class="px-4 py-3 text-sm text-foreground">{{ item.name }}</td>
-                                <td class="px-4 py-3 whitespace-nowrap text-sm text-caption">{{ item.creationTime|format_date('short') }}</td>
-                                <td class="px-4 py-3 whitespace-nowrap text-sm text-caption">{{ item.lastUsedTime ? item.lastUsedTime|format_date('short') : 'admin.user.show.never'|trans }}</td>
-                            </tr>
-                        {% endfor %}
-                    {% endblock %}
-                {% endembed %}
+                <twig:Table :headers="[
+                    {label: 'admin.table.id'},
+                    {label: 'admin.security-key.table.email'},
+                    {label: 'admin.table.name'},
+                    {label: 'admin.security-key.table.created'},
+                    {label: 'admin.security-key.table.last-used'},
+                ]">
+                    {% for item in pagination.items %}
+                        <tr class="hover:bg-subtle">
+                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ item.id }}</td>
+                            <td class="px-4 py-3 text-sm font-mono text-foreground">{{ item.user.email }}</td>
+                            <td class="px-4 py-3 text-sm text-foreground">{{ item.name }}</td>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm text-caption">{{ item.creationTime|format_date('short') }}</td>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm text-caption">{{ item.lastUsedTime ? item.lastUsedTime|format_date('short') : 'admin.user.show.never'|trans }}</td>
+                        </tr>
+                    {% endfor %}
+                </twig:Table>
 
                 {{ component('Pagination', {
                     index_route: 'admin_security_key_index',
@@ -59,6 +54,5 @@
                     extra_params: {domain: selectedDomain}|filter(v => v),
                 }) }}
             {% endif %}
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}

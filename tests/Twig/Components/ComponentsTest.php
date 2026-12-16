@@ -216,10 +216,11 @@ class ComponentsTest extends KernelTestCase
 
     public function testTable(): void
     {
-        $html = (string) $this->renderTwigComponent('Table', ['headers' => [['label' => 'Name'], ['label' => 'Act', 'align' => 'right']]]);
+        $html = (string) $this->renderTwigComponent('Table', ['headers' => [['label' => 'Name'], ['label' => 'Act', 'align' => 'right']]], content: '<tr><td>Row</td></tr>');
 
         self::assertStringContainsString('<th', $html);
         self::assertStringContainsString('text-right', $html);
+        self::assertStringContainsString('<tbody class="divide-y divide-border bg-card"><tr><td>Row</td></tr></tbody>', $html);
     }
 
     public function testInfoCardRendersItemsWithStatusIcons(): void

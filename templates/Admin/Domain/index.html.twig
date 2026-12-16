@@ -3,8 +3,7 @@
 {% block title %}{{ setting('app_name') }} - {{ 'admin.domain.title'|trans }}{% endblock %}
 {% block admin_content %}
     <div data-controller="modal">
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:globe-alt" title="{{ 'admin.domain.heading'|trans }}" description="{{ 'admin.domain.description'|trans }}" />
 
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -26,37 +25,33 @@
             {% if pagination.items is empty %}
                 <twig:EmptyState icon="heroicons:globe-alt" title="{{ 'admin.domain.table.empty-title'|trans }}" description="{{ 'admin.domain.table.empty-description'|trans }}" />
             {% else %}
-                {% embed 'Admin/_table.html.twig' with {
-                    headers: [
-                        {label: 'admin.table.id'},
-                        {label: 'admin.table.name'},
-                        {label: 'admin.table.created'},
-                        {label: 'admin.table.actions', align: 'right'},
-                    ]
-                } %}
-                    {% block table_body %}
-                        {% for domain in pagination.items %}
-                            <tr class="hover:bg-subtle">
-                                <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ domain.id }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-foreground">{{ domain.name }}</td>
-                                <td class="px-4 py-3 text-sm text-caption">
-                                    {{ domain.creationTime|format_datetime('short', 'short') }}
-                                </td>
-                                <td class="px-4 py-3 text-right">
-                                    <div class="inline-flex items-center gap-1">
-                                        <twig:RowAction icon="heroicons:eye" label="{{ 'admin.domain.actions.show'|trans }}" href="{{ path('admin_domain_show', {id: domain.id}) }}" />
-                                        <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.domain.actions.edit'|trans }}" href="{{ path('admin_domain_edit', {id: domain.id}) }}" />
-                                        <twig:RowAction icon="heroicons:trash" label="{{ 'admin.domain.actions.delete'|trans }}" type="button"
-                                                    data-action="modal#open"
-                                                    data-modal-action-param="{{ path('admin_domain_delete_post', {id: domain.id}) }}"
-                                                    data-modal-message-param="{{ 'delete.domain.lead_specific'|trans({'%name%': domain.name}) }}"
-                                                    aria-label="{{ 'admin.domain.actions.delete'|trans }} {{ domain.name }}" />
-                                    </div>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    {% endblock %}
-                {% endembed %}
+                <twig:Table :headers="[
+                    {label: 'admin.table.id'},
+                    {label: 'admin.table.name'},
+                    {label: 'admin.table.created'},
+                    {label: 'admin.table.actions', align: 'right'},
+                ]">
+                    {% for domain in pagination.items %}
+                        <tr class="hover:bg-subtle">
+                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ domain.id }}</td>
+                            <td class="px-4 py-3 text-sm font-mono text-foreground">{{ domain.name }}</td>
+                            <td class="px-4 py-3 text-sm text-caption">
+                                {{ domain.creationTime|format_datetime('short', 'short') }}
+                            </td>
+                            <td class="px-4 py-3 text-right">
+                                <div class="inline-flex items-center gap-1">
+                                    <twig:RowAction icon="heroicons:eye" label="{{ 'admin.domain.actions.show'|trans }}" href="{{ path('admin_domain_show', {id: domain.id}) }}" />
+                                    <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.domain.actions.edit'|trans }}" href="{{ path('admin_domain_edit', {id: domain.id}) }}" />
+                                    <twig:RowAction icon="heroicons:trash" label="{{ 'admin.domain.actions.delete'|trans }}" type="button"
+                                                data-action="modal#open"
+                                                data-modal-action-param="{{ path('admin_domain_delete_post', {id: domain.id}) }}"
+                                                data-modal-message-param="{{ 'delete.domain.lead_specific'|trans({'%name%': domain.name}) }}"
+                                                aria-label="{{ 'admin.domain.actions.delete'|trans }} {{ domain.name }}" />
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </twig:Table>
 
                 {{ component('Pagination', {
                     index_route: 'admin_domain_index',
@@ -68,8 +63,7 @@
                     search: search,
                 }) }}
             {% endif %}
-        </div>
-    </div>
+    </twig:Card>
 
     {# Delete domain modal #}
     {% include '_delete_password_modal.html.twig' with {

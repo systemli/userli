@@ -1,20 +1,20 @@
-{# headers: array of {label, align (default left), class}. Block "body" holds <tr> rows. #}
+{# headers: array of {label (translation key), align (default left), class}. The content holds the <tr> rows. #}
 {% props headers = [] %}
 {% set aligns = {left: 'text-left', center: 'text-center', right: 'text-right'} %}
 <div class="{{ ('overflow-hidden rounded-lg border border-border ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
     <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-border text-sm">
-            <thead class="bg-muted/50">
+        <table class="min-w-full divide-y divide-border">
+            <thead class="bg-subtle">
                 <tr>
                     {% for header in headers %}
-                        <th scope="col" class="{{ ('whitespace-nowrap px-4 py-3 text-xs font-medium uppercase tracking-wider text-muted-foreground ' ~ aligns[header.align|default('left')] ~ ' ' ~ header.class|default(''))|tailwind_merge }}">
+                        <th scope="col" class="{{ ('whitespace-nowrap px-4 py-3 text-xs font-medium uppercase tracking-wider text-caption ' ~ aligns[header.align|default('left')] ~ ' ' ~ header.class|default(''))|tailwind_merge }}">
                             {{ header.label|trans }}
                         </th>
                     {% endfor %}
                 </tr>
             </thead>
             <tbody class="divide-y divide-border bg-card">
-                {% block body %}{% endblock %}
+                {%- block content %}{% endblock -%}
             </tbody>
         </table>
     </div>
