@@ -8,7 +8,7 @@
 #}
 <div class="rounded-2xl border border-border overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200">
     {# Header #}
-    <div class="bg-gray-50 dark:bg-gray-700/50 px-5 py-3 border-b border-border">
+    <div class="bg-panel px-5 py-3 border-b border-border">
         <p class="text-sm font-medium font-mono text-foreground truncate">
             {{ identity.email }}
         </p>
@@ -54,7 +54,7 @@
                             data-action="delete-modal#open"
                             data-delete-modal-action-param="{{ path('openpgp_delete_submit', {email: identity.email}) }}"
                             class="inline-flex items-center justify-center p-2 sm:px-3.5 sm:py-2 text-sm font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-card
-                               bg-destructive-solid hover:bg-destructive-solid-hover text-destructive-solid-foreground focus:ring-red-500"
+                               bg-destructive-solid hover:bg-destructive-solid-hover text-destructive-solid-foreground focus:ring-destructive"
                             title="{{ "openpgp.delete-button"|trans }}">
                         {{ ux_icon('heroicons:trash', {'class': 'w-4 h-4 sm:mr-1.5'}) }}
                         <span class="hidden sm:inline">{{ "openpgp.delete-button"|trans }}</span>

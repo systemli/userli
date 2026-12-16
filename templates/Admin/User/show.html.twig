@@ -40,7 +40,7 @@
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3">
                                 <code class="font-stretch-semi-condensed text-sm font-mono text-foreground break-all select-all min-w-0 flex-1">{{ recovery_token }}</code>
                                 <button type="button"
-                                        class="inline-flex items-center p-2 text-xs font-medium text-description bg-input-hover border border-gray-300 dark:border-gray-500 rounded-md hover:bg-gray-100 dark:hover:bg-gray-500 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 dark:focus:ring-offset-gray-700 transition-colors duration-200 self-end sm:self-auto flex-shrink-0"
+                                        class="inline-flex items-center p-2 text-xs font-medium text-description bg-input-hover border border-control-border rounded-md hover:bg-accent hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-subtle transition-colors duration-200 self-end sm:self-auto flex-shrink-0"
                                         data-controller="clipboard tooltip"
                                         data-clipboard-content-value="{{ recovery_token }}"
                                         data-action="clipboard#copy"
@@ -70,13 +70,13 @@
                           data-modal-message-param="{{ 'admin.user.delete.confirm'|trans({'%email%': user.email})|e('html_attr') }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('delete_user_' ~ user.id) }}">
                         <button type="submit"
-                                class="inline-flex items-center px-3 py-1.5 text-sm text-red-700 dark:text-red-300 bg-input-background border border-input rounded-lg hover:bg-destructive-subtle">
+                                class="inline-flex items-center px-3 py-1.5 text-sm text-destructive-description bg-input-background border border-input rounded-lg hover:bg-destructive-subtle">
                             {{ ux_icon('heroicons:trash', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.actions.delete'|trans }}
                         </button>
                     </form>
                 {% elseif user.deleted and is_granted('edit', user) %}
                     <a href="{{ path('admin_user_restore', {id: user.id}) }}"
-                       class="inline-flex items-center px-3 py-1.5 text-sm text-green-700 dark:text-green-300 bg-input-background border border-input rounded-lg hover:bg-success-subtle">
+                       class="inline-flex items-center px-3 py-1.5 text-sm text-success-description bg-input-background border border-input rounded-lg hover:bg-success-subtle">
                         {{ ux_icon('heroicons:arrow-path', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.actions.restore'|trans }}
                     </a>
                 {% endif %}
@@ -212,7 +212,7 @@
                 <a href="{{ path('admin_voucher_index', {search: user.email}) }}"
                    class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                     <div class="flex items-center mb-2">
-                        {{ ux_icon('heroicons:ticket', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
+                        {{ ux_icon('heroicons:ticket', {class: 'w-5 h-5 shrink-0 text-info-icon mr-2'}) }}
                         <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.vouchers'|trans }}</span>
                     </div>
                     <p class="text-3xl font-bold text-foreground">{{ stats.vouchers }}</p>
@@ -223,7 +223,7 @@
                 <a href="{{ path('admin_app_password_index', {search: user.email}) }}"
                    class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                     <div class="flex items-center mb-2">
-                        {{ ux_icon('heroicons:device-phone-mobile', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
+                        {{ ux_icon('heroicons:device-phone-mobile', {class: 'w-5 h-5 shrink-0 text-info-icon mr-2'}) }}
                         <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.app_passwords'|trans }}</span>
                     </div>
                     <p class="text-3xl font-bold text-foreground">{{ stats.app_passwords }}</p>
@@ -243,7 +243,7 @@
                 <a href="{{ path('admin_openpgp_key_index', {search: user.email}) }}"
                    class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                     <div class="flex items-center mb-2">
-                        {{ ux_icon('heroicons:finger-print', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
+                        {{ ux_icon('heroicons:finger-print', {class: 'w-5 h-5 shrink-0 text-info-icon mr-2'}) }}
                         <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.openpgp_keys'|trans }}</span>
                     </div>
                     <p class="text-3xl font-bold text-foreground">{{ stats.openpgp_keys }}</p>

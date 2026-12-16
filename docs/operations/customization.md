@@ -96,14 +96,15 @@ Main variables:
 | `--label`, `--description`, `--caption`, `--muted-foreground` | Secondary text, from strong to faint |
 | `--primary`, `--primary-foreground`, `--primary-hover` | Main buttons |
 | `--brand`, `--brand-soft`, `--brand-subtle` | Icons and highlights, with their backgrounds |
-| `--link` | Links (defaults to `--brand`) |
+| `--link`, `--link-hover` | Links (defaults to `--brand`) and their hover color |
 | `--border`, `--input`, `--ring` | Borders, form field borders and focus rings |
 | `--input-background`, `--placeholder` | Form fields |
 | `--navbar`, `--navbar-foreground`, `--navbar-muted-foreground`, `--navbar-accent`, `--navbar-active` | Top navigation bar |
 | `--sidebar`, `--sidebar-border`, `--sidebar-accent` | Admin sidebar |
 | `--destructive`, `--success`, `--warning`, `--info` | Status colors |
 | `--destructive-soft`, `--success-soft`, `--warning-soft` | Status badges and icon backgrounds |
-| `--info-subtle`, `--success-subtle`, `--warning-subtle`, `--destructive-subtle` (each with `-border` and `-foreground`) | Notice boxes |
+| `--info-icon`, `--success-icon`, `--warning-icon`, `--destructive-icon` | Status icons in notice boxes |
+| `--info-subtle`, `--success-subtle`, `--warning-subtle`, `--destructive-subtle` (each with `-border` and `-foreground`), plus `--success-description`, `--warning-description` and `--destructive-description` for their body text | Notice boxes |
 | `--info-toast`, `--success-toast`, `--warning-toast`, `--destructive-toast` (each with `-accent`) | Flash messages: background, and left border plus icons |
 | `--radius` | Base corner radius. Larger radii are multiples of it. |
 | `--font-sans`, `--font-mono` | Fonts |

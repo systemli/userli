@@ -16,9 +16,9 @@
 
             {# Information sidebar #}
             <div class="order-2 lg:order-1">
-                <div class="bg-gray-50 dark:bg-gray-800 border border-border rounded-2xl p-6 sm:p-8">
+                <div class="bg-panel border border-border rounded-2xl p-6 sm:p-8">
                     <div class="flex items-center mb-4">
-                        {{ ux_icon('heroicons:shield-check', {'class': 'w-6 h-6 text-blue-500 dark:text-blue-400 mr-3 flex-shrink-0'}) }}
+                        {{ ux_icon('heroicons:shield-check', {'class': 'w-6 h-6 text-info-icon mr-3 flex-shrink-0'}) }}
                         <h2 class="text-xl font-semibold text-foreground">
                             {{ "registration.information"|trans }}
                         </h2>
@@ -41,7 +41,7 @@
 
             {# Registration form card #}
             <div class="order-1 lg:order-2">
-                <div class="bg-card shadow-xl rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+                <div class="bg-card shadow-xl rounded-2xl border border-border overflow-hidden">
                     {# Form section #}
                     <div class="px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
                         {# Form errors with improved accessibility #}
@@ -51,7 +51,7 @@
                                     {{ ux_icon('heroicons:x-circle', {'class': 'w-5 h-5 text-destructive-icon mt-0.5 mr-3 flex-shrink-0'}) }}
                                     <div>
                                         <h3 class="text-sm font-medium text-destructive-subtle-foreground mb-1">{{ "form.errors-found"|trans }}</h3>
-                                        <ul class="text-sm text-red-700 dark:text-red-300 space-y-1">
+                                        <ul class="text-sm text-destructive-description space-y-1">
                                             {% for error in form.vars.errors %}
                                                 <li>{{ error.message|trans }}</li>
                                             {% endfor %}
@@ -72,7 +72,7 @@
                             {# Voucher info display (read-only) #}
                             <div class="flex items-center justify-between p-3 bg-subtle rounded-lg border border-subtle-border">
                                 <div class="flex items-center">
-                                    {{ ux_icon('heroicons:ticket', {'class': 'w-5 h-5 text-blue-500 dark:text-blue-400 mr-3 flex-shrink-0'}) }}
+                                    {{ ux_icon('heroicons:ticket', {'class': 'w-5 h-5 text-info-icon mr-3 flex-shrink-0'}) }}
                                     <div>
                                         <span class="text-xs font-medium text-muted-foreground">{{ "form.voucher"|trans }}</span>
                                         <p class="text-sm font-mono font-semibold text-foreground">{{ voucher }}</p>
@@ -127,7 +127,7 @@
                                     <div class="relative">
                                         {{ form_widget(form.password.first, {
                                             'attr': {
-                                                'class': 'block w-full py-3 border border-input rounded-lg text-foreground placeholder-muted-foreground bg-input-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring sm:text-sm transition-colors duration-200' ~ (form.password.first.vars.errors|length > 0 ? ' border-red-300 dark:border-red-600 focus:ring-red-500 focus:border-red-500' : ''),
+                                                'class': 'block w-full py-3 border border-input rounded-lg text-foreground placeholder-muted-foreground bg-input-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring sm:text-sm transition-colors duration-200' ~ (form.password.first.vars.errors|length > 0 ? ' border-destructive focus:ring-destructive focus:border-destructive' : ''),
                                                 'autocomplete': 'new-password',
                                                 'data-password-strength-target': 'input',
                                                 'data-action': 'focus->password-strength#loadAndEvaluate:once input->password-strength#evaluate',
@@ -162,7 +162,7 @@
                                     <div class="relative">
                                         {{ form_widget(form.password.second, {
                                             'attr': {
-                                                'class': 'block w-full py-3 border border-input rounded-lg text-foreground placeholder-muted-foreground bg-input-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring sm:text-sm transition-colors duration-200' ~ (form.password.second.vars.errors|length > 0 ? ' border-red-300 dark:border-red-600 focus:ring-red-500 focus:border-red-500' : ''),
+                                                'class': 'block w-full py-3 border border-input rounded-lg text-foreground placeholder-muted-foreground bg-input-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring sm:text-sm transition-colors duration-200' ~ (form.password.second.vars.errors|length > 0 ? ' border-destructive focus:ring-destructive focus:border-destructive' : ''),
                                                 'autocomplete': 'new-password',
                                                 'aria-describedby': form.password.second.vars.errors|length > 0 ? 'password-confirm-error' : null
                                             }
@@ -191,10 +191,10 @@
                     </div>
 
                     {# Footer with login link #}
-                    <div class="px-4 py-4 sm:px-6 sm:py-6 lg:px-8 bg-subtle border-t border-gray-100 dark:border-gray-600">
+                    <div class="px-4 py-4 sm:px-6 sm:py-6 lg:px-8 bg-subtle border-t border-subtle-border">
                         <div class="text-center text-sm">
                             <span class="text-description">{{ "form.have-account"|trans }}</span>
-                            <a href="{{ path('login') }}" class="font-medium text-link hover:text-blue-500 dark:hover:text-blue-300 transition-colors duration-200 ml-1">
+                            <a href="{{ path('login') }}" class="font-medium text-link hover:text-link-hover transition-colors duration-200 ml-1">
                                 {{ "form.signin"|trans }}
                             </a>
                         </div>

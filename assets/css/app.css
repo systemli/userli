@@ -55,6 +55,10 @@
   --destructive-subtle-border: var(--color-red-200);
   --destructive-subtle-foreground: var(--color-red-800);
   --destructive-icon: var(--color-red-400);
+  --destructive-description: var(--color-red-700);
+  --info-icon: var(--color-blue-500);
+  --success-description: var(--color-green-700);
+  --link-hover: var(--color-blue-500);
   --overlay: rgb(0 0 0 / 0.5);
   --description: var(--color-gray-600);
   --caption: var(--color-gray-500);
@@ -159,6 +163,10 @@
   --destructive-subtle-border: var(--color-red-800);
   --destructive-subtle-foreground: var(--color-red-200);
   --destructive-icon: var(--color-red-500);
+  --destructive-description: var(--color-red-200);
+  --info-icon: var(--color-blue-400);
+  --success-description: var(--color-green-300);
+  --link-hover: var(--color-blue-300);
   --description: var(--color-gray-300);
   --caption: var(--color-gray-300);
   --brand: var(--color-blue-400);
@@ -251,6 +259,10 @@
   --color-destructive-subtle-border: var(--destructive-subtle-border);
   --color-destructive-subtle-foreground: var(--destructive-subtle-foreground);
   --color-destructive-icon: var(--destructive-icon);
+  --color-destructive-description: var(--destructive-description);
+  --color-info-icon: var(--info-icon);
+  --color-success-description: var(--success-description);
+  --color-link-hover: var(--link-hover);
   --color-overlay: var(--overlay);
   --color-description: var(--description);
   --color-caption: var(--caption);

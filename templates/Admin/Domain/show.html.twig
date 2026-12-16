@@ -58,7 +58,7 @@
                 <a href="{{ path('admin_user_index', {domain: domain.id}) }}"
                    class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                     <div class="flex items-center mb-2">
-                        {{ ux_icon('heroicons:users', {class: 'w-5 h-5 text-blue-500 dark:text-blue-400 mr-2'}) }}
+                        {{ ux_icon('heroicons:users', {class: 'w-5 h-5 text-info-icon mr-2'}) }}
                         <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.domain.show.users'|trans }}</span>
                     </div>
                     <p class="text-3xl font-bold text-foreground">{{ stats.users }}</p>
@@ -77,7 +77,7 @@
                 {# Admins #}
                 <div class="bg-panel rounded-xl p-5 border border-subtle-border">
                     <div class="flex items-center mb-2">
-                        {{ ux_icon('heroicons:shield-check', {class: 'w-5 h-5 text-blue-500 dark:text-blue-400 mr-2'}) }}
+                        {{ ux_icon('heroicons:shield-check', {class: 'w-5 h-5 text-info-icon mr-2'}) }}
                         <span class="text-sm font-medium text-description">{{ 'admin.domain.show.admins'|trans }}</span>
                     </div>
                     <p class="text-3xl font-bold text-foreground">{{ stats.admins }}</p>
@@ -87,7 +87,7 @@
                 <a href="{{ path('admin_voucher_index', {domain: domain.id}) }}"
                    class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                     <div class="flex items-center mb-2">
-                        {{ ux_icon('heroicons:ticket', {class: 'w-5 h-5 text-blue-500 dark:text-blue-400 mr-2'}) }}
+                        {{ ux_icon('heroicons:ticket', {class: 'w-5 h-5 text-info-icon mr-2'}) }}
                         <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.domain.show.vouchers'|trans }}</span>
                     </div>
                     <p class="text-3xl font-bold text-foreground">{{ stats.vouchers }}</p>

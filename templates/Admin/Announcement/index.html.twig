@@ -45,9 +45,9 @@
                                 {% if announcement.status.value == 'queued' %}
                                     –
                                 {% else %}
-                                    <span class="text-green-700 dark:text-green-300">{{ 'admin.announcement.delivery.sent'|trans({'%count%': announcement.sentCount}) }}</span><br>
+                                    <span class="text-success-description">{{ 'admin.announcement.delivery.sent'|trans({'%count%': announcement.sentCount}) }}</span><br>
                                     {% if announcement.notSentCount > 0 %}
-                                        <span class="text-red-700 dark:text-red-300">{{ 'admin.announcement.delivery.not-sent'|trans({'%count%': announcement.notSentCount}) }}</span><br>
+                                        <span class="text-destructive-description">{{ 'admin.announcement.delivery.not-sent'|trans({'%count%': announcement.notSentCount}) }}</span><br>
                                     {% endif %}
                                     {% if announcement.pendingCount > 0 %}
                                         <span>{{ 'admin.announcement.delivery.pending'|trans({'%count%': announcement.pendingCount}) }}</span>

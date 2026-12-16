@@ -21,7 +21,7 @@
                     <span class="absolute top-4 right-1/2 w-full h-0.5 -translate-y-1/2 {% if step <= current_step %}bg-green-300 dark:bg-green-700{% else %}bg-gray-300 dark:bg-gray-600{% endif %}" aria-hidden="true"></span>
                 {% endif %}
                 {% if step < current_step %}
-                    <span class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300">
+                    <span class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-success-soft text-success-description">
                         {{ ux_icon('heroicons:check', {'class': 'w-4 h-4', 'aria-hidden': 'true'}) }}
                     </span>
                 {% elseif step == current_step %}
