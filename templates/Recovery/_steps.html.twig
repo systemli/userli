@@ -18,7 +18,7 @@
             <li class="relative flex-1 flex flex-col items-center text-center px-1"{% if step == current_step %} aria-current="step"{% endif %}>
                 {% if not loop.first %}
                     {# Line from the previous circle to this one, drawn behind both circles #}
-                    <span class="absolute top-4 right-1/2 w-full h-0.5 -translate-y-1/2 {% if step <= current_step %}bg-green-300 dark:bg-green-700{% else %}bg-gray-300 dark:bg-gray-600{% endif %}" aria-hidden="true"></span>
+                    <span class="absolute top-4 right-1/2 w-full h-0.5 -translate-y-1/2 {% if step <= current_step %}bg-success-subtle-border{% else %}bg-icon-muted{% endif %}" aria-hidden="true"></span>
                 {% endif %}
                 {% if step < current_step %}
                     <span class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-success-soft text-success-description">

@@ -119,14 +119,14 @@ export default class extends Controller {
     this.input.type = "text";
     this.input.autocomplete = "off";
     this.input.className = this.compactValue
-      ? "w-full h-9 px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg " +
-        "focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 " +
-        "transition-colors bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 " +
-        "placeholder-gray-400 dark:placeholder-gray-500"
-      : "w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg " +
-        "focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 " +
-        "transition-colors duration-200 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 " +
-        "placeholder-gray-400 dark:placeholder-gray-500";
+      ? "w-full h-9 px-3 py-1.5 text-sm border border-input rounded-lg " +
+        "focus:ring-2 focus:ring-ring focus:border-ring " +
+        "transition-colors bg-input-background text-label " +
+        "placeholder-placeholder"
+      : "w-full px-4 py-3 border border-input rounded-lg " +
+        "focus:ring-2 focus:ring-ring focus:border-ring " +
+        "transition-colors duration-200 bg-input-background text-foreground " +
+        "placeholder-placeholder";
     this.input.placeholder = "Search\u2026";
     this.input.setAttribute("role", "combobox");
     this.input.setAttribute("aria-expanded", "false");
@@ -157,8 +157,8 @@ export default class extends Controller {
     // Dropdown
     this.dropdown = document.createElement("ul");
     this.dropdown.className =
-      "absolute z-50 mt-1 w-full max-h-60 overflow-auto rounded-lg border border-gray-200 dark:border-gray-600 " +
-      "bg-white dark:bg-gray-700 shadow-lg hidden";
+      "absolute z-50 mt-1 w-full max-h-60 overflow-auto rounded-lg border border-subtle-border " +
+      "bg-input-background shadow-lg hidden";
     this.dropdown.setAttribute("role", "listbox");
     this.wrapper.appendChild(this.dropdown);
 
@@ -168,7 +168,7 @@ export default class extends Controller {
       this.clearButton.type = "button";
       this.clearButton.className =
         "absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded " +
-        "text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 " +
+        "text-placeholder hover:text-description " +
         "transition-colors cursor-pointer hidden";
       this.clearButton.setAttribute("aria-label", "Clear filter");
       this.clearButton.innerHTML =
@@ -314,7 +314,7 @@ export default class extends Controller {
     if (visible.length === 0) {
       const li = document.createElement("li");
       const emptyPadding = this.compactValue ? "px-3 py-1.5" : "px-4 py-3";
-      li.className = `${emptyPadding} text-sm text-gray-500 dark:text-gray-400`;
+      li.className = `${emptyPadding} text-sm text-muted-foreground`;
       li.textContent = "No results found";
       this.dropdown.appendChild(li);
       return;
@@ -325,8 +325,8 @@ export default class extends Controller {
       const itemPadding = this.compactValue ? "px-3 py-1.5" : "px-4 py-2.5";
       li.className =
         `${itemPadding} text-sm cursor-pointer transition-colors ` +
-        "text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 " +
-        "hover:text-blue-700 dark:hover:text-blue-300";
+        "text-muted-hover-foreground hover:bg-info-subtle " +
+        "hover:text-info-subtle-foreground";
       li.setAttribute("role", "option");
 
       li.innerHTML = this.renderResultHtml(result);
@@ -337,7 +337,7 @@ export default class extends Controller {
       });
 
       if (index === this.activeIndex) {
-        li.classList.add("bg-blue-50", "dark:bg-blue-900/30", "text-blue-700", "dark:text-blue-300");
+        li.classList.add("bg-info-subtle", "text-info-subtle-foreground");
       }
 
       this.dropdown.appendChild(li);
@@ -358,7 +358,7 @@ export default class extends Controller {
       if (result.roles.includes("ROLE_SPAM")) {
         badges +=
           '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ' +
-          'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200">Spam</span>';
+          'bg-destructive-soft text-destructive-subtle-foreground">Spam</span>';
       }
     }
 
@@ -369,10 +369,10 @@ export default class extends Controller {
     const items = this.dropdown.querySelectorAll("[role='option']");
     items.forEach((item, i) => {
       if (i === this.activeIndex) {
-        item.classList.add("bg-blue-50", "dark:bg-blue-900/30", "text-blue-700", "dark:text-blue-300");
+        item.classList.add("bg-info-subtle", "text-info-subtle-foreground");
         (item as HTMLElement).scrollIntoView({ block: "nearest" });
       } else {
-        item.classList.remove("bg-blue-50", "dark:bg-blue-900/30", "text-blue-700", "dark:text-blue-300");
+        item.classList.remove("bg-info-subtle", "text-info-subtle-foreground");
       }
     });
   }
@@ -424,13 +424,13 @@ export default class extends Controller {
       const tag = document.createElement("span");
       tag.className =
         "inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-sm font-medium " +
-        "bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 " +
-        "border border-blue-200 dark:border-blue-700";
+        "bg-brand-subtle text-info-subtle-foreground " +
+        "border border-info-subtle-border";
       tag.innerHTML =
         `<span>${this.escapeHtml(item.label)}</span>` +
         `<button type="button" class="ml-0.5 inline-flex items-center justify-center w-4 h-4 rounded-full ` +
-        `text-blue-400 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-200 ` +
-        `hover:bg-blue-100 dark:hover:bg-blue-800 transition-colors" aria-label="Remove">` +
+        `text-info-icon hover:text-info-subtle-foreground ` +
+        `hover:bg-brand-soft transition-colors" aria-label="Remove">` +
         `<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">` +
         `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>` +
         `</svg></button>`;
