@@ -1,55 +1,6 @@
 {# Tablet navigation with icons and text labels (md to xl screens) #}
 <div class="hidden md:flex xl:hidden flex-1 items-center justify-center">
     <div class="flex items-center space-x-1">
-        {# Home #}
-        <a href="{{ path('account') }}"
-           class="navbar-item flex items-center justify-center px-2 md:px-3 py-2 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-105 {{ current_route == 'account' ? 'bg-navbar-active text-navbar-foreground shadow-lg' : 'text-navbar-muted-foreground hover:bg-navbar-accent hover:text-navbar-foreground' }}"
-           title="{{ "navbar.home"|trans }}"
-           {{ current_route == 'account' ? 'aria-current="page"' : '' }}>
-            {{ ux_icon('heroicons:home-solid', {'class': 'w-4 h-4 mr-1 flex-shrink-0'}) }}
-            <span class="text-xs md:text-sm">{{ "navbar.home"|trans }}</span>
-        </a>
-
-        {# Einladungscodes (only for eligible users) #}
-        {% if app.user.domain.invitationSettings.enabled and not is_granted('ROLE_SUSPICIOUS') %}
-            <a href="{{ path('vouchers') }}"
-               class="navbar-item flex items-center justify-center px-2 md:px-3 py-2 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-105 {{ current_route == 'vouchers' ? 'bg-navbar-active text-navbar-foreground shadow-lg' : 'text-navbar-muted-foreground hover:bg-navbar-accent hover:text-navbar-foreground' }}"
-               title="{{ "navbar.vouchers"|trans }}"
-               {{ current_route == 'vouchers' ? 'aria-current="page"' : '' }}>
-                {{ ux_icon('heroicons:ticket-solid', {'class': 'w-4 h-4 mr-1 flex-shrink-0'}) }}
-                <span class="text-xs md:text-sm">{{ "navbar.vouchers"|trans }}</span>
-            </a>
-        {% endif %}
-
-        {# Aliases #}
-        {% if not is_granted('ROLE_SPAM') %}
-            <a href="{{ path('aliases') }}"
-               class="navbar-item flex items-center justify-center px-2 md:px-3 py-2 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-105 {{ current_route == 'aliases' ? 'bg-navbar-active text-navbar-foreground shadow-lg' : 'text-navbar-muted-foreground hover:bg-navbar-accent hover:text-navbar-foreground' }}"
-               title="{{ "navbar.aliases"|trans }}"
-               {{ current_route == 'aliases' ? 'aria-current="page"' : '' }}>
-                {{ ux_icon('heroicons:at-symbol', {'class': 'w-4 h-4 mr-1 flex-shrink-0'}) }}
-                <span class="text-xs md:text-sm">{{ "navbar.aliases"|trans }}</span>
-            </a>
-        {% endif %}
-
-        {# Konto #}
-        <a href="{{ path('account_settings') }}"
-           class="navbar-item flex items-center justify-center px-2 md:px-3 py-2 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-105 {{ current_route == 'account_settings' ? 'bg-navbar-active text-navbar-foreground shadow-lg' : 'text-navbar-muted-foreground hover:bg-navbar-accent hover:text-navbar-foreground' }}"
-           title="{{ "navbar.account"|trans }}"
-           {{ current_route == 'account_settings' ? 'aria-current="page"' : '' }}>
-            {{ ux_icon('heroicons:cog-6-tooth-solid', {'class': 'w-4 h-4 mr-1 flex-shrink-0'}) }}
-            <span class="text-xs md:text-sm">{{ "navbar.account"|trans }}</span>
-        </a>
-
-        {# Admin Link (visible for domain admins and full admins) #}
-        {% if is_granted('ROLE_DOMAIN_ADMIN') %}
-            <a href="{{ path('admin_dashboard') }}"
-               class="navbar-item flex items-center justify-center px-2 md:px-3 py-2 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-105 {{ current_route starts with 'admin' ? 'bg-navbar-active text-navbar-foreground shadow-lg' : 'text-navbar-muted-foreground hover:bg-navbar-accent hover:text-navbar-foreground' }}"
-               title="{{ "navbar_right.admin"|trans }}"
-               {{ current_route starts with 'admin' ? 'aria-current="page"' : '' }}>
-                {{ ux_icon('heroicons:shield-check-solid', {'class': 'w-4 h-4 mr-1 flex-shrink-0'}) }}
-                <span class="text-xs md:text-sm">{{ "navbar_right.admin"|trans }}</span>
-            </a>
-        {% endif %}
+        {% include '_navbar_links.html.twig' with {variant: 'navbar', link_class: 'gap-1 px-3'} %}
     </div>
 </div>

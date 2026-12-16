@@ -1,5 +1,25 @@
-{% props href = '#', active = false, icon = null %}
-<a href="{{ href }}"{% if active %} aria-current="page"{% endif %} class="{{ ('inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0 ' ~ (active ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground') ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class', 'href') }}>
-    {%- if icon %}{{ ux_icon(icon, {'aria-hidden': 'true'}) }}{% endif -%}
-    {%- block content %}{% endblock -%}
+{% props href = '#', active = false, icon = null, variant = 'navbar' %}
+{#
+    Primary navigation link.
+    Props: href, active (adds aria-current="page"), icon (ux_icon name),
+    variant: navbar (pill on the dark top bar) | menu (row in the mobile menu card).
+#}
+{% set variants = {
+    navbar: {
+        base: 'navbar-item flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium transition-all duration-300 hover:scale-105',
+        active: 'bg-navbar-active text-navbar-foreground shadow-lg',
+        idle: 'text-navbar-muted-foreground hover:bg-navbar-accent hover:text-navbar-foreground',
+        icon: 'size-4 shrink-0',
+    },
+    menu: {
+        base: 'flex items-center gap-3 rounded-2xl px-3 py-2 text-sm font-medium transition-all duration-300 sm:px-4 sm:py-3 sm:text-base',
+        active: 'bg-selected text-selected-foreground shadow-lg',
+        idle: 'text-label hover:bg-accent hover:text-foreground',
+        icon: 'size-4 shrink-0 sm:size-5',
+    },
+} %}
+{% set v = variants[variant] %}
+<a href="{{ href }}"{% if active %} aria-current="page"{% endif %} class="{{ (v.base ~ ' ' ~ (active ? v.active : v.idle) ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class', 'href') }}>
+    {%- if icon %}{{ ux_icon(icon, {class: v.icon, 'aria-hidden': 'true'}) }}{% endif -%}
+    <span>{%- block content %}{% endblock -%}</span>
 </a>
