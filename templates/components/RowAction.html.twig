@@ -1,17 +1,19 @@
-{# Icon-only action in a table row: a link with href, otherwise a submit button. The label is the tooltip and the accessible name. #}
+{# Icon-only action in a row: a link with href, otherwise a button (type defaults to submit). The label is the tooltip and the accessible name.
+   Extra Stimulus controllers passed as data-controller are added next to the tooltip controller. #}
 {% props icon, label, href = null, type = 'submit', grouped = false, tone = 'neutral' %}
 {% set tones = {
     neutral: 'hover:text-muted-hover-foreground hover:bg-accent',
     success: 'hover:text-success-subtle-foreground hover:bg-success-soft',
+    destructive: 'hover:text-destructive hover:bg-destructive-soft',
 } %}
-{% set classes = 'inline-flex items-center justify-center p-1.5 text-muted-foreground transition-colors '
+{% set classes = 'inline-flex shrink-0 items-center justify-center p-1.5 text-muted-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring '
     ~ (tones[tone] ?? tones.neutral) ~ ' '
     ~ (grouped ? 'first:rounded-l-[7px] last:rounded-r-[7px]' : 'border border-subtle-border rounded-lg') %}
 {% set tag = href ? 'a' : 'button' %}
 <{{ tag }} {% if href %}href="{{ href }}"{% else %}type="{{ type }}"{% endif %}
     title="{{ label }}"
-    data-controller="tooltip"
-    class="{{ (classes ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    data-controller="{{ ('tooltip ' ~ attributes.render('data-controller'))|trim }}"
+    class="{{ (classes ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class', 'data-controller') }}>
     {{ ux_icon(icon, {class: 'w-4 h-4', 'aria-hidden': 'true'}) }}
     <span class="sr-only">{{ label }}</span>
 </{{ tag }}>

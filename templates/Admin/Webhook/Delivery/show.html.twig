@@ -99,10 +99,10 @@
             {% endif %}
 
         {% if delivery.error and not delivery.success %}
-            {% include 'Admin/_confirm_modal.html.twig' with {
+            {% include '_confirm_modal.html.twig' with {
                 variant: 'info',
                 confirm_label: 'admin.webhook.deliveries.retry.action',
-                modal_id: 'retry-confirm-title',
+                modal_id: 'retry-confirm',
             } %}
         {% endif %}
     </twig:Card>

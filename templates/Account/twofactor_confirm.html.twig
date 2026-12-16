@@ -46,15 +46,12 @@
                                     {{ "account.twofactor.setup-key"|trans }}
                                 </h3>
                             </div>
-                            <button type="button"
-                                    class="inline-flex items-center p-2 text-xs font-medium text-description bg-control border border-control-border rounded-md hover:bg-accent hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-subtle transition-colors duration-200"
-                                    data-controller="clipboard tooltip"
-                                    data-clipboard-content-value="{{ user.totpSecret }}"
-                                    data-action="clipboard#copy"
-                                    title="{{ "copy-to-clipboard"|trans }}"
-                                    aria-label="{{ "copy-to-clipboard"|trans }}">
-                                {{ ux_icon('heroicons:clipboard', {'class': 'w-4 h-4'}) }}
-                            </button>
+                            <twig:RowAction icon="heroicons:clipboard"
+                                           label="{{ 'copy-to-clipboard'|trans }}"
+                                           type="button"
+                                           data-controller="clipboard"
+                                           data-clipboard-content-value="{{ user.totpSecret }}"
+                                           data-action="clipboard#copy" />
                         </div>
                         <p class="mb-3 text-sm text-description">
                             {{ "account.twofactor.setup-key-description"|trans }}

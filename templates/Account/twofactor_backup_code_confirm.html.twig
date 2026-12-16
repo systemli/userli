@@ -27,18 +27,16 @@
                         {{ "account.twofactor.backup-ack-description"|trans }}
                     </p>
 
+                    {% set backup_codes_text = backup_codes|join("\n") %}
                     <!-- Backup Codes Display -->
                     <div class="bg-subtle border border-subtle-border rounded-lg p-6 mb-8">
                         <div class="mb-4 flex items-center justify-start">
-                            <button type="button"
-                                    class="inline-flex items-center p-2 text-xs font-medium text-description bg-control border border-control-border rounded-md hover:bg-accent hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-subtle transition-colors duration-200"
-                                    data-controller="clipboard tooltip"
-                                    data-clipboard-content-value="{% for value in backup_codes %}{{ value }}{{ not loop.last ? '\n' : '' }}{% endfor %}"
-                                    data-action="clipboard#copy"
-                                    title="{{ "copy-to-clipboard"|trans }}"
-                                    aria-label="{{ "copy-to-clipboard"|trans }}">
-                                {{ ux_icon('heroicons:clipboard', {'class': 'w-4 h-4'}) }}
-                            </button>
+                            <twig:RowAction icon="heroicons:clipboard"
+                                           label="{{ 'copy-to-clipboard'|trans }}"
+                                           type="button"
+                                           data-controller="clipboard"
+                                           data-clipboard-content-value="{{ backup_codes_text }}"
+                                           data-action="clipboard#copy" />
                         </div>
                         <div class="grid grid-cols-2 gap-2 font-mono text-sm">
                             {% for value in backup_codes %}

@@ -39,15 +39,13 @@
                         <div class="bg-input-background rounded border border-subtle-border">
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3">
                                 <code class="font-stretch-semi-condensed text-sm font-mono text-foreground break-all select-all min-w-0 flex-1">{{ recovery_token }}</code>
-                                <button type="button"
-                                        class="inline-flex items-center p-2 text-xs font-medium text-description bg-input-hover border border-control-border rounded-md hover:bg-accent hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-subtle transition-colors duration-200 self-end sm:self-auto flex-shrink-0"
-                                        data-controller="clipboard tooltip"
-                                        data-clipboard-content-value="{{ recovery_token }}"
-                                        data-action="clipboard#copy"
-                                        title="{{ 'copy-to-clipboard'|trans }}"
-                                        aria-label="{{ 'copy-to-clipboard'|trans }}">
-                                    {{ ux_icon('heroicons:clipboard', {class: 'w-4 h-4'}) }}
-                                </button>
+                                <twig:RowAction icon="heroicons:clipboard"
+                                               label="{{ 'copy-to-clipboard'|trans }}"
+                                               type="button"
+                                               data-controller="clipboard"
+                                               data-clipboard-content-value="{{ recovery_token }}"
+                                               data-action="clipboard#copy"
+                                               class="self-end sm:self-auto" />
                             </div>
                         </div>
                     </div>
@@ -250,6 +248,6 @@
                 </a>
             </div>
 
-        {% include 'Admin/_confirm_modal.html.twig' %}
+        {% include '_confirm_modal.html.twig' %}
     </twig:Card>
 {% endblock %}
