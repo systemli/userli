@@ -1,11 +1,19 @@
-{% props icon = null, title = '', description = null %}
-<div class="{{ ('py-12 text-center ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+{# Empty list or state. size: 'default' (page sections) or 'sm' (inside a card); title is optional. #}
+{% props icon = null, title = '', description = null, size = 'default' %}
+{% set sizes = {
+    default: {root: 'py-12', icon: 'mb-4 size-16', title: 'mb-2 text-lg', description: 'mx-auto max-w-md text-caption'},
+    sm: {root: 'py-8', icon: 'mb-3 size-12', title: 'mb-1 text-sm', description: 'text-sm text-description'},
+} %}
+{% set z = sizes[size] ?? sizes.default %}
+<div class="{{ (z.root ~ ' text-center ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
     {% if icon %}
-        {{ ux_icon(icon, {class: 'mx-auto mb-4 size-16 text-icon-muted', 'aria-hidden': 'true'}) }}
+        {{ ux_icon(icon, {class: 'mx-auto text-icon-muted ' ~ z.icon, 'aria-hidden': 'true'}) }}
     {% endif %}
-    <h3 class="mb-2 text-lg font-medium text-foreground">{{ title }}</h3>
-    {% if description %}<p class="mx-auto max-w-md text-caption">{{ description }}</p>{% endif %}
-    {% if block('actions') is defined and block('actions')|trim is not empty %}
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-2">{% block actions %}{% endblock %}</div>
+    {% if title %}<h3 class="{{ z.title }} font-medium text-foreground">{{ title }}</h3>{% endif %}
+    {% if description %}<p class="{{ z.description }}">{{ description }}</p>{% endif %}
+    {# Render the actions once: rendering a form field twice throws #}
+    {% set actions_html %}{% block actions %}{% endblock %}{% endset %}
+    {% if actions_html|trim is not empty %}
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2">{{ actions_html }}</div>
     {% endif %}
 </div>

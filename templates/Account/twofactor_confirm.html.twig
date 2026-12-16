@@ -14,15 +14,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Left column: QR Code and Verification Form -->
                 <twig:Card>
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
-                            {# Heroicon: qr-code #}
-                            {{ ux_icon('heroicons:qr-code', {'class': 'w-6 h-6 text-brand'}) }}
-                        </div>
-                        <h2 class="text-xl font-semibold text-foreground">
-                            {{ "account.twofactor.qr-code-lead"|trans }}
-                        </h2>
-                    </div>
+                    <twig:SectionHeader icon="heroicons:qr-code" class="mb-4" :title="'account.twofactor.qr-code-lead'|trans" />
 
                     <p class="text-description mb-6">
                         {{ "account.twofactor.qr-code-description"|trans }}
@@ -38,14 +30,7 @@
                     <!-- Manual Entry Alternative -->
                     <div class="mb-6 p-4 bg-subtle rounded-lg">
                         <div class="flex items-center justify-between mb-2">
-                            <div class="flex items-center">
-                                <div class="w-10 h-10 bg-brand-soft rounded-xl flex items-center justify-center mr-3">
-                                    {{ ux_icon('heroicons:key', {'class': 'w-5 h-5 text-brand'}) }}
-                                </div>
-                                <h3 class="text-lg font-semibold text-foreground">
-                                    {{ "account.twofactor.setup-key"|trans }}
-                                </h3>
-                            </div>
+                            <twig:SectionHeader icon="heroicons:key" size="sm" as="h3" :title="'account.twofactor.setup-key'|trans" />
                             <twig:RowAction icon="heroicons:clipboard"
                                            label="{{ 'copy-to-clipboard'|trans }}"
                                            type="button"

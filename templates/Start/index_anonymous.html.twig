@@ -11,12 +11,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {# Registration section #}
                     <twig:Card>
-                        <div class="flex items-center mb-6">
-                            <div class="w-10 h-10 bg-brand-soft rounded-full flex items-center justify-center mr-4">
-                                {{ ux_icon('heroicons:user-plus', {'class': 'w-5 h-5 text-brand'}) }}
-                            </div>
-                            <h2 class="text-xl font-semibold text-foreground">{{ "start.registration-header"|trans }}</h2>
-                        </div>
+                        <twig:SectionHeader icon="heroicons:user-plus" class="mb-6" :title="'start.registration-header'|trans" />
 
                         {{ form_start(voucher_form, {'action': path('check_voucher'), 'attr': {'class': 'space-y-4', 'role': 'form'}}) }}
                             <p class="text-sm text-muted-foreground">{{ "start.registration-text"|trans }}</p>
@@ -29,12 +24,7 @@
 
                     {# Login form section #}
                     <twig:Card>
-                        <div class="flex items-center mb-6">
-                            <div class="w-10 h-10 bg-brand-soft rounded-full flex items-center justify-center mr-4">
-                                {{ ux_icon('heroicons:arrow-left-end-on-rectangle', {'class': 'w-5 h-5 text-brand'}) }}
-                            </div>
-                            <h2 class="text-xl font-semibold text-foreground">{{ "form.signin-header"|trans }}</h2>
-                        </div>
+                        <twig:SectionHeader icon="heroicons:arrow-left-end-on-rectangle" class="mb-6" :title="'form.signin-header'|trans" />
 
                         {{ form_start(login_form, {'attr': {'class': 'space-y-4', 'role': 'form'}}) }}
                             {{ form_row(login_form._username) }}

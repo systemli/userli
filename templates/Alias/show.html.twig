@@ -23,17 +23,9 @@
                     <!-- Custom Aliases Column -->
                     <twig:Card padding="none" class="rounded-2xl transition-shadow duration-200 hover:shadow-md">
                         <div class="p-6 sm:p-8">
-                            <div class="flex items-center mb-6">
-                                <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
-                                    {{ ux_icon('heroicons:pencil', {class: 'w-6 h-6 text-brand'}) }}
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-semibold text-foreground">{{ "custom-aliases.title"|trans }}</h3>
-                                    <p class="text-sm text-caption mt-1">{{ "custom-aliases.subtitle"|trans({
-                                        '%alias_limit_custom%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_CUSTOM')
-                                    }) }}</p>
-                                </div>
-                            </div>
+                            <twig:SectionHeader icon="heroicons:pencil" as="h3" class="mb-6"
+                                :title="'custom-aliases.title'|trans"
+                                :description="'custom-aliases.subtitle'|trans({'%alias_limit_custom%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_CUSTOM')})" />
 
                             {# Features, limitations and management hint for custom aliases #}
                             <div class="mb-6 space-y-3">
@@ -105,10 +97,7 @@
                             {# Alias list section - flexible height #}
                             <div class="space-y-2">
                                 {%  if aliases_custom is empty %}
-                                    <div class="text-center py-8 text-caption">
-                                        {{ ux_icon('heroicons:inbox', {class: 'w-12 h-12 mx-auto mb-3 text-icon-muted'}) }}
-                                        <p class="text-sm">{{ "index.alias-empty"|trans({'%alias_type%': 'custom'|trans}) }}</p>
-                                    </div>
+                                    <twig:EmptyState size="sm" icon="heroicons:inbox" :description="'index.alias-empty'|trans({'%alias_type%': 'custom'|trans})" />
                                 {%  else %}
                                     <h3 class="text-sm font-medium text-label mb-3">{{ "index.alias-active-custom"|trans }}</h3>
                                     {% for alias in aliases_custom %}
@@ -151,17 +140,9 @@
                     <!-- Random Aliases Column -->
                     <twig:Card padding="none" class="rounded-2xl transition-shadow duration-200 hover:shadow-md">
                         <div class="p-6 sm:p-8">
-                            <div class="flex items-center mb-6">
-                                <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
-                                    {{ ux_icon('heroicons:arrow-path', {class: 'w-6 h-6 text-brand'}) }}
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-semibold text-foreground">{{ "random-aliases.title"|trans }}</h3>
-                                    <p class="text-sm text-caption mt-1">{{ "random-aliases.subtitle"|trans({
-                                        '%alias_limit_random%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_RANDOM')
-                                    }) }}</p>
-                                </div>
-                            </div>
+                            <twig:SectionHeader icon="heroicons:arrow-path" as="h3" class="mb-6"
+                                :title="'random-aliases.title'|trans"
+                                :description="'random-aliases.subtitle'|trans({'%alias_limit_random%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_RANDOM')})" />
 
                             {# Features, limitations and management hint for random aliases #}
                             <div class="mb-6 space-y-3">
@@ -235,10 +216,7 @@
                             {# Alias list section - flexible height #}
                             <div class="space-y-2">
                                 {%  if aliases_random is empty %}
-                                    <div class="text-center py-8 text-caption">
-                                        {{ ux_icon('heroicons:inbox', {'class': 'w-12 h-12 mx-auto mb-3 text-icon-muted'}) }}
-                                        <p class="text-sm">{{ "index.alias-empty"|trans({'%alias_type%': 'random'|trans}) }}</p>
-                                    </div>
+                                    <twig:EmptyState size="sm" icon="heroicons:inbox" :description="'index.alias-empty'|trans({'%alias_type%': 'random'|trans})" />
                                 {%  else %}
                                     <h3 class="text-sm font-medium text-label mb-3">{{ "index.alias-active-random"|trans }}</h3>
                                     {% for alias in aliases_random %}

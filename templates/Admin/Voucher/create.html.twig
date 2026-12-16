@@ -7,17 +7,7 @@
 
 {% block admin_content %}
     <twig:Card>
-            <div class="flex items-center mb-6">
-                <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
-                    {{ ux_icon('heroicons:plus', {class: 'w-6 h-6 text-brand'}) }}
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-foreground">
-                        {{ 'admin.voucher.create.heading'|trans }}
-                    </h3>
-                    <p class="text-sm text-caption mt-1">{{ 'admin.voucher.create.description'|trans }}</p>
-                </div>
-            </div>
+            <twig:SectionHeader icon="heroicons:plus" as="h3" class="mb-6" :title="'admin.voucher.create.heading'|trans" :description="'admin.voucher.create.description'|trans" />
 
             {{ form_start(form) }}
             {{ form_errors(form) }}
