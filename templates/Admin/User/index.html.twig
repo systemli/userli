@@ -124,14 +124,14 @@
                                     {% if user.twofactorEnabled %}
                                         {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.filter.enabled'|trans}) }}
                                     {% else %}
-                                        {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-gray-300 dark:text-gray-600 inline', title: 'admin.user.filter.disabled'|trans}) }}
+                                        {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-icon-muted inline', title: 'admin.user.filter.disabled'|trans}) }}
                                     {% endif %}
                                 </td>
                                 <td class="hidden lg:table-cell px-4 py-3 text-center">
                                     {% if user.mailCryptEnabled %}
                                         {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.filter.enabled'|trans}) }}
                                     {% else %}
-                                        {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-gray-300 dark:text-gray-600 inline', title: 'admin.user.filter.disabled'|trans}) }}
+                                        {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-icon-muted inline', title: 'admin.user.filter.disabled'|trans}) }}
                                     {% endif %}
                                 </td>
                                 <td class="px-4 py-3 text-center">
@@ -146,7 +146,7 @@
                                         <a href="{{ path('admin_user_show', {id: user.id}) }}"
                                            title="{{ 'admin.user.actions.show'|trans }}"
                                            data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
+                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                             {{ ux_icon('heroicons:eye', {class: 'w-4 h-4'}) }}
                                             <span class="sr-only">{{ 'admin.user.actions.show'|trans }}</span>
                                         </a>
@@ -154,7 +154,7 @@
                                             <a href="{{ path('admin_user_edit', {id: user.id}) }}"
                                                title="{{ 'admin.user.actions.edit'|trans }}"
                                                data-controller="tooltip"
-                                               class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
+                                               class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                                 {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4'}) }}
                                                 <span class="sr-only">{{ 'admin.user.actions.edit'|trans }}</span>
                                             </a>
@@ -168,7 +168,7 @@
                                                 <button type="submit"
                                                         title="{{ 'admin.user.actions.delete'|trans }}"
                                                         data-controller="tooltip"
-                                                        class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
+                                                        class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                                     {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
                                                     <span class="sr-only">{{ 'admin.user.actions.delete'|trans }}</span>
                                                 </button>

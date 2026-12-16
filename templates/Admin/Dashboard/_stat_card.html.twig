@@ -17,7 +17,7 @@
 {% set tag = route is defined and route ? 'a' : 'div' %}
 
 <{{ tag }}{% if route is defined and route %} href="{{ path(route) }}"{% endif %}
-    class="flex items-center gap-4 p-4 rounded-xl border border-border bg-gray-50/50 dark:bg-gray-800/50 {{ route is defined and route ? 'hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors' : '' }}">
+    class="flex items-center gap-4 p-4 rounded-xl border border-border bg-tile {{ route is defined and route ? 'hover:bg-tile-hover transition-colors' : '' }}">
     <div class="w-10 h-10 {{ colors.bg }} rounded-lg flex items-center justify-center flex-shrink-0">
         {{ ux_icon(icon, {class: 'w-5 h-5 ' ~ colors.text}) }}
     </div>

@@ -57,14 +57,14 @@
                                         <a href="{{ path('admin_domain_show', {id: domain.id}) }}"
                                            title="{{ 'admin.domain.actions.show'|trans }}"
                                            data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
+                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                             {{ ux_icon('heroicons:eye', {class: 'w-4 h-4'}) }}
                                             <span class="sr-only">{{ 'admin.domain.actions.show'|trans }}</span>
                                         </a>
                                         <a href="{{ path('admin_domain_edit', {id: domain.id}) }}"
                                            title="{{ 'admin.domain.actions.edit'|trans }}"
                                            data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
+                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                             {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4'}) }}
                                             <span class="sr-only">{{ 'admin.domain.actions.edit'|trans }}</span>
                                         </a>
@@ -75,7 +75,7 @@
                                                 title="{{ 'admin.domain.actions.delete'|trans }}"
                                                 aria-label="{{ 'admin.domain.actions.delete'|trans }} {{ domain.name }}"
                                                 data-controller="tooltip"
-                                                class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
+                                                class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                             {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
                                             <span class="sr-only">{{ 'admin.domain.actions.delete'|trans }}</span>
                                         </button>

@@ -105,7 +105,7 @@
                 {% endif %}
 
                 {# User properties — compact info bar #}
-                <div class="mb-6 grid grid-cols-2 sm:grid-cols-4 divide-x divide-subtle-border p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                <div class="mb-6 grid grid-cols-2 sm:grid-cols-4 divide-x divide-subtle-border p-4 bg-panel rounded-lg">
                     <div class="text-center px-3">
                         <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.status'|trans }}</dt>
                         <dd class="mt-1">
@@ -149,7 +149,7 @@
                 </div>
 
                 {# Activity: Last Login, Created, Invited By #}
-                <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 divide-x divide-subtle-border p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 divide-x divide-subtle-border p-4 bg-panel rounded-lg">
                     <div class="text-center px-3">
                         <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.last_login'|trans }}</dt>
                         <dd class="mt-1 text-sm text-foreground">{{ user.lastLoginTime ? user.lastLoginTime|format_datetime('short', 'short') : 'admin.user.show.never'|trans }}</dd>
@@ -165,7 +165,7 @@
                 </div>
 
                 {# Configuration: Roles, Quota, SMTP Limits #}
-                <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 divide-x divide-subtle-border p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 divide-x divide-subtle-border p-4 bg-panel rounded-lg">
                     <div class="text-center px-3">
                         <dt class="text-xs font-medium text-muted-foreground uppercase">{{ 'admin.user.show.roles'|trans }}</dt>
                         <dd class="mt-1 flex flex-wrap justify-center gap-1">
@@ -176,7 +176,7 @@
                                 {% elseif role == 'ROLE_SUSPICIOUS' %}
                                     {% set role_classes = 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200' %}
                                 {% else %}
-                                    {% set role_classes = 'bg-gray-200 dark:bg-gray-600 text-label' %}
+                                    {% set role_classes = 'bg-neutral-soft text-label' %}
                                 {% endif %}
                                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium {{ role_classes }}{{ role_info ? ' cursor-help' : '' }}"
                                     {%- if role_info %} data-controller="tooltip" title="{{ role_info }}" tabindex="0"{% endif %}>{{ role_label(role) }}</span>
@@ -205,7 +205,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {# Aliases #}
                     <a href="{{ path('admin_alias_index', {search: user.email}) }}"
-                       class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-5 border border-subtle-border hover:border-blue-300 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors group">
+                       class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                         <div class="flex items-center mb-2">
                             {{ ux_icon('heroicons:at-symbol', {class: 'w-5 h-5 shrink-0 text-success-icon mr-2'}) }}
                             <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.aliases'|trans }}</span>
@@ -215,7 +215,7 @@
 
                     {# Vouchers #}
                     <a href="{{ path('admin_voucher_index', {search: user.email}) }}"
-                       class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-5 border border-subtle-border hover:border-blue-300 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors group">
+                       class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                         <div class="flex items-center mb-2">
                             {{ ux_icon('heroicons:ticket', {class: 'w-5 h-5 shrink-0 text-orange-500 dark:text-orange-400 mr-2'}) }}
                             <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.vouchers'|trans }}</span>
@@ -226,7 +226,7 @@
 
                     {# App Passwords #}
                     <a href="{{ path('admin_app_password_index', {search: user.email}) }}"
-                       class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-5 border border-subtle-border hover:border-blue-300 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors group">
+                       class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                         <div class="flex items-center mb-2">
                             {{ ux_icon('heroicons:device-phone-mobile', {class: 'w-5 h-5 shrink-0 text-purple-500 dark:text-purple-400 mr-2'}) }}
                             <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.app_passwords'|trans }}</span>
@@ -236,7 +236,7 @@
 
                     {# Security Keys #}
                     <a href="{{ path('admin_security_key_index', {search: user.email}) }}"
-                       class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-5 border border-subtle-border hover:border-blue-300 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors group">
+                       class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                         <div class="flex items-center mb-2">
                             {{ ux_icon('heroicons:key', {class: 'w-5 h-5 shrink-0 text-amber-500 dark:text-amber-400 mr-2'}) }}
                             <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.security_keys'|trans }}</span>
@@ -246,7 +246,7 @@
 
                     {# OpenPGP Keys #}
                     <a href="{{ path('admin_openpgp_key_index', {search: user.email}) }}"
-                       class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-5 border border-subtle-border hover:border-blue-300 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors group">
+                       class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                         <div class="flex items-center mb-2">
                             {{ ux_icon('heroicons:finger-print', {class: 'w-5 h-5 shrink-0 text-rose-500 dark:text-rose-400 mr-2'}) }}
                             <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.openpgp_keys'|trans }}</span>

@@ -56,7 +56,7 @@
                                     {% elseif delivery.error %}
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive-soft text-destructive-subtle-foreground">{{ 'admin.webhook.deliveries.status.failed'|trans }}</span>
                                     {% else %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-gray-800 dark:text-gray-200">{{ 'admin.webhook.deliveries.status.pending'|trans }}</span>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-badge-foreground">{{ 'admin.webhook.deliveries.status.pending'|trans }}</span>
                                     {% endif %}
                                 </dd>
                             </div>

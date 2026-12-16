@@ -95,7 +95,7 @@
                                     {% if voucher.redeemed %}
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-soft text-success-subtle-foreground">{{ 'admin.voucher.status.redeemed'|trans }}</span>
                                     {% else %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-gray-800 dark:text-gray-200">{{ 'admin.voucher.status.unredeemed'|trans }}</span>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-badge-foreground">{{ 'admin.voucher.status.unredeemed'|trans }}</span>
                                     {% endif %}
                                 </td>
                                 <td class="px-4 py-3 text-right">
@@ -108,7 +108,7 @@
                                         <button type="submit"
                                                 title="{{ 'admin.voucher.actions.delete'|trans }}"
                                                 data-controller="tooltip"
-                                                class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
+                                                class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                             {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
                                             <span class="sr-only">{{ 'admin.voucher.actions.delete'|trans }}</span>
                                         </button>

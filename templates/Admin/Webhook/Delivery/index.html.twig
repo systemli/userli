@@ -19,7 +19,7 @@
                 </a>
                 <div class="flex flex-wrap items-center gap-4">
                     <div class="flex items-center gap-2">
-                        <label for="event-filter" class="text-sm text-gray-600 dark:text-gray-400">{{ 'admin.webhook.deliveries.filter.event'|trans }}:</label>
+                        <label for="event-filter" class="text-sm text-hint">{{ 'admin.webhook.deliveries.filter.event'|trans }}:</label>
                         <select id="event-filter"
                                 data-controller="navigate"
                                 data-action="change->navigate#go"
@@ -31,7 +31,7 @@
                         </select>
                     </div>
                     <div class="flex items-center gap-2">
-                        <label for="status-filter" class="text-sm text-gray-600 dark:text-gray-400">{{ 'admin.webhook.deliveries.filter.label'|trans }}:</label>
+                        <label for="status-filter" class="text-sm text-hint">{{ 'admin.webhook.deliveries.filter.label'|trans }}:</label>
                         <select id="status-filter"
                                 data-controller="navigate"
                                 data-action="change->navigate#go"
@@ -67,7 +67,7 @@
                                 {% elseif delivery.error %}
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive-soft text-destructive-subtle-foreground">{{ 'admin.webhook.deliveries.status.failed'|trans }}</span>
                                 {% else %}
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-gray-800 dark:text-gray-200">{{ 'admin.webhook.deliveries.status.pending'|trans }}</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-badge-foreground">{{ 'admin.webhook.deliveries.status.pending'|trans }}</span>
                                 {% endif %}
                             </td>
                             <td class="px-4 py-3 text-sm text-caption">
@@ -78,7 +78,7 @@
                                     <a href="{{ path('admin_webhook_delivery_show', {id: delivery.id}) }}"
                                        title="{{ 'admin.webhook.deliveries.detail.action'|trans }}"
                                        data-controller="tooltip"
-                                       class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
+                                       class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
                                         {{ ux_icon('heroicons:eye', {class: 'w-4 h-4'}) }}
                                         <span class="sr-only">{{ 'admin.webhook.deliveries.detail.action'|trans }}</span>
                                     </a>
@@ -93,7 +93,7 @@
                                             <button type="submit"
                                                     title="{{ 'admin.webhook.deliveries.retry.action'|trans }}"
                                                     data-controller="tooltip"
-                                                    class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
+                                                    class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
                                                 {{ ux_icon('heroicons:arrow-path', {class: 'w-4 h-4'}) }}
                                                 <span class="sr-only">{{ 'admin.webhook.deliveries.retry.action'|trans }}</span>
                                             </button>
