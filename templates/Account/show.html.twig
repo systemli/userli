@@ -13,9 +13,7 @@
 
         {# Password Change card #}
         <div class="group h-full">
-            <a href="{{ path('account_password') }}"
-               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-               aria-describedby="password-desc">
+            <twig:LinkCard href="{{ path('account_password') }}" aria-describedby="password-desc" class="flex flex-col">
                 <div class="flex flex-col h-full p-6 text-center">
                     <div class="flex-shrink-0">
                         <div class="w-12 h-12 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
@@ -39,14 +37,12 @@
                         </div>
                     </div>
                 </div>
-            </a>
+            </twig:LinkCard>
         </div>
 
         {# Two Factor Authentication card #}
         <div class="group h-full">
-            <a href="{{ path('account_twofactor') }}"
-               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-               aria-describedby="twofactor-desc">
+            <twig:LinkCard href="{{ path('account_twofactor') }}" aria-describedby="twofactor-desc" class="flex flex-col">
                 <div class="flex flex-col h-full p-6 text-center">
                     <div class="flex-shrink-0">
                         <div class="w-12 h-12 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
@@ -75,14 +71,12 @@
                         </div>
                     </div>
                 </div>
-            </a>
+            </twig:LinkCard>
         </div>
 
         {# Recovery Token card #}
         <div class="group h-full">
-            <a href="{{ path('account_recovery_token') }}"
-               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-               aria-describedby="recovery-desc">
+            <twig:LinkCard href="{{ path('account_recovery_token') }}" aria-describedby="recovery-desc" class="flex flex-col">
                 <div class="flex flex-col h-full p-6 text-center">
                     <div class="flex-shrink-0">
                         <div class="w-12 h-12 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
@@ -111,14 +105,12 @@
                         </div>
                     </div>
                 </div>
-            </a>
+            </twig:LinkCard>
         </div>
 
         {# App Passwords card #}
         <div class="group h-full">
-            <a href="{{ path('account_app_passwords') }}"
-               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-               aria-describedby="app-passwords-desc">
+            <twig:LinkCard href="{{ path('account_app_passwords') }}" aria-describedby="app-passwords-desc" class="flex flex-col">
                 <div class="flex flex-col h-full p-6 text-center">
                     <div class="flex-shrink-0">
                         <div class="w-12 h-12 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
@@ -132,15 +124,13 @@
                         </p>
                     </div>
                 </div>
-            </a>
+            </twig:LinkCard>
         </div>
 
         {% if not is_granted('ROLE_SPAM') %}
             {# OpenPGP card #}
             <div class="group h-full">
-                <a href="{{ path('openpgp') }}"
-                   class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-                   aria-describedby="openpgp-desc">
+                <twig:LinkCard href="{{ path('openpgp') }}" aria-describedby="openpgp-desc" class="flex flex-col">
                     <div class="flex flex-col h-full p-6 text-center">
                         <div class="flex-shrink-0">
                             <div class="w-12 h-12 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
@@ -169,17 +159,13 @@
                             </div>
                         </div>
                     </div>
-                </a>
+                </twig:LinkCard>
             </div>
         {% endif %}
 
         {# Account Deletion card #}
         <div class="group h-full">
-            <button type="button"
-                    id="delete-account-button"
-                    data-action="modal#open"
-                    class="flex flex-col h-full w-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-destructive-subtle-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-destructive focus:ring-offset-2 focus:ring-offset-background"
-                    aria-describedby="delete-desc">
+            <twig:LinkCard id="delete-account-button" data-action="modal#open" aria-describedby="delete-desc" tone="destructive" class="flex flex-col w-full">
                 <div class="flex flex-col h-full p-6 text-center">
                     <div class="flex-shrink-0">
                         <div class="w-12 h-12 mx-auto mb-4 p-3 bg-destructive-subtle rounded-xl group-hover:bg-destructive-soft transition-colors duration-200">
@@ -193,7 +179,7 @@
                         </p>
                     </div>
                 </div>
-            </button>
+            </twig:LinkCard>
         </div>
     </div>
 

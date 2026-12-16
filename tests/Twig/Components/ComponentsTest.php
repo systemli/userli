@@ -194,6 +194,19 @@ class ComponentsTest extends KernelTestCase
         self::assertStringNotContainsString('p-6', (string) $this->renderTwigComponent('Card', ['padding' => 'none'], content: 'Body'));
     }
 
+    public function testLinkCard(): void
+    {
+        $link = (string) $this->renderTwigComponent('LinkCard', ['href' => '/account', 'class' => 'block']);
+        self::assertStringContainsString('<a href="/account"', $link);
+        self::assertStringContainsString('hover:border-interactive-hover-border', $link);
+        self::assertStringContainsString('block', $link);
+
+        $button = (string) $this->renderTwigComponent('LinkCard', ['tone' => 'destructive']);
+        self::assertStringContainsString('<button type="button"', $button);
+        self::assertStringContainsString('focus:ring-destructive', $button);
+        self::assertStringNotContainsString('focus:ring-ring', $button);
+    }
+
     public function testCardTitleLevel(): void
     {
         self::assertStringContainsString('<h3', (string) $this->renderTwigComponent('Card:Title', [], content: 'T'));
