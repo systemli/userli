@@ -7,16 +7,13 @@
 
             <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex items-center gap-2">
-                    <label for="type-filter" class="text-sm text-hint">{{ 'admin.user-notification.filter.type'|trans }}:</label>
-                    <select id="type-filter"
-                            data-controller="navigate"
-                            data-action="change->navigate#go"
-                            class="px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring">
+                    <twig:Label for="type-filter" class="font-normal leading-5 text-hint">{{ 'admin.user-notification.filter.type'|trans }}:</twig:Label>
+                    <twig:Select id="type-filter" data-controller="navigate" data-action="change->navigate#go">
                         <option value="{{ path('admin_user_notification_index', {search: search}|filter(v => v)) }}"{% if type == '' %} selected{% endif %}>{{ 'admin.user-notification.filter.all'|trans }}</option>
                         {% for notificationType in notificationTypes %}
                             <option value="{{ path('admin_user_notification_index', {search: search, type: notificationType.value}|filter(v => v)) }}"{% if type == notificationType.value %} selected{% endif %}>{{ notificationType.value }}</option>
                         {% endfor %}
-                    </select>
+                    </twig:Select>
                 </div>
 
                 <form method="get" action="{{ path('admin_user_notification_index') }}" class="flex items-center gap-2">
@@ -24,14 +21,12 @@
                         <input type="hidden" name="type" value="{{ type }}">
                     {% endif %}
                     <div class="relative">
-                        <input type="text" name="search" value="{{ search }}"
-                               placeholder="{{ 'admin.user-notification.search.placeholder'|trans }}"
-                               class="pl-10 pr-4 py-2 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring">
+                        <twig:Input name="search" value="{{ search }}" placeholder="{{ 'admin.user-notification.search.placeholder'|trans }}" class="pl-10 pr-4" />
                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                             {{ ux_icon('heroicons:magnifying-glass', {class: 'w-4 h-4 text-placeholder'}) }}
                         </div>
                     </div>
-                    <twig:Button variant="outline" size="sm" type="submit" class="py-2">
+                    <twig:Button variant="outline" size="sm" type="submit" class="h-9">
                         {{ 'admin.user-notification.search.submit'|trans }}
                     </twig:Button>
                     {% if search %}

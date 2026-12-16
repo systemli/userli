@@ -43,15 +43,12 @@
                 } %}
 
                 <div>
-                    <label for="status-filter" class="block text-xs font-medium text-muted-foreground mb-0.5">{{ 'admin.voucher.filter.status'|trans }}</label>
-                    <select id="status-filter"
-                            data-controller="navigate"
-                            data-action="change->navigate#go"
-                            class="h-9 px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring">
+                    <twig:Label for="status-filter" class="mb-0.5 block text-xs text-muted-foreground">{{ 'admin.voucher.filter.status'|trans }}</twig:Label>
+                    <twig:Select id="status-filter" data-controller="navigate" data-action="change->navigate#go">
                         <option value="{{ path('admin_voucher_index', {search: search, domain: selectedDomain}|filter(v => v)) }}"{% if status == '' %} selected{% endif %}>{{ 'admin.voucher.filter.all'|trans }}</option>
                         <option value="{{ path('admin_voucher_index', {search: search, domain: selectedDomain, status: 'redeemed'}|filter(v => v)) }}"{% if status == 'redeemed' %} selected{% endif %}>{{ 'admin.voucher.filter.redeemed'|trans }}</option>
                         <option value="{{ path('admin_voucher_index', {search: search, domain: selectedDomain, status: 'unredeemed'}|filter(v => v)) }}"{% if status == 'unredeemed' %} selected{% endif %}>{{ 'admin.voucher.filter.unredeemed'|trans }}</option>
-                    </select>
+                    </twig:Select>
                 </div>
             </div>
 

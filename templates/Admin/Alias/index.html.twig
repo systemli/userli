@@ -29,15 +29,12 @@
                 } %}
 
                 <div>
-                    <label for="deleted-filter" class="block text-xs font-medium text-muted-foreground mb-0.5">{{ 'admin.alias.filter.status'|trans }}</label>
-                    <select id="deleted-filter"
-                            data-controller="navigate"
-                            data-action="change->navigate#go"
-                            class="h-9 px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring">
+                    <twig:Label for="deleted-filter" class="mb-0.5 block text-xs text-muted-foreground">{{ 'admin.alias.filter.status'|trans }}</twig:Label>
+                    <twig:Select id="deleted-filter" data-controller="navigate" data-action="change->navigate#go">
                         <option value="{{ path('admin_alias_index', {search: search, deleted: 'active', domain: selectedDomain}|filter(v => v)) }}"{% if deleted == 'active' %} selected{% endif %}>{{ 'admin.alias.filter.active'|trans }}</option>
                         <option value="{{ path('admin_alias_index', {search: search, deleted: 'deleted', domain: selectedDomain}|filter(v => v)) }}"{% if deleted == 'deleted' %} selected{% endif %}>{{ 'admin.alias.filter.deleted'|trans }}</option>
                         <option value="{{ path('admin_alias_index', {search: search, deleted: 'all', domain: selectedDomain}|filter(v => v)) }}"{% if deleted == 'all' %} selected{% endif %}>{{ 'admin.alias.filter.all'|trans }}</option>
-                    </select>
+                    </twig:Select>
                 </div>
             </div>
 

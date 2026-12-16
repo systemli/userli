@@ -1,8 +1,8 @@
 {% props type = 'text', invalid = false, size = 'default' %}
-{# lg is the form field look used by the form theme #}
+{# default is the compact control (admin filters), lg the form field size used by the form theme #}
 {% set sizes = {
     default: 'h-9 px-3 py-1 text-base md:text-sm',
     sm: 'h-8 px-2.5 py-1 text-sm',
-    lg: 'rounded-lg px-4 py-3 text-base shadow-none bg-input-background text-foreground placeholder:text-placeholder duration-200 focus:border-ring focus:ring-2 focus:ring-ring focus-visible:ring-ring',
+    lg: 'px-4 py-3 text-base duration-200',
 } %}
-<input type="{{ type }}" class="{{ ('flex w-full min-w-0 rounded-md border border-input bg-transparent shadow-xs transition-colors outline-none placeholder:text-muted-foreground file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 ' ~ sizes[size] ~ ' ' ~ attributes.render('class'))|tailwind_merge }}"{% if invalid %} aria-invalid="true"{% endif %} {{ attributes.without('class') }}>
+<input type="{{ type }}" class="{{ ('flex w-full min-w-0 rounded-lg border border-input bg-input-background text-foreground transition-colors outline-none placeholder:text-placeholder file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground focus:border-ring focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 ' ~ sizes[size] ~ ' ' ~ attributes.render('class'))|tailwind_merge }}"{% if invalid %} aria-invalid="true"{% endif %} {{ attributes.without('class') }}>

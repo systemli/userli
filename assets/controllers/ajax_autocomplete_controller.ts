@@ -121,7 +121,7 @@ export default class extends Controller {
     this.input.className = this.compactValue
       ? "w-full h-9 px-3 py-1.5 text-sm border border-input rounded-lg " +
         "focus:ring-2 focus:ring-ring focus:border-ring " +
-        "transition-colors bg-input-background text-label " +
+        "transition-colors bg-input-background text-foreground " +
         "placeholder-placeholder"
       : "w-full px-4 py-3 border border-input rounded-lg " +
         "focus:ring-2 focus:ring-ring focus:border-ring " +
