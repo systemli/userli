@@ -45,15 +45,10 @@
             {{ "form.twofactor-webauthn-error"|trans }}
         </p>
 
-        <button
-            type="button"
-            autofocus
-            data-action="webauthn#start"
-            class="w-full flex justify-center items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200"
-        >
+        <twig:Button size="lg" type="button" autofocus data-action="webauthn#start" class="w-full">
             {{ ux_icon('heroicons:key', {'class': 'w-5 h-5'}) }}
             {{ "form.twofactor-webauthn-button"|trans }}
-        </button>
+        </twig:Button>
     </form>
 
     {# Rendered on demand, so password managers do not fill in and submit a one-time code on page load #}
@@ -78,12 +73,9 @@
                 {% if isCsrfProtectionEnabled %}
                     <input type="hidden" name="_csrf_token" value="{{ csrf_token(csrfTokenId) }}">
                 {% endif %}
-                <button
-                    type="submit"
-                    class="w-full px-6 py-3 border border-input text-label font-medium rounded-lg bg-input-background hover:bg-input-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200"
-                >
+                <twig:Button variant="outline" size="lg" type="submit" class="w-full">
                     {{ "form.verify"|trans }}
-                </button>
+                </twig:Button>
             </form>
         </template>
         <div data-lazy-template-target="container"></div>
@@ -96,11 +88,8 @@
             </a>
         {% endif %}
 
-        <a
-            href="{{ logoutPath }}"
-            class="w-full flex justify-center px-6 py-3 border border-input text-label font-medium rounded-lg bg-input-background hover:bg-input-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200"
-        >
+        <twig:Button variant="outline" size="lg" href="{{ logoutPath }}" class="w-full">
             {{ "form.twofactor-login-cancel"|trans }}
-        </a>
+        </twig:Button>
     </div>
 {% endblock %}

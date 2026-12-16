@@ -39,10 +39,9 @@
                 'class': 'w-full sm:w-auto'
             }
         }) }}
-        <a href="{{ url('index') }}"
-           class="w-full sm:w-auto px-6 py-3 bg-muted text-label font-medium rounded-lg hover:bg-neutral-soft focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200 text-center">
+        <twig:Button variant="outline" size="lg" href="{{ url('index') }}" class="w-full sm:w-auto">
             {{ "recovery.cancel"|trans }}
-        </a>
+        </twig:Button>
     </div>
 
     {{ form_end(form) }}

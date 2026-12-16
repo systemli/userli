@@ -12,10 +12,9 @@
             {{ ux_icon('heroicons:magnifying-glass', {class: 'w-4 h-4 text-placeholder'}) }}
         </div>
     </div>
-    <button type="submit"
-            class="inline-flex items-center px-3 py-2 text-sm text-label bg-input-background border border-input rounded-lg hover:bg-input-hover transition-colors">
+    <twig:Button variant="outline" size="sm" type="submit" class="py-2">
         {{ submit_key|trans }}
-    </button>
+    </twig:Button>
     {% if search %}
         <a href="{{ path(index_route, params|filter(v => v)) }}"
            class="inline-flex items-center px-3 py-2 text-sm text-muted-foreground hover:text-label transition-colors">

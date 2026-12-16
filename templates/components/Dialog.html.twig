@@ -2,10 +2,10 @@
     Modal dialog driven by a Stimulus controller (default: modal). Renders the overlay only: the caller owns
     the element carrying data-controller="{{ controller }}" and the trigger.
     Props: id (title gets "<id>-title"), title (static) or title_target (the controller sets the title),
-    icon + tone (brand | destructive) for the header tile, size (sm | md | lg).
+    icon + tone (brand | destructive) for the header tile, size (sm | md | lg). Block "subtitle" adds a line under the title.
 #}
 {% props controller = 'modal', id = 'dialog', title = null, title_target = false, icon = null, tone = 'destructive', size = 'md' %}
-{% set sizes = {sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-2xl'} %}
+{% set sizes = {sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-lg'} %}
 {% set tones = {
     brand: {tile: 'bg-brand-soft', icon: 'text-brand'},
     destructive: {tile: 'bg-destructive-soft', icon: 'text-destructive'},
@@ -20,7 +20,10 @@
                         {{ ux_icon(icon, {class: 'size-5 ' ~ t.icon, 'aria-hidden': 'true'}) }}
                     </div>
                 {% endif %}
-                <h3 id="{{ id }}-title"{% if title_target %} data-{{ controller }}-target="title"{% endif %} class="text-lg font-semibold text-foreground">{{ title }}</h3>
+                <div>
+                    <h3 id="{{ id }}-title"{% if title_target %} data-{{ controller }}-target="title"{% endif %} class="text-lg font-semibold text-foreground">{{ title }}</h3>
+                    {%- block subtitle %}{% endblock -%}
+                </div>
             </div>
             <button type="button" data-action="{{ controller }}#close" aria-label="{{ 'dialog.close'|trans }}" class="rounded-lg p-2 text-muted-foreground transition-colors duration-200 outline-none hover:bg-accent hover:text-description focus-visible:ring-2 focus-visible:ring-ring">
                 {{ ux_icon('heroicons:x-mark', {class: 'size-5', 'aria-hidden': 'true'}) }}

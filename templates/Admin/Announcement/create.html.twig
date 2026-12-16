@@ -5,9 +5,6 @@
 
 {% block title %}{{ setting('app_name') }} - {{ 'admin.announcement.create.title'|trans }}{% endblock %}
 
-{% set button_secondary = 'inline-flex items-center px-6 py-3 text-sm font-medium text-label bg-input-background border border-input rounded-lg hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors' %}
-{% set button_primary = 'inline-flex items-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors' %}
-
 {% block admin_content %}
     <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:megaphone" title="{{ 'admin.announcement.create.heading'|trans }}" description="{{ 'admin.announcement.create.description'|trans }}" />
@@ -67,25 +64,21 @@
                 {% endif %}
 
                 <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-6">
-                    <a href="{{ path('admin_announcement_index') }}" class="{{ button_secondary }} justify-center">
-                        {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-2'}) }}
+                    <twig:Button variant="outline" size="lg" href="{{ path('admin_announcement_index') }}" class="text-sm">
+                        {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4'}) }}
                         {{ 'admin.announcement.form.cancel'|trans }}
-                    </a>
+                    </twig:Button>
                     <div class="flex flex-col sm:flex-row gap-3">
                         {% if preview %}
-                            {# The form theme forces primary colors on buttons, so secondary buttons are rendered manually #}
-                            <button type="submit" id="{{ form.preview.vars.id }}" name="{{ form.preview.vars.full_name }}" class="{{ button_secondary }} justify-center">
-                                {{ 'admin.announcement.form.submit.update-preview'|trans }}
-                            </button>
-                            <button type="submit" id="{{ form.test.vars.id }}" name="{{ form.test.vars.full_name }}" class="{{ button_secondary }} justify-center">
-                                {{ ux_icon('heroicons:envelope', {class: 'w-4 h-4 mr-2'}) }}
+                            {{ form_widget(form.preview, {label: 'admin.announcement.form.submit.update-preview', attr: {variant: 'outline', class: 'text-sm'}}) }}
+                            <twig:Button variant="outline" size="lg" type="submit" id="{{ form.test.vars.id }}" name="{{ form.test.vars.full_name }}" class="text-sm">
+                                {{ ux_icon('heroicons:envelope', {class: 'w-4 h-4'}) }}
                                 {{ 'admin.announcement.form.submit.test'|trans }}
-                            </button>
-                            {% do form.preview.setRendered() %}
+                            </twig:Button>
                             {% do form.test.setRendered() %}
-                            {{ form_widget(form.send, {label: 'admin.announcement.form.submit.send', attr: {class: button_primary ~ ' justify-center'}}) }}
+                            {{ form_widget(form.send, {label: 'admin.announcement.form.submit.send', attr: {}}) }}
                         {% else %}
-                            {{ form_widget(form.preview, {label: 'admin.announcement.form.submit.preview', attr: {class: button_primary ~ ' justify-center'}}) }}
+                            {{ form_widget(form.preview, {label: 'admin.announcement.form.submit.preview', attr: {}}) }}
                             {% do form.test.setRendered() %}
                             {% do form.send.setRendered() %}
                         {% endif %}

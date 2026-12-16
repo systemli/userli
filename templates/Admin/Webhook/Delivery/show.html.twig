@@ -8,10 +8,9 @@
             </div>
 
             <div class="flex items-center gap-2 pt-2">
-                <a href="{{ path('admin_webhook_delivery_index', {id: endpoint.id}) }}"
-                   class="inline-flex items-center px-3 py-2 text-sm font-medium text-label bg-input-background border border-input rounded-lg hover:bg-input-hover">
-                    {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.webhook.delivery.actions.back'|trans }}
-                </a>
+                <twig:Button variant="outline" size="sm" class="py-2" href="{{ path('admin_webhook_delivery_index', {id: endpoint.id}) }}">
+                    {{ ux_icon('heroicons:arrow-left', {class: 'w-4 h-4'}) }} {{ 'admin.webhook.delivery.actions.back'|trans }}
+                </twig:Button>
                 {% if delivery.error and not delivery.success %}
                     <form method="post"
                           action="{{ path('admin_webhook_delivery_retry', {id: delivery.id}) }}"
@@ -20,9 +19,9 @@
                           data-modal-message-param="{{ 'admin.webhook.deliveries.retry.confirm'|trans|e('html_attr') }}">
                         <input type="hidden" name="_token"
                                value="{{ csrf_token('retry_delivery_' ~ delivery.id) }}">
-                        <button class="inline-flex items-center px-3 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors">
-                            {{ ux_icon('heroicons:arrow-path', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.webhook.deliveries.retry.action'|trans }}
-                        </button>
+                        <twig:Button size="sm" class="py-2">
+                            {{ ux_icon('heroicons:arrow-path', {class: 'w-4 h-4'}) }} {{ 'admin.webhook.deliveries.retry.action'|trans }}
+                        </twig:Button>
                     </form>
                 {% endif %}
             </div>

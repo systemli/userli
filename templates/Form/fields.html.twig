@@ -198,7 +198,7 @@
     {% endif %}
     {% set button_attrs = attr|filter((v, k) => k not in ['class', 'variant', 'size'])|merge({id: id, name: full_name}) %}
     {% if disabled %}{% set button_attrs = button_attrs|merge({disabled: true}) %}{% endif %}
-    <twig:Button :type="type|default('button')" size="lg" class="{{ attr.class|default('') }}" {{ ...button_attrs }}>
+    <twig:Button :type="type|default('button')" :variant="attr.variant|default('default')" :size="attr.size|default('lg')" class="{{ attr.class|default('') }}" {{ ...button_attrs }}>
         {%- if label is not same as(false) %}{{ label|trans(label_translation_parameters|default({}), translation_domain) }}{% endif -%}
     </twig:Button>
 {% endblock button_widget %}
