@@ -29,52 +29,40 @@
                 } %}
 
                 <div>
-                    <label for="deleted-filter" class="block text-xs font-medium text-muted-foreground mb-0.5">{{ 'admin.user.filter.status'|trans }}</label>
-                    <select id="deleted-filter"
-                            data-controller="navigate"
-                            data-action="change->navigate#go"
-                            class="h-9 px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring">
+                    <twig:Label for="deleted-filter" class="mb-0.5 block text-xs text-muted-foreground">{{ 'admin.user.filter.status'|trans }}</twig:Label>
+                    <twig:Select id="deleted-filter" data-controller="navigate" data-action="change->navigate#go">
                         <option value="{{ path('admin_user_index', {search: search, deleted: 'active', role: role, mailCrypt: mailCrypt, twofactor: twofactor, domain: selectedDomain}|filter(v => v)) }}"{% if deleted == 'active' %} selected{% endif %}>{{ 'admin.user.filter.active'|trans }}</option>
                         <option value="{{ path('admin_user_index', {search: search, deleted: 'deleted', role: role, mailCrypt: mailCrypt, twofactor: twofactor, domain: selectedDomain}|filter(v => v)) }}"{% if deleted == 'deleted' %} selected{% endif %}>{{ 'admin.user.filter.deleted'|trans }}</option>
                         <option value="{{ path('admin_user_index', {search: search, deleted: 'all', role: role, mailCrypt: mailCrypt, twofactor: twofactor, domain: selectedDomain}|filter(v => v)) }}"{% if deleted == 'all' %} selected{% endif %}>{{ 'admin.user.filter.all'|trans }}</option>
-                    </select>
+                    </twig:Select>
                 </div>
 
                 <div>
-                    <label for="role-filter" class="block text-xs font-medium text-muted-foreground mb-0.5">{{ 'admin.user.filter.role'|trans }}</label>
-                    <select id="role-filter"
-                            data-controller="navigate"
-                            data-action="change->navigate#go"
-                            class="h-9 px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring">
+                    <twig:Label for="role-filter" class="mb-0.5 block text-xs text-muted-foreground">{{ 'admin.user.filter.role'|trans }}</twig:Label>
+                    <twig:Select id="role-filter" data-controller="navigate" data-action="change->navigate#go">
                         <option value="{{ path('admin_user_index', {search: search, deleted: deleted, mailCrypt: mailCrypt, twofactor: twofactor, domain: selectedDomain}|filter(v => v and v != 'active')) }}"{% if role == '' %} selected{% endif %}>{{ 'admin.user.filter.all'|trans }}</option>
                         {% for role_key, role_value in all_roles %}
                             <option value="{{ path('admin_user_index', {search: search, deleted: deleted, role: role_value, mailCrypt: mailCrypt, twofactor: twofactor, domain: selectedDomain}|filter(v => v and v != 'active')) }}"{% if role == role_value %} selected{% endif %}>{{ role_label(role_value) }}</option>
                         {% endfor %}
-                    </select>
+                    </twig:Select>
                 </div>
 
                 <div>
-                    <label for="mailcrypt-filter" class="block text-xs font-medium text-muted-foreground mb-0.5">{{ 'admin.user.filter.mailcrypt'|trans }}</label>
-                    <select id="mailcrypt-filter"
-                            data-controller="navigate"
-                            data-action="change->navigate#go"
-                            class="h-9 px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring">
+                    <twig:Label for="mailcrypt-filter" class="mb-0.5 block text-xs text-muted-foreground">{{ 'admin.user.filter.mailcrypt'|trans }}</twig:Label>
+                    <twig:Select id="mailcrypt-filter" data-controller="navigate" data-action="change->navigate#go">
                         <option value="{{ path('admin_user_index', {search: search, deleted: deleted, role: role, twofactor: twofactor, domain: selectedDomain}|filter(v => v and v != 'active')) }}"{% if mailCrypt == '' %} selected{% endif %}>{{ 'admin.user.filter.all'|trans }}</option>
                         <option value="{{ path('admin_user_index', {search: search, deleted: deleted, role: role, mailCrypt: 'enabled', twofactor: twofactor, domain: selectedDomain}|filter(v => v and v != 'active')) }}"{% if mailCrypt == 'enabled' %} selected{% endif %}>{{ 'admin.user.filter.enabled'|trans }}</option>
                         <option value="{{ path('admin_user_index', {search: search, deleted: deleted, role: role, mailCrypt: 'disabled', twofactor: twofactor, domain: selectedDomain}|filter(v => v and v != 'active')) }}"{% if mailCrypt == 'disabled' %} selected{% endif %}>{{ 'admin.user.filter.disabled'|trans }}</option>
-                    </select>
+                    </twig:Select>
                 </div>
 
                 <div>
-                    <label for="twofactor-filter" class="block text-xs font-medium text-muted-foreground mb-0.5">{{ 'admin.user.filter.twofactor'|trans }}</label>
-                    <select id="twofactor-filter"
-                            data-controller="navigate"
-                            data-action="change->navigate#go"
-                            class="h-9 px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring">
+                    <twig:Label for="twofactor-filter" class="mb-0.5 block text-xs text-muted-foreground">{{ 'admin.user.filter.twofactor'|trans }}</twig:Label>
+                    <twig:Select id="twofactor-filter" data-controller="navigate" data-action="change->navigate#go">
                         <option value="{{ path('admin_user_index', {search: search, deleted: deleted, role: role, mailCrypt: mailCrypt, domain: selectedDomain}|filter(v => v and v != 'active')) }}"{% if twofactor == '' %} selected{% endif %}>{{ 'admin.user.filter.all'|trans }}</option>
                         <option value="{{ path('admin_user_index', {search: search, deleted: deleted, role: role, mailCrypt: mailCrypt, twofactor: 'enabled', domain: selectedDomain}|filter(v => v and v != 'active')) }}"{% if twofactor == 'enabled' %} selected{% endif %}>{{ 'admin.user.filter.enabled'|trans }}</option>
                         <option value="{{ path('admin_user_index', {search: search, deleted: deleted, role: role, mailCrypt: mailCrypt, twofactor: 'disabled', domain: selectedDomain}|filter(v => v and v != 'active')) }}"{% if twofactor == 'disabled' %} selected{% endif %}>{{ 'admin.user.filter.disabled'|trans }}</option>
-                    </select>
+                    </twig:Select>
                 </div>
             </div>
 

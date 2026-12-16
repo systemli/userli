@@ -8,7 +8,7 @@
 #}
 {% if is_granted('ROLE_ADMIN') %}
     <div>
-        <label class="block text-xs font-medium text-muted-foreground mb-0.5">{{ 'admin.filter.domain'|trans }}</label>
+        <twig:Label class="mb-0.5 block text-xs text-muted-foreground">{{ 'admin.filter.domain'|trans }}</twig:Label>
         <div class="min-w-[200px]"
              data-controller="ajax-autocomplete"
              data-ajax-autocomplete-url-value="{{ path('admin_domain_search') }}"
