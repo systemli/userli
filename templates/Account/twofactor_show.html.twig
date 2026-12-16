@@ -24,11 +24,11 @@
                             <h2 class="text-xl font-semibold text-foreground mb-4">
                                 {{ "account.twofactor.unset"|trans }}
                             </h2>
-                            <div class="bg-warning-subtle border border-warning-subtle-border rounded-lg p-4 mb-6">
-                                <p class="text-sm text-warning-subtle-foreground">
+                            <twig:Alert variant="warning" class="mb-6">
+                                <p>
                                     {{ "account.twofactor.unset-extra"|trans }}
                                 </p>
-                            </div>
+                            </twig:Alert>
                         </div>
 
                         {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
@@ -64,11 +64,11 @@
                             <h2 class="text-xl font-semibold text-foreground mb-4">
                                 {{ "account.twofactor.set"|trans }}
                             </h2>
-                            <div class="bg-success-subtle border border-success-subtle-border rounded-lg p-4 mb-6">
-                                <p class="text-sm text-success-subtle-foreground">
+                            <twig:Alert variant="success" class="mb-6">
+                                <p>
                                     {{ "account.twofactor.enabled-desc"|trans }}
                                 </p>
-                            </div>
+                            </twig:Alert>
                         </div>
 
                         {{ form_start(disableForm, {'attr': {'class': 'space-y-6'}}) }}

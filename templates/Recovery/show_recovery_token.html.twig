@@ -39,15 +39,10 @@
     </div>
 </div>
 
-<div class="mb-6 bg-warning-subtle border border-warning-subtle-border rounded-lg p-4" role="note">
-    <div class="flex">
-        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-warning-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-        <div class="text-sm text-warning-subtle-foreground">
-            <p class="font-medium mb-2">{{ "recovery-token.displayed-once"|trans }}</p>
-            <p>{{ "recovery-token.store-hint"|trans }}</p>
-        </div>
-    </div>
-</div>
+<twig:Alert variant="warning" icon="heroicons:exclamation-triangle" class="mb-6" role="note">
+    <p class="font-medium mb-2">{{ "recovery-token.displayed-once"|trans }}</p>
+    <p>{{ "recovery-token.store-hint"|trans }}</p>
+</twig:Alert>
 
 {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
 {{ form_errors(form) }}

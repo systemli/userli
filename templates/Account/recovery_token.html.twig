@@ -28,24 +28,14 @@
                         {% else %}
                             <!-- Generate token form -->
                             {% if user.recoverySecretBox %}
-                                <div class="bg-warning-subtle border border-warning-subtle-border rounded-lg p-4 mb-6">
-                                    <div class="flex">
-                                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-warning-icon mt-0.5 mr-3'}) }}
-                                        <div class="text-sm text-warning-subtle-foreground">
-                                            <p>{{ "recovery-token.set"|trans }}</p>
-                                            <p class="mt-1">{{ 'recovery-token.set-extra'|trans }}</p>
-                                        </div>
-                                    </div>
-                                </div>
+                                <twig:Alert variant="warning" icon="heroicons:exclamation-triangle" class="mb-6">
+                                    <p>{{ "recovery-token.set"|trans }}</p>
+                                    <p class="mt-1">{{ 'recovery-token.set-extra'|trans }}</p>
+                                </twig:Alert>
                             {% else %}
-                                <div class="bg-destructive-subtle border border-destructive-subtle-border rounded-lg p-4 mb-6">
-                                    <div class="flex">
-                                        {{ ux_icon('heroicons:x-circle', {'class': 'w-5 h-5 text-destructive-icon mt-0.5 mr-3'}) }}
-                                        <div class="text-sm text-destructive-subtle-foreground">
-                                            {{ "recovery-token.unset"|trans }}
-                                        </div>
-                                    </div>
-                                </div>
+                                <twig:Alert variant="destructive" icon="heroicons:x-circle" class="mb-6">
+                                    {{ "recovery-token.unset"|trans }}
+                                </twig:Alert>
                             {% endif %}
 
                             {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}

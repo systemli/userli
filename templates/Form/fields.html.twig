@@ -17,16 +17,11 @@
 
 {% block form_errors %}
     {% if errors|length > 0 %}
-        <div id="{{ id }}_errors" class="bg-destructive-subtle border border-destructive-subtle-border rounded-lg p-4 mt-2 mb-4" role="alert">
-            <div class="flex">
-                {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-destructive-icon mt-0.5 mr-3 flex-shrink-0', 'aria-hidden': 'true'}) }}
-                <div class="text-sm text-destructive-subtle-foreground">
-                    {% for error in errors %}
-                        <p{% if not loop.last %} class="mb-1"{% endif %}>{{ error.message }}</p>
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
+        <twig:Alert variant="destructive" icon="heroicons:x-circle-20-solid" class="mt-2 mb-4" id="{{ id }}_errors" role="alert">
+            {% for error in errors %}
+                <p{% if not loop.last %} class="mb-1"{% endif %}>{{ error.message }}</p>
+            {% endfor %}
+        </twig:Alert>
     {% endif %}
 {% endblock form_errors %}
 
