@@ -34,50 +34,29 @@
     </div>
 {% else %}
     {# Modern language switcher for main navigation #}
-    <div class="relative inline-block text-left" data-controller="dropdown">
-        <div>
-            <button
-                type="button"
-                class="navbar-action inline-flex items-center justify-center px-2 lg:px-3 py-2 text-sm font-medium text-navbar-foreground hover:text-navbar-muted-foreground focus:outline-none focus:ring-2 focus:ring-navbar-ring rounded-2xl transition-all duration-300 hover:bg-navbar-accent hover:scale-105"
-                data-dropdown-target="button"
-                data-action="dropdown#toggle"
-                aria-expanded="false"
-                aria-haspopup="true"
-                title="{{ 'navbar.language'|trans }}"
-            >
-                {{ ux_icon('heroicons:language', {class: 'w-4 h-4 lg:mr-1 xl:mr-2'}) }}
-                <span class="sr-only">{{ 'navbar.language'|trans }}:</span>
-                <span class="hidden lg:inline xl:inline">{{ app.request.locale|upper }}</span>
-                {{ ux_icon('heroicons:chevron-down', {class: 'w-3 h-3 lg:ml-1 transition-transform duration-200 data-[state=open]:rotate-180', 'data-dropdown-target': 'arrow'}) }}
-            </button>
-        </div>
+    <twig:DropdownMenu class="inline-block text-left" menu_class="w-48" :trigger_title="'navbar.language'|trans" trigger_class="navbar-action inline-flex items-center justify-center px-2 lg:px-3 py-2 text-sm font-medium text-navbar-foreground hover:text-navbar-muted-foreground focus:outline-none focus:ring-2 focus:ring-navbar-ring rounded-2xl transition-all duration-300 hover:bg-navbar-accent hover:scale-105">
+        <twig:block name="trigger">
+            {{ ux_icon('heroicons:language', {class: 'w-4 h-4 lg:mr-1 xl:mr-2'}) }}
+            <span class="sr-only">{{ 'navbar.language'|trans }}:</span>
+            <span class="hidden lg:inline xl:inline">{{ app.request.locale|upper }}</span>
+            {{ ux_icon('heroicons:chevron-down', {class: 'w-3 h-3 lg:ml-1 transition-transform duration-200 data-[state=open]:rotate-180', 'data-dropdown-target': 'arrow'}) }}
+        </twig:block>
 
-        {# Dropdown menu #}
-        <div
-            data-dropdown-target="menu"
-            class="absolute right-0 z-50 mt-3 w-48 origin-top-right bg-card rounded-3xl shadow-2xl ring-1 ring-popover-ring divide-y divide-muted focus:outline-none transition-all duration-300 data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=closed]:opacity-0 data-[state=closed]:scale-95 data-[state=closed]:pointer-events-none" data-state="closed"
-            role="menu"
-            aria-orientation="vertical"
-        >
-            <div class="py-2" role="none">
-                {% for locale in locales %}
-                    <a
-                        href="{{ path(route, params|merge({ _locale: locale })) }}"
-                        class="group flex items-center px-4 py-3 text-sm transition-all duration-300 rounded-2xl mx-2 {{ locale == app.request.locale ? 'bg-muted text-foreground font-medium' : 'text-label hover:bg-subtle hover:text-foreground' }}"
-                        role="menuitem"
-                    >
-                        <span class="flex-shrink-0 w-6 h-6 mr-3 rounded-full {{ locale == app.request.locale ? 'bg-brand-soft text-brand' : 'bg-neutral-soft text-description group-hover:bg-input' }} flex items-center justify-center text-xs font-medium transition-colors duration-300">
-                            {{ locale|upper }}
-                        </span>
-                        {{ locale_names[locale] ?? locale|upper }}
-                        {% if locale == app.request.locale %}
-                            {{ ux_icon('heroicons:check', {class: 'w-4 h-4 ml-auto text-brand'}) }}
-                        {% endif %}
-                    </a>
-                {% endfor %}
-            </div>
+        <div class="py-2" role="none">
+            {% for locale in locales %}
+                {% set current = locale == app.request.locale %}
+                <twig:DropdownMenu:Item href="{{ path(route, params|merge({ _locale: locale })) }}" :active="current" class="mx-2 px-4">
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full {{ current ? 'bg-brand-soft text-brand' : 'bg-neutral-soft text-description group-hover:bg-input' }} flex items-center justify-center text-xs font-medium transition-colors duration-300">
+                        {{ locale|upper }}
+                    </span>
+                    {{ locale_names[locale] ?? locale|upper }}
+                    {% if current %}
+                        {{ ux_icon('heroicons:check', {class: 'w-4 h-4 ml-auto text-brand'}) }}
+                    {% endif %}
+                </twig:DropdownMenu:Item>
+            {% endfor %}
         </div>
-    </div>
+    </twig:DropdownMenu>
 {% endif %}
 {# Fallback for browsers without JavaScript - only in main navigation mode #}
 {% if not (dropdown_style is defined and dropdown_style) %}
