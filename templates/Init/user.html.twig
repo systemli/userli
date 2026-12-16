@@ -26,13 +26,8 @@
 
                         <div class="space-y-4">
                             <div>
-                                <label for="init_user_account" class="block text-sm font-medium text-label mb-2">{{ "init_user.account"|trans }}</label>
-                                <input type="email"
-                                       id="init_user_account"
-                                       value="{{ admin_email }}"
-                                       autocomplete="username"
-                                       readonly
-                                       class="w-full px-4 py-3 border border-input rounded-lg bg-background text-foreground font-mono cursor-default focus:ring-2 focus:ring-ring" />
+                                <twig:Label for="init_user_account" class="block mb-2 leading-5 text-label">{{ "init_user.account"|trans }}</twig:Label>
+                                <twig:Input type="email" size="lg" id="init_user_account" value="{{ admin_email }}" autocomplete="username" readonly class="bg-background font-mono cursor-default" />
                                 <p class="mt-2 text-sm text-muted-foreground">{{ "init_user.account-help"|trans }}</p>
                             </div>
                             <div>
