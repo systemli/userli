@@ -6,15 +6,7 @@
          data-controller="modal">
         <div class="p-6 sm:p-8 space-y-8">
             <div class="flex items-start justify-between">
-                <div class="flex items-center">
-                    <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
-                        {{ ux_icon('heroicons:paper-airplane', {class: 'w-6 h-6 text-brand'}) }}
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-foreground">{{ 'admin.webhook.delivery.heading'|trans({'%id%': delivery.id}) }}</h3>
-                        <p class="text-sm text-caption mt-1">{{ 'admin.webhook.delivery.subtitle'|trans({'%endpoint%': endpoint.url}) }}</p>
-                    </div>
-                </div>
+                <twig:SectionHeader as="h3" icon="heroicons:paper-airplane" title="{{ 'admin.webhook.delivery.heading'|trans({'%id%': delivery.id}) }}" description="{{ 'admin.webhook.delivery.subtitle'|trans({'%endpoint%': endpoint.url}) }}" />
             </div>
 
             <div class="flex items-center gap-2 pt-2">

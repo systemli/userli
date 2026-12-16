@@ -11,11 +11,7 @@
 {% block admin_content %}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:megaphone',
-                heading_key: 'admin.announcement.create.heading',
-                description_key: 'admin.announcement.create.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:megaphone" title="{{ 'admin.announcement.create.heading'|trans }}" description="{{ 'admin.announcement.create.description'|trans }}" />
 
             {{ form_start(form) }}
             {{ form_errors(form) }}

@@ -7,11 +7,7 @@
     <div class="bg-card rounded-xl border border-border shadow-sm"
          data-controller="modal">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:key',
-                heading_key: 'admin.api.table.title',
-                description_key: 'admin.api.table.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:key" title="{{ 'admin.api.table.title'|trans }}" description="{{ 'admin.api.table.description'|trans }}" />
 
             {% if newToken is defined and newToken is not null %}
                 <div class="bg-success-subtle border border-success-subtle-border rounded-lg p-4 mb-6">
@@ -45,11 +41,7 @@
             </div>
 
             {% if tokens is empty %}
-                {% include 'Admin/_empty_state.html.twig' with {
-                    icon: 'heroicons:key',
-                    title_key: 'admin.api.table.empty-title',
-                    description_key: 'admin.api.table.empty-description',
-                } %}
+                <twig:EmptyState icon="heroicons:key" title="{{ 'admin.api.table.empty-title'|trans }}" description="{{ 'admin.api.table.empty-description'|trans }}" />
             {% else %}
                 {% embed 'Admin/_table.html.twig' with {
                     headers: [

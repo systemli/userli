@@ -4,11 +4,7 @@
 {% block admin_content %}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:megaphone',
-                heading_key: 'admin.announcement.heading',
-                description_key: 'admin.announcement.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:megaphone" title="{{ 'admin.announcement.heading'|trans }}" description="{{ 'admin.announcement.description'|trans }}" />
 
             <div class="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
                 <a href="{{ path('admin_announcement_create') }}"
@@ -24,11 +20,7 @@
             </div>
 
             {% if pagination.items is empty %}
-                {% include 'Admin/_empty_state.html.twig' with {
-                    icon: 'heroicons:megaphone',
-                    title_key: 'admin.announcement.table.empty-title',
-                    description_key: 'admin.announcement.table.empty-description',
-                } %}
+                <twig:EmptyState icon="heroicons:megaphone" title="{{ 'admin.announcement.table.empty-title'|trans }}" description="{{ 'admin.announcement.table.empty-description'|trans }}" />
             {% else %}
                 {% embed 'Admin/_table.html.twig' with {
                     headers: [

@@ -6,11 +6,7 @@
 {% block admin_content %}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:plus',
-                heading_key: heading_key,
-                description_key: description_key,
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:plus" title="{{ heading_key|trans }}" description="{{ description_key|trans }}" />
 
             {{ form_start(form) }}
             {{ form_errors(form) }}

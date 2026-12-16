@@ -5,11 +5,7 @@
     <div class="bg-card rounded-xl border border-border shadow-sm"
          data-controller="modal">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:ticket',
-                heading_key: 'admin.voucher.heading',
-                description_key: 'admin.voucher.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:ticket" title="{{ 'admin.voucher.heading'|trans }}" description="{{ 'admin.voucher.description'|trans }}" />
 
             {% if invitationDisabled %}
                 <div class="mb-6 rounded-lg border border-warning-subtle-border bg-warning-subtle p-4">
@@ -63,11 +59,7 @@
             </div>
 
             {% if pagination.items is empty %}
-                {% include 'Admin/_empty_state.html.twig' with {
-                    icon: 'heroicons:ticket',
-                    title_key: 'admin.voucher.table.empty-title',
-                    description_key: 'admin.voucher.table.empty-description',
-                } %}
+                <twig:EmptyState icon="heroicons:ticket" title="{{ 'admin.voucher.table.empty-title'|trans }}" description="{{ 'admin.voucher.table.empty-description'|trans }}" />
             {% else %}
                 {% embed 'Admin/_table.html.twig' with {
                     headers: [

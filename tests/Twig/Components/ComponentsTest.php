@@ -182,7 +182,7 @@ class ComponentsTest extends KernelTestCase
     {
         $section = (string) $this->renderTwigComponent('SectionHeader', ['title' => 'S', 'icon' => 'heroicons:key', 'as' => 'h3']);
         self::assertStringContainsString('<h3', $section);
-        self::assertStringContainsString('bg-muted', $section);
+        self::assertStringContainsString('bg-brand-soft', $section);
 
         $empty = (string) $this->renderTwigComponent('EmptyState', ['title' => 'Nothing', 'icon' => 'heroicons:key']);
         self::assertStringContainsString('Nothing', $empty);

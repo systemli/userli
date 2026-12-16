@@ -5,11 +5,7 @@
     <div class="bg-card rounded-xl border border-border shadow-sm"
          data-controller="modal">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:cursor-arrow-rays',
-                heading_key: 'admin.webhook.table.title',
-                description_key: 'admin.webhook.table.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:cursor-arrow-rays" title="{{ 'admin.webhook.table.title'|trans }}" description="{{ 'admin.webhook.table.description'|trans }}" />
 
             <div class="mb-6">
                 <a href="{{ path('admin_webhook_endpoint_create') }}"
@@ -20,11 +16,7 @@
             </div>
 
             {% if endpoints is empty %}
-                {% include 'Admin/_empty_state.html.twig' with {
-                    icon: 'heroicons:cursor-arrow-rays',
-                    title_key: 'admin.webhook.table.empty-title',
-                    description_key: 'admin.webhook.table.empty-description',
-                } %}
+                <twig:EmptyState icon="heroicons:cursor-arrow-rays" title="{{ 'admin.webhook.table.empty-title'|trans }}" description="{{ 'admin.webhook.table.empty-description'|trans }}" />
             {% else %}
                 {% embed 'Admin/_table.html.twig' with {
                     headers: [

@@ -5,11 +5,7 @@
     <div class="bg-card rounded-xl border border-border shadow-sm"
          data-controller="modal">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:users',
-                heading_key: 'admin.user.heading',
-                description_key: 'admin.user.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:users" title="{{ 'admin.user.heading'|trans }}" description="{{ 'admin.user.description'|trans }}" />
 
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2">
@@ -86,11 +82,7 @@
             </div>
 
             {% if pagination.items is empty %}
-                {% include 'Admin/_empty_state.html.twig' with {
-                    icon: 'heroicons:users',
-                    title_key: 'admin.user.table.empty-title',
-                    description_key: 'admin.user.table.empty-description',
-                } %}
+                <twig:EmptyState icon="heroicons:users" title="{{ 'admin.user.table.empty-title'|trans }}" description="{{ 'admin.user.table.empty-description'|trans }}" />
             {% else %}
                 {% embed 'Admin/_table.html.twig' with {
                     headers: [
