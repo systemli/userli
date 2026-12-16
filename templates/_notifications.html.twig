@@ -8,9 +8,7 @@
                     {{ 'notifications.password_compromised.message'|trans }}
                 </p>
                 <div class="sm:inline-flex sm:items-center">
-                    <a href="{{ path('account_password') }}"
-                       class="inline-flex w-full sm:w-auto justify-center items-center px-3 py-1.5 rounded-md bg-destructive-solid text-destructive-solid-foreground text-xs font-medium hover:bg-destructive-solid-hover outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card transition-colors"
-                    >{{ 'notifications.password_compromised.button'|trans }}</a>
+                    <twig:Button variant="destructive" size="sm" href="{{ path('account_password') }}" class="w-full sm:w-auto rounded-md text-xs">{{ 'notifications.password_compromised.button'|trans }}</twig:Button>
                 </div>
             </div>
         </div>
@@ -27,14 +25,12 @@
                     {{ 'notifications.recovery_in_progress.message'|trans({'%time%': recovery_start_time|format_datetime('medium', 'short')}) }}
                 </p>
                 <div class="flex flex-col sm:flex-row gap-2">
-                    <a href="{{ path('account_recovery_token') }}"
-                       class="inline-flex justify-center items-center px-3 py-1.5 rounded-md bg-destructive-solid text-destructive-solid-foreground text-xs font-medium hover:bg-destructive-solid-hover outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card transition-colors"
-                    >{{ 'notifications.recovery_in_progress.button'|trans }}</a>
+                    <twig:Button variant="destructive" size="sm" href="{{ path('account_recovery_token') }}" class="rounded-md text-xs">{{ 'notifications.recovery_in_progress.button'|trans }}</twig:Button>
                     <form method="post" action="{{ path('account_recovery_cancel') }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('account_recovery_cancel') }}">
-                        <button type="submit"
-                                class="inline-flex w-full sm:w-auto justify-center items-center px-3 py-1.5 cursor-pointer rounded-md border border-destructive-subtle-border bg-card text-destructive-description text-xs font-medium hover:bg-destructive-subtle outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card transition-colors"
-                        >{{ 'notifications.recovery_in_progress.cancel'|trans }}</button>
+                        <twig:Button variant="outline" size="sm" type="submit" class="w-full sm:w-auto rounded-md border-destructive-subtle-border bg-card text-xs text-destructive-description hover:bg-destructive-subtle">
+                            {{- 'notifications.recovery_in_progress.cancel'|trans -}}
+                        </twig:Button>
                     </form>
                 </div>
             </div>

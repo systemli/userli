@@ -44,11 +44,10 @@
             </div>
 
             <div class="mt-8 text-right">
-                <a href="{{ path('account') }}"
-                   class="inline-flex items-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200">
+                <twig:Button size="lg" href="{{ path('account') }}">
                     {{ "welcome.next-button"|trans }}
-                    {{ ux_icon('heroicons:arrow-right', {'class': 'w-5 h-5 ml-2'}) }}
-                </a>
+                    {{ ux_icon('heroicons:arrow-right', {'class': 'w-5 h-5'}) }}
+                </twig:Button>
             </div>
         </div>
     </div>

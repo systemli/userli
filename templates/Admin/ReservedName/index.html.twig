@@ -11,16 +11,14 @@
                         {{ ux_icon('heroicons:plus', {class: 'size-4'}) }}
                         {{ 'admin.reserved-name.create.button'|trans }}
                     </twig:Button>
-                    <a href="{{ path('admin_reserved_name_import') }}"
-                       class="inline-flex items-center px-4 py-2 text-label bg-input-background border border-input font-medium rounded-lg hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
-                        {{ ux_icon('heroicons:arrow-up-tray', {class: 'w-4 h-4 mr-2'}) }}
+                    <twig:Button variant="outline" href="{{ path('admin_reserved_name_import') }}">
+                        {{ ux_icon('heroicons:arrow-up-tray', {class: 'w-4 h-4'}) }}
                         {{ 'admin.reserved-name.import.button'|trans }}
-                    </a>
-                    <a href="{{ path('admin_reserved_name_export') }}"
-                       class="inline-flex items-center px-4 py-2 text-label bg-input-background border border-input font-medium rounded-lg hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors">
-                        {{ ux_icon('heroicons:arrow-down-tray', {class: 'w-4 h-4 mr-2'}) }}
+                    </twig:Button>
+                    <twig:Button variant="outline" href="{{ path('admin_reserved_name_export') }}">
+                        {{ ux_icon('heroicons:arrow-down-tray', {class: 'w-4 h-4'}) }}
                         {{ 'admin.reserved-name.export.button'|trans }}
-                    </a>
+                    </twig:Button>
                 </div>
 
                 {% include 'Admin/_search_form.html.twig' with {

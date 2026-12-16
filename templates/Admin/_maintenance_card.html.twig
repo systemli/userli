@@ -13,9 +13,9 @@
     </div>
     <form method="post" action="{{ path('admin_maintenance_run', {task: task}) }}">
         <input type="hidden" name="_token" value="{{ csrf_token(csrf_token_id) }}">
-        <button type="submit" title="{{ button_key|trans }}" class="inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium bg-primary text-primary-foreground hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-card focus:ring-ring transition">
-            {{ ux_icon('heroicons:play', {class: 'w-4 h-4 mr-1.5'}) }}
+        <twig:Button size="sm" type="submit" title="{{ button_key|trans }}" class="gap-1.5">
+            {{ ux_icon('heroicons:play', {class: 'w-4 h-4'}) }}
             {{ button_key|trans }}
-        </button>
+        </twig:Button>
     </form>
 </div>

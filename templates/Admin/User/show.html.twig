@@ -67,16 +67,14 @@
                           data-modal-title-param="{{ 'delete.confirm-title'|trans|e('html_attr') }}"
                           data-modal-message-param="{{ 'admin.user.delete.confirm'|trans({'%email%': user.email})|e('html_attr') }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('delete_user_' ~ user.id) }}">
-                        <button type="submit"
-                                class="inline-flex items-center px-3 py-1.5 text-sm text-destructive-description bg-input-background border border-input rounded-lg hover:bg-destructive-subtle">
-                            {{ ux_icon('heroicons:trash', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.actions.delete'|trans }}
-                        </button>
+                        <twig:Button variant="outline" size="sm" type="submit" class="text-destructive-description hover:bg-destructive-subtle">
+                            {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }} {{ 'admin.user.actions.delete'|trans }}
+                        </twig:Button>
                     </form>
                 {% elseif user.deleted and is_granted('edit', user) %}
-                    <a href="{{ path('admin_user_restore', {id: user.id}) }}"
-                       class="inline-flex items-center px-3 py-1.5 text-sm text-success-description bg-input-background border border-input rounded-lg hover:bg-success-subtle">
-                        {{ ux_icon('heroicons:arrow-path', {class: 'w-4 h-4 mr-1'}) }} {{ 'admin.user.actions.restore'|trans }}
-                    </a>
+                    <twig:Button variant="outline" size="sm" href="{{ path('admin_user_restore', {id: user.id}) }}" class="text-success-description hover:bg-success-subtle">
+                        {{ ux_icon('heroicons:arrow-path', {class: 'w-4 h-4'}) }} {{ 'admin.user.actions.restore'|trans }}
+                    </twig:Button>
                 {% endif %}
             </div>
 
