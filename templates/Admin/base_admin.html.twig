@@ -2,6 +2,8 @@
 {# Parameters: current_section (string) - set via {% set %} in child templates before {% extends %} #}
 {% extends 'base_page.html.twig' %}
 
+{% set page_width = 'full' %}
+
 {% block page_title %}{{ 'admin.page_title'|trans }}{% endblock %}
 {% block page_subtitle %}{{ 'admin.page_subtitle'|trans }}{% endblock %}
 

@@ -1,5 +1,7 @@
 {% extends 'base_page.html.twig' %}
 
+{% set page_width = 'medium' %}
+
 {% block title %}{{ setting('app_name') }} - {{ "start.openpgp-settings"|trans }}{% endblock %}
 
 {% block page_title %}{{ "start.openpgp-settings"|trans }}{% endblock %}
@@ -7,7 +9,7 @@
 {% block page_subtitle %}{{ "openpgp.manage-subtitle"|trans }}{% endblock %}
 
 {% block page_content %}
-    <div class="max-w-3xl mx-auto" data-controller="modal delete-modal">
+    <div data-controller="modal delete-modal">
         {# Brief information explanation #}
         <div class="mb-8 text-center">
             <p class="text-lg text-description leading-relaxed max-w-3xl mx-auto">

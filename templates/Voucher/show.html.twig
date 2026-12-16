@@ -1,5 +1,7 @@
 {% extends 'base_page.html.twig' %}
 
+{% set page_width = 'medium' %}
+
 {% block title %}{{ setting('app_name') }} - {{ "start.vouchers"|trans }}{% endblock %}
 
 {% block page_title %}{{ "start.vouchers"|trans }}{% endblock %}
@@ -7,7 +9,7 @@
 {% block page_subtitle %}{{ "index.voucher-subtitle"|trans }}{% endblock %}
 
 {% block page_content %}
-    <div class="max-w-4xl mx-auto">
+    <div>
         {# Brief motivational explanation #}
         {% if user.domain.invitationSettings.limit > 0 %}
             <div class="mb-8 text-center">

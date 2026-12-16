@@ -1,12 +1,14 @@
 {% extends 'base_page.html.twig' %}
 
+{% set page_width = 'medium' %}
+
 {% block title %}{{ setting('app_name') }} - {{ "spam.title"|trans }}{% endblock %}
 
 {% block page_title %}{{ "spam.title"|trans }}{% endblock %}
 
 {% block page_content %}
     {% set support_address = setting('support_address') %}
-    <div class="max-w-2xl mx-auto bg-card rounded-2xl border border-border shadow-sm p-6 sm:p-10">
+    <div class="bg-card rounded-2xl border border-border shadow-sm p-6 sm:p-10">
         <div class="text-center">
             <div class="w-16 h-16 mx-auto mb-6 p-4 bg-warning-soft rounded-2xl">
                 {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-full h-full text-warning-icon'}) }}

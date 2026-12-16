@@ -1,11 +1,13 @@
 {% extends 'base_page.html.twig' %}
 
+{% set page_width = 'medium' %}
+
 {% block page_title %}{{ "closed.headline"|trans }}{% endblock %}
 
 {% block page_subtitle %}{{ "closed.lead"|trans }}{% endblock %}
 
 {% block page_content %}
-    <div class="max-w-3xl mx-auto">
+    <div>
         <div class="prose prose-blue dark:prose-invert max-w-none">
             {{ "closed.text"|trans|safe_html }}
         </div>
