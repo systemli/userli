@@ -4,8 +4,7 @@
 {% block title %}{{ setting('app_name') }} - {{ 'admin.maintenance.title'|trans }}{% endblock %}
 
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:building-library" title="{{ 'admin.maintenance.title'|trans }}" description="{{ 'admin.maintenance.description'|trans }}" />
 
             <div class="grid gap-4 sm:grid-cols-2">
@@ -54,6 +53,5 @@
                     csrf_token_id: 'maintenance_remove_unredeemed_vouchers',
                 } %}
             </div>
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}

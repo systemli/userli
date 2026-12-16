@@ -8,8 +8,7 @@
 {% endblock %}
 
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <div class="flex items-center mb-6">
                 <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
                     {{ ux_icon('heroicons:user-plus', {class: 'w-6 h-6 text-brand'}) }}
@@ -81,6 +80,5 @@
                 </div>
             </div>
             {{ form_end(form) }}
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}

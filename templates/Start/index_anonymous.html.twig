@@ -10,7 +10,7 @@
     <div class="max-w-5xl mx-auto">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {# Registration section #}
-                    <div class="bg-card rounded-xl border border-border shadow-sm p-6 sm:p-8">
+                    <twig:Card>
                         <div class="flex items-center mb-6">
                             <div class="w-10 h-10 bg-brand-soft rounded-full flex items-center justify-center mr-4">
                                 {{ ux_icon('heroicons:user-plus', {'class': 'w-5 h-5 text-brand'}) }}
@@ -25,10 +25,10 @@
                                 {{ form_widget(voucher_form.submit) }}
                             </div>
                         {{ form_end(voucher_form) }}
-                    </div>
+                    </twig:Card>
 
                     {# Login form section #}
-                    <div class="bg-card rounded-xl border border-border shadow-sm p-6 sm:p-8">
+                    <twig:Card>
                         <div class="flex items-center mb-6">
                             <div class="w-10 h-10 bg-brand-soft rounded-full flex items-center justify-center mr-4">
                                 {{ ux_icon('heroicons:arrow-left-end-on-rectangle', {'class': 'w-5 h-5 text-brand'}) }}
@@ -52,7 +52,7 @@
                                 {{ form_widget(login_form.submit) }}
                             </div>
                         {{ form_end(login_form) }}
-                    </div>
+                    </twig:Card>
                 </div>
     </div>
 {% endblock %}

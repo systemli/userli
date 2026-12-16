@@ -9,8 +9,7 @@
 {% set button_primary = 'inline-flex items-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors' %}
 
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:megaphone" title="{{ 'admin.announcement.create.heading'|trans }}" description="{{ 'admin.announcement.create.description'|trans }}" />
 
             {{ form_start(form) }}
@@ -94,6 +93,5 @@
                 </div>
             </div>
             {{ form_end(form) }}
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}

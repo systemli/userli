@@ -11,7 +11,7 @@
     warning: 'mt-0.5 size-4 shrink-0 text-warning',
     info: 'mt-0.5 size-4 shrink-0 text-muted-foreground',
 } %}
-<twig:Card class="{{ attributes.render('class') }}">
+<twig:Card class="{{ ('flex flex-col gap-6 ' ~ attributes.render('class'))|trim }}">
     <twig:Card:Header>
         <twig:Card:Title as="h2">{{ title ?? 'info.title'|trans }}</twig:Card:Title>
     </twig:Card:Header>

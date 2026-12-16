@@ -3,8 +3,7 @@
 {% form_theme form 'Form/fields.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ domain.name }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-card rounded-xl border border-border shadow-sm">
-        <div class="p-6 sm:p-8">
+    <twig:Card>
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:pencil-square" title="{{ 'admin.domain.edit.heading'|trans }}" description="{{ 'admin.domain.edit.description'|trans }}" />
 
             <div class="mb-6">
@@ -96,6 +95,5 @@
                 </div>
             </div>
             {{ form_end(form) }}
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}
