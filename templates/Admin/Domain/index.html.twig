@@ -45,31 +45,13 @@
                                 </td>
                                 <td class="px-4 py-3 text-right">
                                     <div class="inline-flex items-center gap-1">
-                                        <a href="{{ path('admin_domain_show', {id: domain.id}) }}"
-                                           title="{{ 'admin.domain.actions.show'|trans }}"
-                                           data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
-                                            {{ ux_icon('heroicons:eye', {class: 'w-4 h-4'}) }}
-                                            <span class="sr-only">{{ 'admin.domain.actions.show'|trans }}</span>
-                                        </a>
-                                        <a href="{{ path('admin_domain_edit', {id: domain.id}) }}"
-                                           title="{{ 'admin.domain.actions.edit'|trans }}"
-                                           data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
-                                            {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4'}) }}
-                                            <span class="sr-only">{{ 'admin.domain.actions.edit'|trans }}</span>
-                                        </a>
-                                        <button type="button"
-                                                data-action="modal#open"
-                                                data-modal-action-param="{{ path('admin_domain_delete_post', {id: domain.id}) }}"
-                                                data-modal-message-param="{{ 'delete.domain.lead_specific'|trans({'%name%': domain.name}) }}"
-                                                title="{{ 'admin.domain.actions.delete'|trans }}"
-                                                aria-label="{{ 'admin.domain.actions.delete'|trans }} {{ domain.name }}"
-                                                data-controller="tooltip"
-                                                class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
-                                            {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
-                                            <span class="sr-only">{{ 'admin.domain.actions.delete'|trans }}</span>
-                                        </button>
+                                        <twig:RowAction icon="heroicons:eye" label="{{ 'admin.domain.actions.show'|trans }}" href="{{ path('admin_domain_show', {id: domain.id}) }}" />
+                                        <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.domain.actions.edit'|trans }}" href="{{ path('admin_domain_edit', {id: domain.id}) }}" />
+                                        <twig:RowAction icon="heroicons:trash" label="{{ 'admin.domain.actions.delete'|trans }}" type="button"
+                                                    data-action="modal#open"
+                                                    data-modal-action-param="{{ path('admin_domain_delete_post', {id: domain.id}) }}"
+                                                    data-modal-message-param="{{ 'delete.domain.lead_specific'|trans({'%name%': domain.name}) }}"
+                                                    aria-label="{{ 'admin.domain.actions.delete'|trans }} {{ domain.name }}" />
                                     </div>
                                 </td>
                             </tr>

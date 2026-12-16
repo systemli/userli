@@ -132,6 +132,19 @@ class ComponentsTest extends KernelTestCase
         self::assertStringContainsString('data-controller="tooltip"', $html);
     }
 
+    public function testRowAction(): void
+    {
+        $link = (string) $this->renderTwigComponent('RowAction', ['icon' => 'heroicons:pencil', 'label' => 'Edit', 'href' => '/x']);
+        self::assertStringContainsString('<a href="/x"', $link);
+        self::assertStringContainsString('title="Edit"', $link);
+        self::assertStringContainsString('<span class="sr-only">Edit</span>', $link);
+        self::assertStringContainsString('rounded-lg', $link);
+
+        $button = (string) $this->renderTwigComponent('RowAction', ['icon' => 'heroicons:trash', 'label' => 'Delete', 'grouped' => true]);
+        self::assertStringContainsString('<button type="submit"', $button);
+        self::assertStringContainsString('first:rounded-l-[7px]', $button);
+    }
+
     public static function alertVariants(): iterable
     {
         yield ['default', 'status'];
