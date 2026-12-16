@@ -6,8 +6,8 @@
          data-controller="modal">
             <div class="p-6 sm:p-8">
                 <div class="flex items-center mb-6">
-                    <div class="w-12 h-12 bg-violet-100 dark:bg-violet-900/50 rounded-xl flex items-center justify-center mr-4">
-                        {{ ux_icon('heroicons:user', {class: 'w-6 h-6 text-violet-600 dark:text-violet-400'}) }}
+                    <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
+                        {{ ux_icon('heroicons:user', {class: 'w-6 h-6 text-brand'}) }}
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
@@ -23,10 +23,10 @@
             </div>
 
             {% if recovery_token is defined and recovery_token is not null %}
-                <div class="mb-6 p-5 bg-yellow-50 dark:bg-yellow-950/50 border border-yellow-300 dark:border-yellow-700 rounded-lg">
+                <div class="mb-6 p-5 bg-warning-subtle border border-warning-subtle-border rounded-lg">
                     <div class="flex items-start">
                         <div class="w-10 h-10 bg-warning-soft rounded-xl flex items-center justify-center mr-4 shrink-0">
-                            {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-yellow-600 dark:text-yellow-400'}) }}
+                            {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon'}) }}
                         </div>
                         <div class="min-w-0 flex-1">
                             <h4 class="text-lg font-semibold text-foreground mb-1">
@@ -88,18 +88,18 @@
 
                 {# Warning banners #}
                 {% if stats.password_compromised %}
-                    <div class="mb-4 p-4 bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 rounded-lg">
+                    <div class="mb-4 p-4 bg-warning-subtle border border-warning-subtle-border rounded-lg">
                         <div class="flex items-center">
-                            {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-amber-600 dark:text-amber-400 mr-2 shrink-0'}) }}
-                            <p class="text-sm font-medium text-amber-800 dark:text-amber-200">{{ 'admin.user.show.password_compromised'|trans }}</p>
+                            {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon mr-2 shrink-0'}) }}
+                            <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.user.show.password_compromised'|trans }}</p>
                         </div>
                     </div>
                 {% endif %}
                 {% if user.passwordChangeRequired %}
-                    <div class="mb-4 p-4 bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 rounded-lg">
+                    <div class="mb-4 p-4 bg-warning-subtle border border-warning-subtle-border rounded-lg">
                         <div class="flex items-center">
-                            {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-amber-600 dark:text-amber-400 mr-2 shrink-0'}) }}
-                            <p class="text-sm font-medium text-amber-800 dark:text-amber-200">{{ 'admin.user.show.password_change_required_warning'|trans }}</p>
+                            {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon mr-2 shrink-0'}) }}
+                            <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.user.show.password_change_required_warning'|trans }}</p>
                         </div>
                     </div>
                 {% endif %}
@@ -174,7 +174,7 @@
                                 {% if role == 'ROLE_SPAM' %}
                                     {% set role_classes = 'bg-destructive-soft text-destructive-subtle-foreground' %}
                                 {% elseif role == 'ROLE_SUSPICIOUS' %}
-                                    {% set role_classes = 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200' %}
+                                    {% set role_classes = 'bg-warning-soft text-warning-subtle-foreground' %}
                                 {% else %}
                                     {% set role_classes = 'bg-neutral-soft text-label' %}
                                 {% endif %}
@@ -217,7 +217,7 @@
                     <a href="{{ path('admin_voucher_index', {search: user.email}) }}"
                        class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                         <div class="flex items-center mb-2">
-                            {{ ux_icon('heroicons:ticket', {class: 'w-5 h-5 shrink-0 text-orange-500 dark:text-orange-400 mr-2'}) }}
+                            {{ ux_icon('heroicons:ticket', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
                             <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.vouchers'|trans }}</span>
                         </div>
                         <p class="text-3xl font-bold text-foreground">{{ stats.vouchers }}</p>
@@ -228,7 +228,7 @@
                     <a href="{{ path('admin_app_password_index', {search: user.email}) }}"
                        class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                         <div class="flex items-center mb-2">
-                            {{ ux_icon('heroicons:device-phone-mobile', {class: 'w-5 h-5 shrink-0 text-purple-500 dark:text-purple-400 mr-2'}) }}
+                            {{ ux_icon('heroicons:device-phone-mobile', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
                             <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.app_passwords'|trans }}</span>
                         </div>
                         <p class="text-3xl font-bold text-foreground">{{ stats.app_passwords }}</p>
@@ -238,7 +238,7 @@
                     <a href="{{ path('admin_security_key_index', {search: user.email}) }}"
                        class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                         <div class="flex items-center mb-2">
-                            {{ ux_icon('heroicons:key', {class: 'w-5 h-5 shrink-0 text-amber-500 dark:text-amber-400 mr-2'}) }}
+                            {{ ux_icon('heroicons:key', {class: 'w-5 h-5 shrink-0 text-warning-icon mr-2'}) }}
                             <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.security_keys'|trans }}</span>
                         </div>
                         <p class="text-3xl font-bold text-foreground">{{ stats.security_keys }}</p>
@@ -248,7 +248,7 @@
                     <a href="{{ path('admin_openpgp_key_index', {search: user.email}) }}"
                        class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                         <div class="flex items-center mb-2">
-                            {{ ux_icon('heroicons:finger-print', {class: 'w-5 h-5 shrink-0 text-rose-500 dark:text-rose-400 mr-2'}) }}
+                            {{ ux_icon('heroicons:finger-print', {class: 'w-5 h-5 shrink-0 text-blue-500 dark:text-blue-400 mr-2'}) }}
                             <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.user.show.openpgp_keys'|trans }}</span>
                         </div>
                         <p class="text-3xl font-bold text-foreground">{{ stats.openpgp_keys }}</p>

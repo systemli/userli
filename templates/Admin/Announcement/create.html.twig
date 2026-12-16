@@ -13,7 +13,6 @@
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:megaphone',
-                icon_color: 'blue',
                 heading_key: 'admin.announcement.create.heading',
                 description_key: 'admin.announcement.create.description',
             } %}
@@ -66,7 +65,7 @@
                             <dd class="text-foreground">{{ preview.subject }}</dd>
                         </dl>
                         <pre class="whitespace-pre-wrap break-words font-mono text-sm text-badge-foreground bg-card border border-border rounded-lg p-4">{{ preview.body }}</pre>
-                        <p class="mt-4 text-sm text-amber-700 dark:text-amber-300">
+                        <p class="mt-4 text-sm text-warning-description">
                             {{ 'admin.announcement.preview.warning'|trans }}
                         </p>
                     </section>

@@ -5,8 +5,8 @@
     <div class="bg-card rounded-xl border border-border shadow-sm">
             <div class="p-6 sm:p-8">
                 <div class="flex items-center mb-6">
-                    <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/50 rounded-xl flex items-center justify-center mr-4">
-                        {{ ux_icon('heroicons:globe-alt', {class: 'w-6 h-6 text-indigo-600 dark:text-indigo-400'}) }}
+                    <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
+                        {{ ux_icon('heroicons:globe-alt', {class: 'w-6 h-6 text-brand'}) }}
                     </div>
                     <div>
                         <h3 class="text-xl font-semibold text-foreground">{{ domain.name }}</h3>
@@ -88,7 +88,7 @@
                     {# Admins #}
                     <div class="bg-panel rounded-xl p-5 border border-subtle-border">
                         <div class="flex items-center mb-2">
-                            {{ ux_icon('heroicons:shield-check', {class: 'w-5 h-5 text-purple-500 dark:text-purple-400 mr-2'}) }}
+                            {{ ux_icon('heroicons:shield-check', {class: 'w-5 h-5 text-blue-500 dark:text-blue-400 mr-2'}) }}
                             <span class="text-sm font-medium text-description">{{ 'admin.domain.show.admins'|trans }}</span>
                         </div>
                         <p class="text-3xl font-bold text-foreground">{{ stats.admins }}</p>
@@ -98,7 +98,7 @@
                     <a href="{{ path('admin_voucher_index', {domain: domain.id}) }}"
                        class="bg-panel rounded-xl p-5 border border-subtle-border hover:border-interactive-hover-border hover:bg-interactive-hover transition-colors group">
                         <div class="flex items-center mb-2">
-                            {{ ux_icon('heroicons:ticket', {class: 'w-5 h-5 text-orange-500 dark:text-orange-400 mr-2'}) }}
+                            {{ ux_icon('heroicons:ticket', {class: 'w-5 h-5 text-blue-500 dark:text-blue-400 mr-2'}) }}
                             <span class="text-sm font-medium text-description group-hover:text-link">{{ 'admin.domain.show.vouchers'|trans }}</span>
                         </div>
                         <p class="text-3xl font-bold text-foreground">{{ stats.vouchers }}</p>

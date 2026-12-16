@@ -1,18 +1,13 @@
-{# Parameters: icon (e.g. 'heroicons:key'), icon_color (e.g. 'blue', 'amber', 'indigo'), heading_key, description_key #}
+{# Parameters: icon (e.g. 'heroicons:key'), icon_color ('blue', 'green' or 'red', optional), heading_key, description_key #}
 
 {# Map color names to full Tailwind classes so they are detected at build time #}
 {% set color_map = {
     blue:   { bg: 'bg-brand-soft',     text: 'text-brand' },
-    indigo: { bg: 'bg-indigo-100 dark:bg-indigo-900/50', text: 'text-indigo-600 dark:text-indigo-400' },
-    purple: { bg: 'bg-purple-100 dark:bg-purple-900/50', text: 'text-purple-600 dark:text-purple-400' },
-    amber:  { bg: 'bg-amber-100 dark:bg-amber-900/50',   text: 'text-amber-600 dark:text-amber-400' },
     green:  { bg: 'bg-success-soft',   text: 'text-success' },
-    orange: { bg: 'bg-orange-100 dark:bg-orange-900/50', text: 'text-orange-600 dark:text-orange-400' },
-    teal:   { bg: 'bg-teal-100 dark:bg-teal-900/50',     text: 'text-teal-600 dark:text-teal-400' },
     red:    { bg: 'bg-destructive-soft',       text: 'text-destructive' },
 } %}
 
-{% set colors = color_map[icon_color] | default(color_map['blue']) %}
+{% set colors = color_map[icon_color|default('blue')] | default(color_map['blue']) %}
 
 <div class="flex items-center mb-6">
     <div class="w-12 h-12 {{ colors.bg }} rounded-xl flex items-center justify-center mr-4">
