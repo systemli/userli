@@ -1,10 +1,20 @@
-{% props value = '', label = null, mono = true %}
-<div data-controller="clipboard" data-clipboard-content-value="{{ value }}" class="{{ ('grid gap-1.5 ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
-    {%- if label %}<span class="text-sm leading-none font-medium">{{ label }}</span>{% endif -%}
-    <div class="flex items-center gap-2 rounded-md border border-input bg-muted/50 py-1 pr-1 pl-3">
-        <code class="min-w-0 flex-1 text-sm break-all select-all {{ mono ? 'font-mono' : 'font-sans' }}">{{ value }}</code>
-        <button type="button" data-clipboard-target="button" data-action="clipboard#copy" aria-label="{{ 'copy-to-clipboard'|trans }}" title="{{ 'copy-to-clipboard'|trans }}" class="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50">
-            {{ ux_icon('heroicons:clipboard', {class: 'size-4', 'aria-hidden': 'true'}) }}
-        </button>
+{% props value = '', condensed = false %}
+{#
+    Read-only secret or token with a copy button, e.g. a new app password or recovery token.
+    Props: value (copied text), condensed (semi-condensed font for long tokens).
+    Block "actions" adds more RowActions next to the copy button.
+#}
+<div class="{{ ('rounded border border-subtle-border bg-input-background ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    <div class="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between">
+        <code class="min-w-0 flex-1 font-mono text-sm break-all text-foreground select-all{{ condensed ? ' font-stretch-semi-condensed' }}">{{ value }}</code>
+        <div class="flex shrink-0 gap-2 self-end sm:self-auto">
+            <twig:RowAction icon="heroicons:clipboard"
+                           :label="'copy-to-clipboard'|trans"
+                           type="button"
+                           data-controller="clipboard"
+                           data-clipboard-content-value="{{ value }}"
+                           data-action="clipboard#copy" />
+            {%- block actions %}{% endblock -%}
+        </div>
     </div>
 </div>

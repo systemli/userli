@@ -36,18 +36,7 @@
                         <p class="text-sm text-warning-subtle-foreground mb-4">
                             {{ 'admin.user.restore.recovery_token_displayed_once'|trans }}
                         </p>
-                        <div class="bg-input-background rounded border border-subtle-border">
-                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3">
-                                <code class="font-stretch-semi-condensed text-sm font-mono text-foreground break-all select-all min-w-0 flex-1">{{ recovery_token }}</code>
-                                <twig:RowAction icon="heroicons:clipboard"
-                                               label="{{ 'copy-to-clipboard'|trans }}"
-                                               type="button"
-                                               data-controller="clipboard"
-                                               data-clipboard-content-value="{{ recovery_token }}"
-                                               data-action="clipboard#copy"
-                                               class="self-end sm:self-auto" />
-                            </div>
-                        </div>
+                        <twig:CopyField :value="recovery_token" condensed />
                     </div>
                 </div>
             </div>

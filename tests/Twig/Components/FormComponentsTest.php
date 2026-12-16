@@ -79,11 +79,12 @@ class FormComponentsTest extends KernelTestCase
 
     public function testCopyFieldWiresClipboardController(): void
     {
-        $html = (string) $this->renderTwigComponent('CopyField', ['value' => 'secret-token', 'label' => 'Token']);
+        $html = (string) $this->renderTwigComponent('CopyField', ['value' => 'secret-token', 'condensed' => true, 'data-app-password' => true]);
 
-        self::assertStringContainsString('data-controller="clipboard"', $html);
+        self::assertStringContainsString('data-controller="tooltip clipboard"', $html);
         self::assertStringContainsString('data-clipboard-content-value="secret-token"', $html);
-        self::assertStringContainsString('Token', $html);
+        self::assertStringContainsString('font-stretch-semi-condensed', $html);
+        self::assertMatchesRegularExpression('/<div[^>]*data-app-password/', $html);
     }
 
     public function testDialogStartsClosedAndIsLabelled(): void
