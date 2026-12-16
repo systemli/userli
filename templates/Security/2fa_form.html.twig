@@ -23,7 +23,7 @@
                 {{ ux_icon('heroicons:x-circle', {'class': 'w-5 h-5 text-destructive-icon mt-0.5 mr-3 flex-shrink-0'}) }}
                 <div>
                     <h3 class="text-sm font-medium text-destructive-subtle-foreground mb-1">{{ "form.auth-failed"|trans }}</h3>
-                    <p class="text-sm text-red-700 dark:text-red-300">{{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}</p>
+                    <p class="text-sm text-destructive-description">{{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}</p>
                 </div>
             </div>
         </div>
@@ -33,7 +33,7 @@
         <div>
             <label for="_auth_code" class="block text-sm font-medium text-label mb-2">
                 {{ "form.twofactor-login-auth-code"|trans }}
-                <span class="text-red-500 dark:text-red-400 ml-1" aria-label="required">*</span>
+                <span class="text-destructive ml-1" aria-label="required">*</span>
             </label>
             <input
                 type="text"
@@ -43,7 +43,7 @@
                 required
                 autofocus
                 placeholder="{{ "form.twofactor-login-placeholder"|trans }}"
-                class="w-full px-4 py-3 border border-input rounded-lg bg-input-background text-foreground placeholder-placeholder focus:ring-2 focus:ring-ring focus:border-ring transition-colors duration-200{% if authenticationError %} border-red-300 dark:border-red-600{% endif %}"
+                class="w-full px-4 py-3 border border-input rounded-lg bg-input-background text-foreground placeholder-placeholder focus:ring-2 focus:ring-ring focus:border-ring transition-colors duration-200{% if authenticationError %} border-destructive{% endif %}"
                 aria-describedby="{% if authenticationError %}auth-code-error{% else %}auth-code-help{% endif %}"
                 {% if authenticationError %}aria-invalid="true"{% endif %}
             >

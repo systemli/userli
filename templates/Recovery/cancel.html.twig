@@ -54,11 +54,11 @@
         <form method="post" action="{{ app.request.requestUri }}" class="flex flex-col sm:flex-row gap-3">
             <input type="hidden" name="_token" value="{{ csrf_token('recovery_cancel') }}">
             <button type="submit"
-                    class="px-6 py-3 cursor-pointer bg-destructive-solid text-destructive-solid-foreground font-medium rounded-lg hover:bg-destructive-solid-hover focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200">
+                    class="px-6 py-3 cursor-pointer bg-destructive-solid text-destructive-solid-foreground font-medium rounded-lg hover:bg-destructive-solid-hover focus:outline-none focus:ring-2 focus:ring-destructive focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200">
                 {{ 'recovery-cancel.button'|trans }}
             </button>
             <a href="{{ path('index') }}"
-               class="px-6 py-3 text-center bg-muted text-gray-700 dark:text-gray-200 font-medium rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200">
+               class="px-6 py-3 text-center bg-muted text-label font-medium rounded-lg hover:bg-neutral-soft focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200">
                 {{ 'error.back_link'|trans }}
             </a>
         </form>
@@ -80,7 +80,7 @@
             </a>
         </div>
     {% else %}
-        <div class="mb-6 bg-gray-50 dark:bg-gray-700/50 border border-subtle-border rounded-lg p-4">
+        <div class="mb-6 bg-panel border border-subtle-border rounded-lg p-4">
             <p class="text-sm text-label">{{ 'recovery-cancel.invalid-text'|trans }}</p>
         </div>
 

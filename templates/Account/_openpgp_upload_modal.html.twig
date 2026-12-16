@@ -31,7 +31,7 @@
                 </div>
                 <button type="button"
                         data-action="modal#close"
-                        class="p-2 text-gray-400 hover:text-description rounded-lg hover:bg-accent transition-colors duration-200">
+                        class="p-2 text-muted-foreground hover:text-description rounded-lg hover:bg-accent transition-colors duration-200">
                     {{ ux_icon('heroicons:x-mark', {'class': 'w-5 h-5'}) }}
                 </button>
             </div>
@@ -47,7 +47,7 @@
                 <div class="bg-destructive-subtle border border-destructive-subtle-border rounded-lg p-4" role="alert">
                     <div class="flex">
                         {{ ux_icon('heroicons:x-circle-20-solid', {'class': 'w-5 h-5 text-destructive-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-                        <div class="text-sm text-red-700 dark:text-red-200">
+                        <div class="text-sm text-destructive-description">
                             {% for error in form.vars.errors %}
                                 <p class="{% if not loop.last %}mb-2{% endif %}">{{ error.message }}</p>
                             {% endfor %}
@@ -66,7 +66,7 @@
                             {% endfor %}
                         </div>
                     {% endif %}
-                    {{ form_widget(form.keyFile, {'attr': {'class': 'block w-full text-sm text-foreground border border-input rounded-lg cursor-pointer dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-colors duration-200'}}) }}
+                    {{ form_widget(form.keyFile, {'attr': {'class': 'block w-full text-sm text-foreground border border-input rounded-lg cursor-pointer bg-input-background hover:bg-input-hover focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-colors duration-200'}}) }}
                 </div>
 
                 <div class="text-center">
@@ -90,7 +90,7 @@
                 <div class="flex justify-end gap-3 pt-2">
                     <button type="button"
                             data-action="modal#close"
-                            class="px-5 py-2.5 bg-muted text-label font-medium rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-card">
+                            class="px-5 py-2.5 bg-muted text-label font-medium rounded-lg hover:bg-neutral-soft transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card">
                         {{ "delete.cancel"|trans }}
                     </button>
                     {{ form_widget(form.submit, {'attr': {'class': 'bg-primary hover:bg-primary-hover text-primary-foreground font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card'}}) }}

@@ -72,7 +72,7 @@
         <div class="bg-card rounded-xl shadow-sm border border-border p-6 sm:p-8">
             {% if credentials is empty %}
                 <div class="text-center py-8 text-caption">
-                    {{ ux_icon('heroicons:key', {class: 'w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-gray-600'}) }}
+                    {{ ux_icon('heroicons:key', {class: 'w-12 h-12 mx-auto mb-3 text-icon-muted'}) }}
                     <p class="text-sm">{{ "account.webauthn.empty"|trans }}</p>
                 </div>
             {% else %}
@@ -89,7 +89,7 @@
                             <button type="button"
                                     data-action="modal#open"
                                     data-modal-action-param="{{ path('account_webauthn_delete', {id: item.id}) }}"
-                                    class="inline-flex items-center p-2 text-red-700 dark:text-red-400 bg-destructive-soft rounded hover:bg-red-200 dark:hover:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1 dark:focus:ring-offset-gray-700 transition-colors"
+                                    class="inline-flex items-center p-2 text-destructive bg-destructive-soft rounded hover:bg-destructive-subtle-border focus:outline-none focus:ring-2 focus:ring-destructive focus:ring-offset-1 focus:ring-offset-subtle transition-colors"
                                     title="{{ "account.webauthn.delete"|trans }}"
                                     aria-label="{{ "account.webauthn.delete"|trans }} {{ item.name }}"
                                     data-controller="tooltip">

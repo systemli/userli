@@ -14,7 +14,7 @@
                         <span class="text-sm font-medium text-success-subtle-foreground">{{ "admin.api.created.title"|trans }}</span>
                     </div>
                     <p class="mb-3 text-sm text-success-subtle-foreground">{{ "admin.api.created.description"|trans }}</p>
-                    <div class="flex items-center bg-input-background border border-green-200 dark:border-green-700 rounded-lg p-3"
+                    <div class="flex items-center bg-input-background border border-success-subtle-border rounded-lg p-3"
                          data-controller="clipboard">
                         <pre data-clipboard-target="source" class="flex-1 text-sm font-mono text-foreground mr-3 whitespace-pre-wrap break-all">{{ newToken }}</pre>
                         <button type="button"
@@ -23,7 +23,7 @@
                                 data-action="clipboard#copy"
                                 title="{{ "copy-to-clipboard"|trans }}"
                                 aria-label="{{ "copy-to-clipboard"|trans }}"
-                                class="px-3 py-2 bg-success-solid text-success-solid-foreground rounded hover:bg-success-solid-hover focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:ring-offset-card transition-colors flex-shrink-0">
+                                class="px-3 py-2 bg-success-solid text-success-solid-foreground rounded hover:bg-success-solid-hover focus:outline-none focus:ring-2 focus:ring-success focus:ring-offset-2 focus:ring-offset-card transition-colors flex-shrink-0">
                             {{ ux_icon('heroicons:clipboard', {class: 'w-4 h-4'}) }}
                         </button>
                     </div>

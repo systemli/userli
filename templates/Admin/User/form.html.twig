@@ -110,7 +110,7 @@
                     {{ form_errors(form.totpConfirmed) }}
                 </div>
                 {% if form.totpConfirmed.vars.disabled %}
-                    <div class="-mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg">
+                    <div class="-mt-4 p-3 bg-info-subtle border border-info-subtle-border rounded-lg">
                         <p class="text-sm text-info-subtle-foreground">
                             {{ ux_icon('heroicons:information-circle', {class: 'w-4 h-4 inline mr-1'}) }}
                             {{ 'admin.user.form.totp.help_disabled'|trans }}

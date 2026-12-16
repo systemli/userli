@@ -121,7 +121,7 @@
                             </td>
                             <td class="px-4 py-3 text-center">
                                 {% if user.deleted %}
-                                    {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-red-500 dark:text-red-400 inline', title: 'admin.user.status.deleted'|trans}) }}
+                                    {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-destructive inline', title: 'admin.user.status.deleted'|trans}) }}
                                 {% else %}
                                     {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.status.active'|trans}) }}
                                 {% endif %}

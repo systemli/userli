@@ -34,7 +34,7 @@
     {% set icon_bg = 'bg-destructive-soft' %}
     {% set icon_color = 'text-destructive' %}
     {% set icon_name = 'heroicons:exclamation-triangle' %}
-    {% set btn_bg = 'bg-destructive-solid text-destructive-solid-foreground hover:bg-destructive-solid-hover focus:ring-red-500' %}
+    {% set btn_bg = 'bg-destructive-solid text-destructive-solid-foreground hover:bg-destructive-solid-hover focus:ring-destructive' %}
 {% endif %}
 
 <div data-modal-target="overlay"
@@ -62,7 +62,7 @@
                 </div>
                 <button type="button"
                         data-action="modal#close"
-                        class="p-2 text-gray-400 hover:text-description rounded-lg hover:bg-accent transition-colors duration-200">
+                        class="p-2 text-muted-foreground hover:text-description rounded-lg hover:bg-accent transition-colors duration-200">
                     {{ ux_icon('heroicons:x-mark', {'class': 'w-5 h-5'}) }}
                 </button>
             </div>
@@ -76,7 +76,7 @@
             <div class="flex justify-end gap-3">
                 <button type="button"
                         data-action="modal#close"
-                        class="px-5 py-2.5 bg-muted text-label font-medium rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-card">
+                        class="px-5 py-2.5 bg-muted text-label font-medium rounded-lg hover:bg-neutral-soft transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card">
                     {{ cancel_label|trans }}
                 </button>
                 <button type="button"

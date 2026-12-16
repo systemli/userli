@@ -31,13 +31,13 @@
                 <div class="space-y-6">
                     <div>
                         <h4 class="text-sm font-medium text-label mb-2">{{ 'admin.webhook.delivery.meta'|trans }}</h4>
-                        <dl class="text-sm divide-y divide-gray-100 dark:divide-gray-700 border border-border rounded-lg overflow-hidden">
+                        <dl class="text-sm divide-y divide-muted border border-border rounded-lg overflow-hidden">
                             <div class="flex justify-between gap-4 px-4 py-2 bg-subtle">
                                 <dt class="font-medium text-description">{{ 'admin.webhook.delivery.event'|trans }}</dt>
                                 <dd class="text-foreground"><twig:Badge variant="brand">{{ delivery.type }}</twig:Badge>
                                 </dd>
                             </div>
-                            <div class="flex justify-between gap-4 px-4 py-2 dark:bg-gray-800">
+                            <div class="flex justify-between gap-4 px-4 py-2 bg-card">
                                 <dt class="font-medium text-description">{{ 'admin.webhook.delivery.status'|trans }}</dt>
                                 <dd>
                                     {% if delivery.success %}
@@ -53,7 +53,7 @@
                                 <dt class="font-medium text-description">{{ 'admin.webhook.delivery.attempt'|trans }}</dt>
                                 <dd class="text-foreground">{{ delivery.attempts }}</dd>
                             </div>
-                            <div class="flex justify-between gap-4 px-4 py-2 dark:bg-gray-800">
+                            <div class="flex justify-between gap-4 px-4 py-2 bg-card">
                                 <dt class="font-medium text-description">{{ 'admin.webhook.delivery.dispatched'|trans }}</dt>
                                 <dd class="text-foreground">{{ delivery.dispatchedTime|format_datetime('short', 'medium') }}</dd>
                             </div>
@@ -91,8 +91,8 @@
                     {% endif %}
                     {% if delivery.error %}
                         <div>
-                            <h4 class="text-sm font-medium text-red-700 dark:text-red-400 mb-2">{{ 'admin.webhook.delivery.error'|trans }}</h4>
-                            <pre class="p-3 bg-destructive-subtle border border-destructive-subtle-border rounded-lg text-xs overflow-x-auto text-red-900 dark:text-red-200">{{ delivery.error }}</pre>
+                            <h4 class="text-sm font-medium text-destructive mb-2">{{ 'admin.webhook.delivery.error'|trans }}</h4>
+                            <pre class="p-3 bg-destructive-subtle border border-destructive-subtle-border rounded-lg text-xs overflow-x-auto text-destructive-subtle-foreground">{{ delivery.error }}</pre>
                         </div>
                     {% endif %}
                 </div>

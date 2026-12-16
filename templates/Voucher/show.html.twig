@@ -23,7 +23,7 @@
             <div class="space-y-6">
                 {% if not invitations_enabled %}
                     <div class="text-center py-8 text-caption">
-                        {{ ux_icon('heroicons:no-symbol', {'class': 'w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-gray-600'}) }}
+                        {{ ux_icon('heroicons:no-symbol', {'class': 'w-12 h-12 mx-auto mb-3 text-icon-muted'}) }}
                         <p class="text-sm font-medium text-foreground mb-1">{{ "index.voucher-domain-disabled-title"|trans }}</p>
                         <p class="text-sm text-description">{{ "index.voucher-domain-disabled"|trans }}</p>
                     </div>
@@ -43,7 +43,7 @@
                                     <div class="flex items-start">
                                         {{ ux_icon('heroicons:x-circle', {'class': 'w-4 h-4 text-destructive-icon mt-0.5 mr-2 flex-shrink-0'}) }}
                                         <div>
-                                            <ul class="text-xs text-red-700 dark:text-red-200 space-y-1">
+                                            <ul class="text-xs text-destructive-description space-y-1">
                                                 {% for error in voucher_form.vars.errors %}
                                                     <li>{{ error.message|trans }}</li>
                                                 {% endfor %}
@@ -89,7 +89,7 @@
                                     <div class="bg-success-subtle border border-success-subtle-border rounded-xl p-4">
                                         <div class="flex items-center justify-between">
                                             <div class="flex items-start">
-                                                {{ ux_icon('heroicons:link', {'class': 'w-5 h-5 text-green-400 dark:text-green-500 mt-0.5 mr-3 flex-shrink-0'}) }}
+                                                {{ ux_icon('heroicons:link', {'class': 'w-5 h-5 text-success-icon mt-0.5 mr-3 flex-shrink-0'}) }}
                                                 <div>
                                                     <p class="font-mono text-lg text-success-subtle-foreground font-semibold">
                                                         {{ voucher.code }}
@@ -100,7 +100,7 @@
                                                 </div>
                                             </div>
                                             <button type="button"
-                                                    class="inline-flex items-center p-2 border border-green-300 dark:border-green-700 rounded-lg text-sm font-medium text-green-700 dark:text-green-300 bg-card hover:bg-success-subtle focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200 cursor-pointer"
+                                                    class="inline-flex items-center p-2 border border-success-subtle-border rounded-lg text-sm font-medium text-success-description bg-card hover:bg-success-subtle focus:outline-none focus:ring-2 focus:ring-success focus:ring-offset-2 focus:ring-offset-card transition-colors duration-200 cursor-pointer"
                                                     title="{{ "copy-to-clipboard"|trans }}"
                                                     data-controller="clipboard tooltip"
                                                     data-clipboard-content-value="{{ url('register_voucher', {'voucher': voucher.code}) }}"
@@ -116,7 +116,7 @@
                     {% elseif user.creationTime|date_modify("+" ~ waiting_period_days ~ " days")|date('U') > "now"|date('U') and not is_granted('ROLE_MULTIPLIER') %}
                         {# Waiting period for regular users only #}
                         <div class="text-center py-8 text-caption">
-                            {{ ux_icon('heroicons:clock', {'class': 'w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-gray-600'}) }}
+                            {{ ux_icon('heroicons:clock', {'class': 'w-12 h-12 mx-auto mb-3 text-icon-muted'}) }}
                             <p class="text-sm font-medium text-foreground mb-1">{{ "index.voucher-waiting-title"|trans }}</p>
                             <p class="text-sm text-description">
                                 {{ "index.voucher-disable"|trans({'%date%': user.creationTime|date_modify("+" ~ waiting_period_days ~ " days")|date("d. F Y, H:i"), '%limit%': user.domain.invitationSettings.limit}) }}
@@ -125,7 +125,7 @@
                     {% elseif is_granted('ROLE_MULTIPLIER') %}
                         {# Empty state for multipliers with create button #}
                         <div class="text-center py-8 text-caption">
-                            {{ ux_icon('heroicons:adjustments-horizontal', {'class': 'w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-gray-600'}) }}
+                            {{ ux_icon('heroicons:adjustments-horizontal', {'class': 'w-12 h-12 mx-auto mb-3 text-icon-muted'}) }}
                             <p class="text-sm font-medium text-foreground mb-1">{{ "index.voucher-empty-title"|trans }}</p>
                             <p class="text-sm text-description mb-6">{{ "index.voucher-empty-multiplier"|trans }}</p>
 
@@ -142,7 +142,7 @@
                                     <div class="flex items-start">
                                         {{ ux_icon('heroicons:x-circle', {'class': 'w-4 h-4 text-destructive-icon mt-0.5 mr-2 flex-shrink-0'}) }}
                                         <div>
-                                            <ul class="text-xs text-red-700 dark:text-red-200 space-y-1">
+                                            <ul class="text-xs text-destructive-description space-y-1">
                                                 {% for error in voucher_form.vars.errors %}
                                                     <li>{{ error.message|trans }}</li>
                                                 {% endfor %}
@@ -162,7 +162,7 @@
                     {% else %}
                         {# Voucher limit reached for regular users #}
                         <div class="text-center py-8 text-caption">
-                            {{ ux_icon('heroicons:information-circle-solid', {'class': 'w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-gray-600'}) }}
+                            {{ ux_icon('heroicons:information-circle-solid', {'class': 'w-12 h-12 mx-auto mb-3 text-icon-muted'}) }}
                             <p class="text-sm font-medium text-foreground mb-1">{{ "index.voucher-limit-title"|trans }}</p>
                             <p class="text-sm text-description">{{ "index.voucher-limit"|trans }}</p>
                         </div>

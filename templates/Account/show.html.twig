@@ -14,7 +14,7 @@
         {# Password Change card #}
         <div class="group h-full">
             <a href="{{ path('account_password') }}"
-               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
                aria-describedby="password-desc">
                 <div class="flex flex-col h-full p-6 text-center">
                     <div class="flex-shrink-0">
@@ -45,7 +45,7 @@
         {# Two Factor Authentication card #}
         <div class="group h-full">
             <a href="{{ path('account_twofactor') }}"
-               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
                aria-describedby="twofactor-desc">
                 <div class="flex flex-col h-full p-6 text-center">
                     <div class="flex-shrink-0">
@@ -81,7 +81,7 @@
         {# Recovery Token card #}
         <div class="group h-full">
             <a href="{{ path('account_recovery_token') }}"
-               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
                aria-describedby="recovery-desc">
                 <div class="flex flex-col h-full p-6 text-center">
                     <div class="flex-shrink-0">
@@ -103,7 +103,7 @@
                                     {{ "account.recovery.configured"|trans }}
                                 </div>
                             {% else %}
-                                <div class="inline-flex items-center px-2 py-1 bg-muted text-gray-800 dark:text-gray-200 text-xs font-medium rounded-full">
+                                <div class="inline-flex items-center px-2 py-1 bg-muted text-badge-foreground text-xs font-medium rounded-full">
                                     {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-3 h-3 mr-1'}) }}
                                     {{ "account.recovery.not-configured"|trans }}
                                 </div>
@@ -117,7 +117,7 @@
         {# App Passwords card #}
         <div class="group h-full">
             <a href="{{ path('account_app_passwords') }}"
-               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+               class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
                aria-describedby="app-passwords-desc">
                 <div class="flex flex-col h-full p-6 text-center">
                     <div class="flex-shrink-0">
@@ -139,7 +139,7 @@
             {# OpenPGP card #}
             <div class="group h-full">
                 <a href="{{ path('openpgp') }}"
-                   class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+                   class="flex flex-col h-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-interactive-hover-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
                    aria-describedby="openpgp-desc">
                     <div class="flex flex-col h-full p-6 text-center">
                         <div class="flex-shrink-0">
@@ -161,7 +161,7 @@
                                         {{ "account.openpgp.configured"|trans }}
                                     </div>
                                 {% else %}
-                                    <div class="inline-flex items-center px-2 py-1 bg-muted text-gray-800 dark:text-gray-200 text-xs font-medium rounded-full">
+                                    <div class="inline-flex items-center px-2 py-1 bg-muted text-badge-foreground text-xs font-medium rounded-full">
                                         {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-3 h-3 mr-1'}) }}
                                         {{ "account.openpgp.not-configured"|trans }}
                                     </div>
@@ -178,11 +178,11 @@
             <button type="button"
                     id="delete-account-button"
                     data-action="modal#open"
-                    class="flex flex-col h-full w-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-red-300 dark:hover:border-red-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+                    class="flex flex-col h-full w-full bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-destructive-subtle-border transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-destructive focus:ring-offset-2 focus:ring-offset-background"
                     aria-describedby="delete-desc">
                 <div class="flex flex-col h-full p-6 text-center">
                     <div class="flex-shrink-0">
-                        <div class="w-12 h-12 mx-auto mb-4 p-3 bg-red-50 dark:bg-red-900/50 rounded-xl group-hover:bg-red-100 dark:group-hover:bg-red-900 transition-colors duration-200">
+                        <div class="w-12 h-12 mx-auto mb-4 p-3 bg-destructive-subtle rounded-xl group-hover:bg-destructive-soft transition-colors duration-200">
                             {{ ux_icon('heroicons:trash', {class: 'w-full h-full text-destructive'}) }}
                         </div>
                         <h2 class="text-lg font-semibold text-foreground mb-2 group-hover:text-destructive transition-colors duration-200">
