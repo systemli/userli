@@ -90,6 +90,7 @@ Main variables:
 |----------|----------|
 | `--background`, `--foreground` | Page background and main text |
 | `--card`, `--card-foreground` | Cards, panels and dropdowns |
+| `--popover`, `--popover-foreground`, `--popover-ring` | Dropdown menus and their outline |
 | `--subtle`, `--subtle-border` | Boxes inside cards |
 | `--muted`, `--accent` | Subtle backgrounds and hover states |
 | `--label`, `--description`, `--caption`, `--muted-foreground` | Secondary text, from strong to faint |

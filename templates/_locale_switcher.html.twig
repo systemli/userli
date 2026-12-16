@@ -20,9 +20,9 @@
         {% for locale in locales %}
             <a
                 href="{{ path(route, params|merge({ _locale: locale })) }}"
-                class="flex items-center px-2 py-1.5 text-sm rounded-xl transition-all duration-200 {{ locale == app.request.locale ? 'bg-brand-subtle text-blue-700 dark:text-blue-300 font-medium' : 'text-description hover:bg-subtle hover:text-gray-900 dark:hover:text-gray-200' }}"
+                class="flex items-center px-2 py-1.5 text-sm rounded-xl transition-all duration-200 {{ locale == app.request.locale ? 'bg-brand-subtle text-info-subtle-foreground font-medium' : 'text-description hover:bg-subtle hover:text-foreground' }}"
             >
-                <span class="flex-shrink-0 w-5 h-5 mr-2 rounded-full {{ locale == app.request.locale ? 'bg-blue-100 dark:bg-blue-800 text-blue-600 dark:text-blue-300' : 'bg-gray-200 dark:bg-gray-600 text-description' }} flex items-center justify-center text-xs font-medium transition-colors duration-200">
+                <span class="flex-shrink-0 w-5 h-5 mr-2 rounded-full {{ locale == app.request.locale ? 'bg-brand-soft text-brand' : 'bg-neutral-soft text-description' }} flex items-center justify-center text-xs font-medium transition-colors duration-200">
                     {{ locale|upper }}
                 </span>
                 <span class="text-xs">{{ locale_names[locale] ?? locale|upper }}</span>
@@ -55,7 +55,7 @@
         {# Dropdown menu #}
         <div
             data-dropdown-target="menu"
-            class="absolute right-0 z-50 mt-3 w-48 origin-top-right bg-card rounded-3xl shadow-2xl ring-1 ring-black/10 dark:ring-white/10 divide-y divide-gray-100 dark:divide-gray-700 focus:outline-none transition-all duration-300 data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=closed]:opacity-0 data-[state=closed]:scale-95 data-[state=closed]:pointer-events-none" data-state="closed"
+            class="absolute right-0 z-50 mt-3 w-48 origin-top-right bg-card rounded-3xl shadow-2xl ring-1 ring-popover-ring divide-y divide-muted focus:outline-none transition-all duration-300 data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=closed]:opacity-0 data-[state=closed]:scale-95 data-[state=closed]:pointer-events-none" data-state="closed"
             role="menu"
             aria-orientation="vertical"
         >
@@ -66,7 +66,7 @@
                         class="group flex items-center px-4 py-3 text-sm transition-all duration-300 rounded-2xl mx-2 {{ locale == app.request.locale ? 'bg-muted text-foreground font-medium' : 'text-label hover:bg-subtle hover:text-foreground' }}"
                         role="menuitem"
                     >
-                        <span class="flex-shrink-0 w-6 h-6 mr-3 rounded-full {{ locale == app.request.locale ? 'bg-blue-100 dark:bg-blue-800 text-blue-600 dark:text-blue-300' : 'bg-gray-200 dark:bg-gray-600 text-description group-hover:bg-gray-300 dark:group-hover:bg-gray-500' }} flex items-center justify-center text-xs font-medium transition-colors duration-300">
+                        <span class="flex-shrink-0 w-6 h-6 mr-3 rounded-full {{ locale == app.request.locale ? 'bg-brand-soft text-brand' : 'bg-neutral-soft text-description group-hover:bg-input' }} flex items-center justify-center text-xs font-medium transition-colors duration-300">
                             {{ locale|upper }}
                         </span>
                         {{ locale_names[locale] ?? locale|upper }}
@@ -86,7 +86,7 @@
         <select
             data-controller="navigate"
             data-action="change->navigate#go"
-            class="bg-navbar text-navbar-foreground text-sm border-gray-600/50 rounded-2xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-navbar-ring backdrop-blur-md"
+            class="bg-navbar text-navbar-foreground text-sm border-navbar-border rounded-2xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-navbar-ring backdrop-blur-md"
             aria-label="{{ 'navbar.select-language'|trans }}"
         >
             <option value="">{{ app.request.locale|upper }}</option>
