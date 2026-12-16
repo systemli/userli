@@ -6,18 +6,17 @@
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:bell-alert',
-                icon_color: 'amber',
                 heading_key: 'admin.user-notification.heading',
                 description_key: 'admin.user-notification.description',
             } %}
 
             <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex items-center gap-2">
-                    <label for="type-filter" class="text-sm text-gray-600 dark:text-gray-400">{{ 'admin.user-notification.filter.type'|trans }}:</label>
+                    <label for="type-filter" class="text-sm text-hint">{{ 'admin.user-notification.filter.type'|trans }}:</label>
                     <select id="type-filter"
                             data-controller="navigate"
                             data-action="change->navigate#go"
-                            class="px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            class="px-3 py-1.5 text-sm text-label bg-input-background border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring">
                         <option value="{{ path('admin_user_notification_index', {search: search}|filter(v => v)) }}"{% if type == '' %} selected{% endif %}>{{ 'admin.user-notification.filter.all'|trans }}</option>
                         {% for notificationType in notificationTypes %}
                             <option value="{{ path('admin_user_notification_index', {search: search, type: notificationType.value}|filter(v => v)) }}"{% if type == notificationType.value %} selected{% endif %}>{{ notificationType.value }}</option>
@@ -71,7 +70,7 @@
                                 <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ notification.id }}</td>
                                 <td class="px-4 py-3 text-sm font-mono text-foreground">{{ notification.user }}</td>
                                 <td class="px-4 py-3">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200">{{ notification.type.value }}</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning-soft text-warning-subtle-foreground">{{ notification.type.value }}</span>
                                 </td>
                                 <td class="px-4 py-3 text-sm text-caption">
                                     {{ notification.creationTime|format_datetime('short', 'short') }}

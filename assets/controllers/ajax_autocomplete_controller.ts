@@ -353,7 +353,7 @@ export default class extends Controller {
       if (result.roles.includes("ROLE_SUSPICIOUS")) {
         badges +=
           '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium ' +
-          'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-200">Suspicious</span>';
+          'bg-warning-soft text-warning-subtle-foreground">Suspicious</span>';
       }
       if (result.roles.includes("ROLE_SPAM")) {
         badges +=

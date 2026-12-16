@@ -12,9 +12,9 @@
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
             <div class="flex items-center mb-6">
-                <div class="w-12 h-12 {{ is_edit ? 'bg-indigo-100 dark:bg-indigo-900/50' : 'bg-brand-soft' }} rounded-xl flex items-center justify-center mr-4">
+                <div class="w-12 h-12 {{ is_edit ? 'bg-brand-soft' : 'bg-brand-soft' }} rounded-xl flex items-center justify-center mr-4">
                     {% if is_edit %}
-                        {{ ux_icon('heroicons:pencil-square', {class: 'w-6 h-6 text-indigo-600 dark:text-indigo-400'}) }}
+                        {{ ux_icon('heroicons:pencil-square', {class: 'w-6 h-6 text-brand'}) }}
                     {% else %}
                         {{ ux_icon('heroicons:plus', {class: 'w-6 h-6 text-brand'}) }}
                     {% endif %}
@@ -70,8 +70,8 @@
                     </div>
                     <p class="text-xs text-muted-foreground hidden mt-1" data-password-strength-target="feedback" aria-live="polite"></p>
                     {% if form.plainPassword.first.vars.help %}
-                        <div class="mt-2 p-3 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-lg">
-                            <p class="text-sm text-amber-800 dark:text-amber-100">
+                        <div class="mt-2 p-3 bg-warning-subtle border border-warning-subtle-border rounded-lg">
+                            <p class="text-sm text-warning-subtle-foreground">
                                 {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-4 h-4 inline mr-1'}) }}
                                 {{ form.plainPassword.first.vars.help|trans }}
                             </p>

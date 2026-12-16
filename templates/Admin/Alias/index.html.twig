@@ -7,7 +7,6 @@
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:at-symbol',
-                icon_color: 'blue',
                 heading_key: 'admin.alias.heading',
                 description_key: 'admin.alias.description',
             } %}
@@ -88,7 +87,7 @@
                                             <a href="{{ path('admin_alias_edit', {id: alias.id}) }}"
                                                title="{{ 'admin.alias.actions.edit'|trans }}"
                                                data-controller="tooltip"
-                                               class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
+                                               class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                                 {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4'}) }}
                                                 <span class="sr-only">{{ 'admin.alias.actions.edit'|trans }}</span>
                                             </a>
@@ -96,7 +95,7 @@
                                                 <a href="{{ path('admin_alias_convert', {id: alias.id}) }}"
                                                    title="{{ 'admin.alias.actions.convert'|trans }}"
                                                    data-controller="tooltip"
-                                                   class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
+                                                   class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                                     {{ ux_icon('heroicons:user-plus', {class: 'w-4 h-4'}) }}
                                                     <span class="sr-only">{{ 'admin.alias.actions.convert'|trans }}</span>
                                                 </a>
@@ -110,7 +109,7 @@
                                                 <button type="submit"
                                                         title="{{ 'admin.alias.actions.delete'|trans }}"
                                                         data-controller="tooltip"
-                                                        class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent border border-subtle-border rounded-lg transition-colors">
+                                                        class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent border border-subtle-border rounded-lg transition-colors">
                                                     {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
                                                     <span class="sr-only">{{ 'admin.alias.actions.delete'|trans }}</span>
                                                 </button>

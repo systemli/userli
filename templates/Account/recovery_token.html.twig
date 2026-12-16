@@ -17,7 +17,7 @@
                             <!-- Token display -->
                             <div class="flex items-center mb-4">
                                 <div class="w-10 h-10 bg-warning-soft rounded-xl flex items-center justify-center mr-3">
-                                    {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-yellow-600 dark:text-yellow-400'}) }}
+                                    {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-warning-icon'}) }}
                                 </div>
                                 <h3 class="text-lg font-semibold text-foreground">
                                     {{ "recovery-token.created-headline"|trans }}
@@ -28,9 +28,9 @@
                         {% else %}
                             <!-- Generate token form -->
                             {% if user.recoverySecretBox %}
-                                <div class="bg-yellow-50 dark:bg-yellow-900/30 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-6">
+                                <div class="bg-warning-subtle border border-warning-subtle-border rounded-lg p-4 mb-6">
                                     <div class="flex">
-                                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-yellow-400 dark:text-yellow-500 mt-0.5 mr-3'}) }}
+                                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-warning-icon mt-0.5 mr-3'}) }}
                                         <div class="text-sm text-warning-subtle-foreground">
                                             <p>{{ "recovery-token.set"|trans }}</p>
                                             <p class="mt-1">{{ 'recovery-token.set-extra'|trans }}</p>

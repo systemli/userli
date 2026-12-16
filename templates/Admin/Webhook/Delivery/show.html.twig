@@ -7,8 +7,8 @@
         <div class="p-6 sm:p-8 space-y-8">
             <div class="flex items-start justify-between">
                 <div class="flex items-center">
-                    <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/50 rounded-xl flex items-center justify-center mr-4">
-                        {{ ux_icon('heroicons:paper-airplane', {class: 'w-6 h-6 text-indigo-600 dark:text-indigo-400'}) }}
+                    <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
+                        {{ ux_icon('heroicons:paper-airplane', {class: 'w-6 h-6 text-brand'}) }}
                     </div>
                     <div>
                         <h3 class="text-xl font-semibold text-foreground">{{ 'admin.webhook.delivery.heading'|trans({'%id%': delivery.id}) }}</h3>
@@ -45,7 +45,7 @@
                             <div class="flex justify-between gap-4 px-4 py-2 bg-subtle">
                                 <dt class="font-medium text-description">{{ 'admin.webhook.delivery.event'|trans }}</dt>
                                 <dd class="text-foreground"><span
-                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200">{{ delivery.type }}</span>
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-soft text-info-subtle-foreground">{{ delivery.type }}</span>
                                 </dd>
                             </div>
                             <div class="flex justify-between gap-4 px-4 py-2 dark:bg-gray-800">
@@ -56,7 +56,7 @@
                                     {% elseif delivery.error %}
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive-soft text-destructive-subtle-foreground">{{ 'admin.webhook.deliveries.status.failed'|trans }}</span>
                                     {% else %}
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-gray-800 dark:text-gray-200">{{ 'admin.webhook.deliveries.status.pending'|trans }}</span>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-badge-foreground">{{ 'admin.webhook.deliveries.status.pending'|trans }}</span>
                                     {% endif %}
                                 </dd>
                             </div>

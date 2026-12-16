@@ -35,7 +35,7 @@
   --destructive-foreground: var(--color-white);
   --success: var(--color-green-600);
   --success-foreground: var(--color-white);
-  --warning: var(--color-yellow-500);
+  --warning: var(--color-amber-500);
   --warning-foreground: var(--color-gray-900);
   --info: var(--color-blue-600);
   --info-foreground: var(--color-white);
@@ -68,8 +68,8 @@
   --success-soft: var(--color-green-100);
   --success-subtle-foreground: var(--color-green-800);
   --success-icon: var(--color-green-500);
-  --warning-soft: var(--color-yellow-100);
-  --warning-subtle-foreground: var(--color-yellow-800);
+  --warning-soft: var(--color-amber-100);
+  --warning-subtle-foreground: var(--color-amber-800);
   --info-subtle-foreground: var(--color-blue-800);
   --navbar: color-mix(in oklab, var(--color-gray-900) 95%, transparent);
   --navbar-border: color-mix(in oklab, var(--color-gray-700) 50%, transparent);
@@ -92,6 +92,23 @@
   --destructive-solid: var(--color-red-600);
   --destructive-solid-hover: var(--color-red-700);
   --destructive-solid-foreground: var(--color-white);
+  --muted-hover-foreground: var(--color-gray-700);
+  --hint: var(--color-gray-600);
+  --icon-muted: var(--color-gray-300);
+  --badge-foreground: var(--color-gray-800);
+  --neutral-soft: var(--color-gray-200);
+  --panel: var(--color-gray-50);
+  --tile: color-mix(in oklab, var(--color-gray-50) 50%, transparent);
+  --tile-hover: var(--color-gray-100);
+  --interactive-hover: var(--color-blue-50);
+  --interactive-hover-border: var(--color-blue-300);
+  --success-solid: var(--color-green-600);
+  --success-solid-hover: var(--color-green-700);
+  --success-solid-foreground: var(--color-white);
+  --warning-icon: var(--color-amber-500);
+  --warning-description: var(--color-amber-700);
+  --warning-subtle: var(--color-amber-50);
+  --warning-subtle-border: var(--color-amber-200);
 }
 
 .dark {
@@ -113,7 +130,7 @@
   --destructive-foreground: var(--color-gray-900);
   --success: var(--color-green-400);
   --success-foreground: var(--color-gray-900);
-  --warning: var(--color-yellow-400);
+  --warning: var(--color-amber-400);
   --warning-foreground: var(--color-gray-900);
   --info: var(--color-blue-400);
   --info-foreground: var(--color-gray-900);
@@ -143,8 +160,8 @@
   --success-soft: color-mix(in oklab, var(--color-green-900) 50%, transparent);
   --success-subtle-foreground: var(--color-green-200);
   --success-icon: var(--color-green-400);
-  --warning-soft: color-mix(in oklab, var(--color-yellow-900) 50%, transparent);
-  --warning-subtle-foreground: var(--color-yellow-200);
+  --warning-soft: color-mix(in oklab, var(--color-amber-900) 50%, transparent);
+  --warning-subtle-foreground: var(--color-amber-200);
   --info-subtle-foreground: var(--color-blue-200);
   --sidebar: color-mix(in oklab, var(--color-gray-800) 80%, transparent);
   --sidebar-border: color-mix(in oklab, var(--color-gray-700) 60%, transparent);
@@ -158,6 +175,22 @@
   --input-hover: var(--color-gray-600);
   --destructive-solid: var(--color-red-500);
   --destructive-solid-hover: var(--color-red-600);
+  --muted-hover-foreground: var(--color-gray-200);
+  --hint: var(--color-gray-400);
+  --icon-muted: var(--color-gray-600);
+  --badge-foreground: var(--color-gray-200);
+  --neutral-soft: var(--color-gray-600);
+  --panel: color-mix(in oklab, var(--color-gray-700) 50%, transparent);
+  --tile: color-mix(in oklab, var(--color-gray-800) 50%, transparent);
+  --tile-hover: color-mix(in oklab, var(--color-gray-700) 50%, transparent);
+  --interactive-hover: color-mix(in oklab, var(--color-blue-900) 20%, transparent);
+  --interactive-hover-border: var(--color-blue-500);
+  --success-solid: var(--color-green-500);
+  --success-solid-hover: var(--color-green-600);
+  --warning-icon: var(--color-amber-400);
+  --warning-description: var(--color-amber-300);
+  --warning-subtle: color-mix(in oklab, var(--color-amber-900) 30%, transparent);
+  --warning-subtle-border: var(--color-amber-800);
 }
 
 /* Exposes the tokens above as Tailwind utilities (bg-primary, text-muted-foreground, ...) */
@@ -237,6 +270,23 @@
   --color-destructive-solid: var(--destructive-solid);
   --color-destructive-solid-hover: var(--destructive-solid-hover);
   --color-destructive-solid-foreground: var(--destructive-solid-foreground);
+  --color-muted-hover-foreground: var(--muted-hover-foreground);
+  --color-hint: var(--hint);
+  --color-icon-muted: var(--icon-muted);
+  --color-badge-foreground: var(--badge-foreground);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-panel: var(--panel);
+  --color-tile: var(--tile);
+  --color-tile-hover: var(--tile-hover);
+  --color-interactive-hover: var(--interactive-hover);
+  --color-interactive-hover-border: var(--interactive-hover-border);
+  --color-success-solid: var(--success-solid);
+  --color-success-solid-hover: var(--success-solid-hover);
+  --color-success-solid-foreground: var(--success-solid-foreground);
+  --color-warning-icon: var(--warning-icon);
+  --color-warning-description: var(--warning-description);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-subtle-border: var(--warning-subtle-border);
 }
 
 /* Radius scale derived from --radius (default 0.25rem = Tailwind's defaults) */

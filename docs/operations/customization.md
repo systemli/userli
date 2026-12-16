@@ -102,7 +102,7 @@ Main variables:
 | `--sidebar`, `--sidebar-border`, `--sidebar-accent` | Admin sidebar |
 | `--destructive`, `--success`, `--warning`, `--info` | Status colors |
 | `--destructive-soft`, `--success-soft`, `--warning-soft` | Status badges and icon backgrounds |
-| `--info-subtle`, `--success-subtle`, `--destructive-subtle` (each with `-border` and `-foreground`) | Notice boxes |
+| `--info-subtle`, `--success-subtle`, `--warning-subtle`, `--destructive-subtle` (each with `-border` and `-foreground`) | Notice boxes |
 | `--radius` | Base corner radius. Larger radii are multiples of it. |
 | `--font-sans`, `--font-mono` | Fonts |
 
@@ -115,8 +115,9 @@ The variables above are built from Tailwind's color palettes, which are CSS
 variables as well (`--color-gray-50` to `--color-gray-950`, `--color-blue-*`,
 `--color-red-*` and so on). Overriding a palette changes every place that uses
 it, including the defaults of the variables above and the less common accents
-that have no variable of their own. The interface uses `gray` for neutral tones
-and `blue` for the brand color:
+that have no variable of their own. The interface uses `gray` for neutral tones,
+`blue` for the brand color, and `red`, `green` and `amber` for errors, success
+and warnings:
 
 ```css title="public/theme/theme.css"
 :root {

@@ -6,7 +6,6 @@
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:megaphone',
-                icon_color: 'blue',
                 heading_key: 'admin.announcement.heading',
                 description_key: 'admin.announcement.description',
             } %}
@@ -73,7 +72,7 @@
                                         sent: 'bg-success-soft text-success-subtle-foreground',
                                         failed: 'bg-destructive-soft text-destructive-subtle-foreground',
                                     } %}
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ status_classes[display_status] ?? 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200' }}">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ status_classes[display_status] ?? 'bg-warning-soft text-warning-subtle-foreground' }}">
                                         {{ ('admin.announcement.status.' ~ display_status)|trans }}
                                     </span>
                                 </td>

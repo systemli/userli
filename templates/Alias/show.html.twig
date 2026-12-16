@@ -46,11 +46,11 @@
                                     <span class="text-label">{{ "custom-aliases.feature-easy-remember"|trans|safe_html }}</span>
                                 </div>
                                 <div class="flex items-start">
-                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {class: 'w-5 h-5 text-amber-500 dark:text-amber-400 mt-0.5 mr-2 flex-shrink-0'}) }}
+                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {class: 'w-5 h-5 text-warning-icon mt-0.5 mr-2 flex-shrink-0'}) }}
                                     <span class="text-label">{{ "custom-aliases.limitation-permanent"|trans|safe_html }}</span>
                                 </div>
                                 <div class="flex items-start">
-                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {class: 'w-5 h-5 text-amber-500 dark:text-amber-400 mt-0.5 mr-2 flex-shrink-0'}) }}
+                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {class: 'w-5 h-5 text-warning-icon mt-0.5 mr-2 flex-shrink-0'}) }}
                                     <span class="text-label">{{ "custom-aliases.limitation-limited"|trans({
                                         '%alias_limit_custom%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_CUSTOM')
                                     })|safe_html }}</span>
@@ -85,12 +85,12 @@
                                 </div>
                                 {{ form_end(custom_alias_form) }}
                             {% else %}
-                                <div class="mb-6 p-4 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-md">
+                                <div class="mb-6 p-4 bg-warning-subtle border border-warning-subtle-border rounded-md">
                                     <div class="flex">
-                                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-amber-400 dark:text-amber-500 mt-0.5 mr-3'}) }}
+                                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-warning-icon mt-0.5 mr-3'}) }}
                                         <div>
-                                            <h3 class="text-sm font-medium text-amber-800 dark:text-amber-200">{{ "index.alias-limit-reached"|trans }}</h3>
-                                            <p class="text-sm text-amber-700 dark:text-amber-300 mt-1">
+                                            <h3 class="text-sm font-medium text-warning-subtle-foreground">{{ "index.alias-limit-reached"|trans }}</h3>
+                                            <p class="text-sm text-warning-description mt-1">
                                                 {{ "index.alias-limit"|trans({
                                                     '%alias_limit%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_CUSTOM'),
                                                     '%alias_type%': 'custom'|trans
@@ -184,7 +184,7 @@
                                     <span class="text-label">{{ "random-aliases.feature-deletable"|trans|safe_html }}</span>
                                 </div>
                                 <div class="flex items-start">
-                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'class': 'w-5 h-5 text-amber-500 dark:text-amber-400 mt-0.5 mr-2 flex-shrink-0'}) }}
+                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'class': 'w-5 h-5 text-warning-icon mt-0.5 mr-2 flex-shrink-0'}) }}
                                     <span class="text-label">{{ "random-aliases.limitation-random-name"|trans|safe_html }}</span>
                                 </div>
 
@@ -221,12 +221,12 @@
                                 </div>
                                 {{ form_end(random_alias_form) }}
                             {% else %}
-                                <div class="mb-6 p-4 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-md">
+                                <div class="mb-6 p-4 bg-warning-subtle border border-warning-subtle-border rounded-md">
                                     <div class="flex">
-                                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-amber-400 dark:text-amber-500 mt-0.5 mr-3'}) }}
+                                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-warning-icon mt-0.5 mr-3'}) }}
                                         <div>
-                                            <h3 class="text-sm font-medium text-amber-800 dark:text-amber-200">{{ "index.alias-limit-reached"|trans }}</h3>
-                                            <p class="text-sm text-amber-700 dark:text-amber-300 mt-1">
+                                            <h3 class="text-sm font-medium text-warning-subtle-foreground">{{ "index.alias-limit-reached"|trans }}</h3>
+                                            <p class="text-sm text-warning-description mt-1">
                                                 {{ "index.alias-limit"|trans({
                                                     '%alias_limit%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_RANDOM'),
                                                     '%alias_type%': 'random'|trans

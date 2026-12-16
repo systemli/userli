@@ -71,13 +71,13 @@
                 {# Aliases card #}
                 <div class="group w-80 flex-shrink-0">
                     <a href="{{ path('aliases') }}"
-                       class="block bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-purple-300 dark:hover:border-purple-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+                       class="block bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 dark:focus:ring-offset-gray-900"
                        aria-describedby="aliases-desc">
                         <div class="p-6 text-center">
-                            <div class="w-16 h-16 mx-auto mb-4 p-3 bg-purple-50 dark:bg-purple-900/50 rounded-xl group-hover:bg-purple-100 dark:group-hover:bg-purple-900 transition-colors duration-200">
-                                {{ ux_icon('heroicons:at-symbol', {class: 'w-full h-full text-purple-600 dark:text-purple-400'}) }}
+                            <div class="w-16 h-16 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
+                                {{ ux_icon('heroicons:at-symbol', {class: 'w-full h-full text-brand'}) }}
                             </div>
-                            <h2 class="text-lg font-semibold text-foreground mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors duration-200">
+                            <h2 class="text-lg font-semibold text-foreground mb-2 group-hover:text-link transition-colors duration-200">
                                 {{ "start.aliases"|trans }}
                             </h2>
                             <p id="aliases-desc" class="text-sm text-description leading-relaxed">

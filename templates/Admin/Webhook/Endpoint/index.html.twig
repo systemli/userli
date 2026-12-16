@@ -7,7 +7,6 @@
         <div class="p-6 sm:p-8">
             {% include 'Admin/_section_header.html.twig' with {
                 icon: 'heroicons:cursor-arrow-rays',
-                icon_color: 'blue',
                 heading_key: 'admin.webhook.table.title',
                 description_key: 'admin.webhook.table.description',
             } %}
@@ -45,7 +44,7 @@
                                 <td class="px-4 py-3">
                                     <div class="flex flex-wrap gap-1">
                                         {% for event in endpoint.events %}
-                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200">{{ event }}</span>
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-soft text-info-subtle-foreground">{{ event }}</span>
                                         {% endfor %}
                                     </div>
                                 </td>
@@ -69,14 +68,14 @@
                                         <a href="{{ path('admin_webhook_delivery_index', {id: endpoint.id}) }}"
                                            title="{{ 'admin.webhook.actions.deliveries'|trans }}"
                                            data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
+                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
                                             {{ ux_icon('heroicons:paper-airplane', {class: 'w-4 h-4'}) }}
                                             <span class="sr-only">{{ 'admin.webhook.actions.deliveries'|trans }}</span>
                                         </a>
                                         <a href="{{ path('admin_webhook_endpoint_edit', {id: endpoint.id}) }}"
                                            title="{{ 'admin.webhook.actions.edit'|trans }}"
                                            data-controller="tooltip"
-                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
+                                           class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
                                             {{ ux_icon('heroicons:pencil-square', {class: 'w-4 h-4'}) }}
                                             <span class="sr-only">{{ 'admin.webhook.actions.edit'|trans }}</span>
                                         </a>
@@ -89,7 +88,7 @@
                                             <button type="submit"
                                                     title="{{ 'admin.webhook.actions.delete'|trans }}"
                                                     data-controller="tooltip"
-                                                    class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-gray-700 dark:hover:text-gray-200 hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
+                                                    class="inline-flex items-center justify-center p-1.5 text-muted-foreground hover:text-muted-hover-foreground hover:bg-accent transition-colors first:rounded-l-[7px] last:rounded-r-[7px]">
                                                 {{ ux_icon('heroicons:trash', {class: 'w-4 h-4'}) }}
                                                 <span class="sr-only">{{ 'admin.webhook.actions.delete'|trans }}</span>
                                             </button>
