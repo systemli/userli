@@ -5,11 +5,7 @@
 {% block admin_content %}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:pencil-square',
-                heading_key: 'admin.domain.edit.heading',
-                description_key: 'admin.domain.edit.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:pencil-square" title="{{ 'admin.domain.edit.heading'|trans }}" description="{{ 'admin.domain.edit.description'|trans }}" />
 
             <div class="mb-6">
                 <p class="text-lg font-semibold text-foreground font-mono">{{ domain.name }}</p>

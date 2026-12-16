@@ -6,76 +6,29 @@
 {% block admin_content %}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:chart-bar-square',
-                heading_key: 'admin.dashboard.title',
-                description_key: 'admin.dashboard.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:chart-bar-square" title="{{ 'admin.dashboard.title'|trans }}" description="{{ 'admin.dashboard.description'|trans }}" />
 
             {# Stats grid — visible to all admin roles #}
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {% include 'Admin/Dashboard/_stat_card.html.twig' with {
-                    icon: 'heroicons:users',
-                    label_key: 'admin.dashboard.stats.users',
-                    value: stats.users,
-                    route: 'admin_user_index',
-                } %}
+                <twig:StatCard icon="heroicons:users" label="{{ 'admin.dashboard.stats.users'|trans }}" value="{{ stats.users|number_format }}" href="{{ path('admin_user_index') }}" />
 
-                {% include 'Admin/Dashboard/_stat_card.html.twig' with {
-                    icon: 'heroicons:user-plus',
-                    label_key: 'admin.dashboard.stats.recent_users',
-                    value: stats.recent_users,
-                    route: 'admin_user_index',
-                } %}
+                <twig:StatCard icon="heroicons:user-plus" label="{{ 'admin.dashboard.stats.recent_users'|trans }}" value="{{ stats.recent_users|number_format }}" href="{{ path('admin_user_index') }}" />
 
-                {% include 'Admin/Dashboard/_stat_card.html.twig' with {
-                    icon: 'heroicons:arrow-trending-up',
-                    label_key: 'admin.dashboard.stats.weekly_active_users',
-                    value: stats.weekly_active_users,
-                } %}
+                <twig:StatCard icon="heroicons:arrow-trending-up" label="{{ 'admin.dashboard.stats.weekly_active_users'|trans }}" value="{{ stats.weekly_active_users|number_format }}" />
 
-                {% include 'Admin/Dashboard/_stat_card.html.twig' with {
-                    icon: 'heroicons:arrow-trending-up',
-                    label_key: 'admin.dashboard.stats.monthly_active_users',
-                    value: stats.monthly_active_users,
-                } %}
+                <twig:StatCard icon="heroicons:arrow-trending-up" label="{{ 'admin.dashboard.stats.monthly_active_users'|trans }}" value="{{ stats.monthly_active_users|number_format }}" />
 
-                {% include 'Admin/Dashboard/_stat_card.html.twig' with {
-                    icon: 'heroicons:at-symbol',
-                    label_key: 'admin.dashboard.stats.aliases',
-                    value: stats.aliases,
-                    route: 'admin_alias_index',
-                } %}
+                <twig:StatCard icon="heroicons:at-symbol" label="{{ 'admin.dashboard.stats.aliases'|trans }}" value="{{ stats.aliases|number_format }}" href="{{ path('admin_alias_index') }}" />
 
                 {% if is_granted('ROLE_ADMIN') %}
-                    {% include 'Admin/Dashboard/_stat_card.html.twig' with {
-                        icon: 'heroicons:globe-alt',
-                        label_key: 'admin.dashboard.stats.domains',
-                        value: stats.domains,
-                        route: 'admin_domain_index',
-                    } %}
+                    <twig:StatCard icon="heroicons:globe-alt" label="{{ 'admin.dashboard.stats.domains'|trans }}" value="{{ stats.domains|number_format }}" href="{{ path('admin_domain_index') }}" />
 
-                    {% include 'Admin/Dashboard/_stat_card.html.twig' with {
-                        icon: 'heroicons:ticket',
-                        label_key: 'admin.dashboard.stats.vouchers_unredeemed',
-                        value: stats.vouchers_unredeemed,
-                        route: 'admin_voucher_index',
-                    } %}
+                    <twig:StatCard icon="heroicons:ticket" label="{{ 'admin.dashboard.stats.vouchers_unredeemed'|trans }}" value="{{ stats.vouchers_unredeemed|number_format }}" href="{{ path('admin_voucher_index') }}" />
 
-                    {% include 'Admin/Dashboard/_stat_card.html.twig' with {
-                        icon: 'heroicons:ticket',
-                        label_key: 'admin.dashboard.stats.vouchers_redeemed',
-                        value: stats.vouchers_redeemed,
-                        route: 'admin_voucher_index',
-                    } %}
+                    <twig:StatCard icon="heroicons:ticket" label="{{ 'admin.dashboard.stats.vouchers_redeemed'|trans }}" value="{{ stats.vouchers_redeemed|number_format }}" href="{{ path('admin_voucher_index') }}" />
                 {% endif %}
 
-                {% include 'Admin/Dashboard/_stat_card.html.twig' with {
-                    icon: 'heroicons:key',
-                    label_key: 'admin.dashboard.stats.openpgp_keys',
-                    value: stats.openpgp_keys,
-                    route: 'admin_openpgp_key_index',
-                } %}
+                <twig:StatCard icon="heroicons:key" label="{{ 'admin.dashboard.stats.openpgp_keys'|trans }}" value="{{ stats.openpgp_keys|number_format }}" href="{{ path('admin_openpgp_key_index') }}" />
             </div>
         </div>
     </div>

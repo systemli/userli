@@ -10,17 +10,7 @@
 {% block admin_content %}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            <div class="flex items-center mb-6">
-                <div class="w-12 h-12 bg-success-soft rounded-xl flex items-center justify-center mr-4">
-                    {{ ux_icon('heroicons:arrow-path', {class: 'w-6 h-6 text-success'}) }}
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-foreground">
-                        {{ 'admin.user.restore.form.title'|trans }}
-                    </h3>
-                    <p class="text-sm text-caption mt-1">{{ user.email }}</p>
-                </div>
-            </div>
+            <twig:SectionHeader as="h3" class="mb-6" tone="success" icon="heroicons:arrow-path" title="{{ 'admin.user.restore.form.title'|trans }}" description="{{ user.email }}" />
 
             <div class="mb-6">
                 <a href="{{ path('admin_user_show', {id: user.id}) }}"

@@ -4,11 +4,7 @@
 {% block admin_content %}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:key',
-                heading_key: 'admin.security-key.heading',
-                description_key: 'admin.security-key.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:key" title="{{ 'admin.security-key.heading'|trans }}" description="{{ 'admin.security-key.description'|trans }}" />
 
             <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
                 <div class="flex flex-wrap items-end gap-4">
@@ -28,11 +24,7 @@
             </div>
 
             {% if pagination.items is empty %}
-                {% include 'Admin/_empty_state.html.twig' with {
-                    icon: 'heroicons:key',
-                    title_key: 'admin.security-key.table.empty-title',
-                    description_key: 'admin.security-key.table.empty-description',
-                } %}
+                <twig:EmptyState icon="heroicons:key" title="{{ 'admin.security-key.table.empty-title'|trans }}" description="{{ 'admin.security-key.table.empty-description'|trans }}" />
             {% else %}
                 {% embed 'Admin/_table.html.twig' with {
                     headers: [

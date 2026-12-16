@@ -8,15 +8,7 @@
 {% block admin_content %}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            <div class="flex items-center mb-6">
-                <div class="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center mr-4">
-                    {{ ux_icon('heroicons:plus', {class: 'w-6 h-6 text-brand'}) }}
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-foreground">{{ "admin.api.create.form.title"|trans }}</h3>
-                    <p class="text-sm text-caption mt-1">{{ "admin.api.create.form.description"|trans }}</p>
-                </div>
-            </div>
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:plus" title="{{ 'admin.api.create.form.title'|trans }}" description="{{ 'admin.api.create.form.description'|trans }}" />
 
             {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
             {{ form_errors(form) }}

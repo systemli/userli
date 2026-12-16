@@ -5,11 +5,7 @@
     <div class="bg-card rounded-xl border border-border shadow-sm"
          data-controller="modal">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:paper-airplane',
-                heading_key: 'admin.webhook.deliveries.heading',
-                description_key: 'admin.webhook.deliveries.subtitle',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:paper-airplane" title="{{ 'admin.webhook.deliveries.heading'|trans }}" description="{{ 'admin.webhook.deliveries.subtitle'|trans }}" />
 
             <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <a href="{{ path('admin_webhook_endpoint_index') }}"

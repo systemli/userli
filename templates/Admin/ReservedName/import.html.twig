@@ -8,17 +8,7 @@
 {% block admin_content %}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            <div class="flex items-center mb-6">
-                <div class="w-12 h-12 bg-warning-soft rounded-xl flex items-center justify-center mr-4">
-                    {{ ux_icon('heroicons:arrow-up-tray', {class: 'w-6 h-6 text-warning-icon'}) }}
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-foreground">
-                        {{ 'admin.reserved-name.import.heading'|trans }}
-                    </h3>
-                    <p class="text-sm text-caption mt-1">{{ 'admin.reserved-name.import.description'|trans }}</p>
-                </div>
-            </div>
+            <twig:SectionHeader as="h3" class="mb-6" tone="warning" icon="heroicons:arrow-up-tray" title="{{ 'admin.reserved-name.import.heading'|trans }}" description="{{ 'admin.reserved-name.import.description'|trans }}" />
 
             {{ form_start(form) }}
             {{ form_errors(form) }}

@@ -9,11 +9,7 @@
     {# Main content area #}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:cog-6-tooth',
-                heading_key: 'admin.form.title',
-                description_key: 'admin.form.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:cog-6-tooth" title="{{ 'admin.form.title'|trans }}" description="{{ 'admin.form.description'|trans }}" />
             {{ form_start(form, {'attr': {'class': 'space-y-6', 'action': path('admin_settings_update')}}) }}
                 {{ form_errors(form) }}
 

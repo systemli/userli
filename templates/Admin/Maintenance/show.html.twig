@@ -6,11 +6,7 @@
 {% block admin_content %}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:building-library',
-                heading_key: 'admin.maintenance.title',
-                description_key: 'admin.maintenance.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:building-library" title="{{ 'admin.maintenance.title'|trans }}" description="{{ 'admin.maintenance.description'|trans }}" />
 
             <div class="grid gap-4 sm:grid-cols-2">
                 {% include 'Admin/_maintenance_card.html.twig' with {

@@ -1,15 +1,22 @@
-{% props title = '', description = null, icon = null, as = 'h2' %}
+{% props title = '', description = null, icon = null, tone = 'brand', as = 'h2' %}
 {% set tag = as in ['h2', 'h3'] ? as : 'h2' %}
+{% set tones = {
+    brand: {tile: 'bg-brand-soft', icon: 'text-brand'},
+    success: {tile: 'bg-success-soft', icon: 'text-success'},
+    warning: {tile: 'bg-warning-soft', icon: 'text-warning-icon'},
+    destructive: {tile: 'bg-destructive-soft', icon: 'text-destructive'},
+} %}
+{% set t = tones[tone] ?? tones.brand %}
 <div class="{{ ('flex flex-wrap items-center justify-between gap-4 ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
-    <div class="flex items-center gap-3">
+    <div class="flex items-center">
         {% if icon %}
-            <div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                {{ ux_icon(icon, {class: 'size-5', 'aria-hidden': 'true'}) }}
+            <div class="mr-4 flex size-12 shrink-0 items-center justify-center rounded-xl {{ t.tile }}">
+                {{ ux_icon(icon, {class: 'size-6 ' ~ t.icon, 'aria-hidden': 'true'}) }}
             </div>
         {% endif %}
         <div>
-            <{{ tag }} class="text-lg font-semibold tracking-tight text-foreground">{{ title }}</{{ tag }}>
-            {% if description %}<p class="text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+            <{{ tag }} class="text-xl font-semibold text-foreground">{{ title }}</{{ tag }}>
+            {% if description %}<p class="mt-1 text-sm text-caption">{{ description }}</p>{% endif %}
         </div>
     </div>
     {% if block('actions') is defined and block('actions')|trim is not empty %}

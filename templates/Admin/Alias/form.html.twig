@@ -11,25 +11,7 @@
 {% block admin_content %}
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            <div class="flex items-center mb-6">
-                <div class="w-12 h-12 {{ is_edit ? 'bg-brand-soft' : 'bg-brand-soft' }} rounded-xl flex items-center justify-center mr-4">
-                    {% if is_edit %}
-                        {{ ux_icon('heroicons:pencil-square', {class: 'w-6 h-6 text-brand'}) }}
-                    {% else %}
-                        {{ ux_icon('heroicons:plus', {class: 'w-6 h-6 text-brand'}) }}
-                    {% endif %}
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-foreground">
-                        {% if is_edit %}
-                            {{ 'admin.alias.form.title.edit'|trans }}
-                        {% else %}
-                            {{ 'admin.alias.form.title.create'|trans }}
-                        {% endif %}
-                    </h3>
-                    <p class="text-sm text-caption mt-1">{{ (is_edit ? 'admin.alias.form.description.edit' : 'admin.alias.form.description.create')|trans }}</p>
-                </div>
-            </div>
+            <twig:SectionHeader as="h3" class="mb-6" icon="{{ is_edit ? 'heroicons:pencil-square' : 'heroicons:plus' }}" title="{{ (is_edit ? 'admin.alias.form.title.edit' : 'admin.alias.form.title.create')|trans }}" description="{{ (is_edit ? 'admin.alias.form.description.edit' : 'admin.alias.form.description.create')|trans }}" />
 
             {{ form_start(form) }}
             {{ form_errors(form) }}

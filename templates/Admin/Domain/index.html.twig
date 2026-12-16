@@ -5,11 +5,7 @@
     <div data-controller="modal">
     <div class="bg-card rounded-xl border border-border shadow-sm">
         <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:globe-alt',
-                heading_key: 'admin.domain.heading',
-                description_key: 'admin.domain.description',
-            } %}
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:globe-alt" title="{{ 'admin.domain.heading'|trans }}" description="{{ 'admin.domain.description'|trans }}" />
 
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2">
@@ -29,11 +25,7 @@
             </div>
 
             {% if pagination.items is empty %}
-                {% include 'Admin/_empty_state.html.twig' with {
-                    icon: 'heroicons:globe-alt',
-                    title_key: 'admin.domain.table.empty-title',
-                    description_key: 'admin.domain.table.empty-description',
-                } %}
+                <twig:EmptyState icon="heroicons:globe-alt" title="{{ 'admin.domain.table.empty-title'|trans }}" description="{{ 'admin.domain.table.empty-description'|trans }}" />
             {% else %}
                 {% embed 'Admin/_table.html.twig' with {
                     headers: [
