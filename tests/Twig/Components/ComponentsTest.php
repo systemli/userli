@@ -142,7 +142,7 @@ class ComponentsTest extends KernelTestCase
 
         $button = (string) $this->renderTwigComponent('RowAction', ['icon' => 'heroicons:trash', 'label' => 'Delete', 'grouped' => true]);
         self::assertStringContainsString('<button type="submit"', $button);
-        self::assertStringContainsString('first:rounded-l-[7px]', $button);
+        self::assertStringContainsString('first:rounded-l-[calc(var(--radius-lg)-1px)]', $button);
     }
 
     public function testRowActionMergesControllersAndSupportsDestructiveTone(): void
