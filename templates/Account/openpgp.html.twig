@@ -1,7 +1,5 @@
 {% extends 'base_page.html.twig' %}
 
-{% set page_width = 'medium' %}
-
 {% block title %}{{ setting('app_name') }} - {{ "start.openpgp-settings"|trans }}{% endblock %}
 
 {% block page_title %}{{ "start.openpgp-settings"|trans }}{% endblock %}
@@ -10,13 +8,8 @@
 
 {% block page_content %}
     <div data-controller="modal delete-modal">
-        {# Brief information explanation #}
-        <div class="mb-8 text-center">
-            <p class="text-lg text-description leading-relaxed max-w-3xl mx-auto">
-                {{ "openpgp.information-details"|trans|raw }}
-            </p>
-        </div>
-
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div>
         {# ── Your Email ──────────────────────────────────── #}
         <div class="mb-8">
             <h2 class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
@@ -46,6 +39,16 @@
                 </div>
             </div>
         {% endif %}
+        </div>
+
+        <twig:InfoCard class="self-start" :title="'openpgp.info.title'|trans" :intro="'openpgp.info.intro'|trans" :items="[
+            {text: 'openpgp.info.benefit-wkd'|trans},
+            {text: 'openpgp.info.benefit-no-keyserver'|trans},
+            {text: 'openpgp.info.benefit-aliases'|trans},
+            {text: 'openpgp.info.limit-public-only'|trans, limit: true},
+            {text: 'openpgp.info.limit-copies'|trans, limit: true},
+        ]" />
+        </div>
 
         {# ── Upload Modal ────────────────────────────────── #}
         {% include 'Account/_openpgp_upload_modal.html.twig' %}

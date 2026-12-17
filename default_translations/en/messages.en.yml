@@ -42,11 +42,14 @@ start:
   openpgp-settings: OpenPGP
 
 index:
+  voucher-info:
+    title: Why invitations?
+    intro: "%project_name% grows through networks of trust: new accounts are only created through invitations from the community."
+    benefit-link: Each code works once and leads straight to the registration. Share the link in person.
+    benefit-quota: You receive %limit% codes after %waitingPeriodDays% days.
+    limit-trust: Only invite people you know and trust.
   title: Manage your email account
   voucher-subtitle: Invite your friends
-  voucher-explanation-short: >
-    Use your invite codes to invite friends.
-    You receive %limit% invitations after %waitingPeriodDays% days by default.
   voucher-limit: You don't have any invite codes left.
   voucher-disable: >
     At %date% you will receive %limit% invite codes.
@@ -357,6 +360,13 @@ roles:
   suspicious:
     label: Suspicious
 recovery-token:
+  info:
+    title: Why a recovery token?
+    intro: Your e-mails are encrypted on our server with your password.
+    benefit-reset: If you forget your password, you set a new one with the token and keep all your e-mails.
+    limit-lost: Without your password and without the token, your encrypted e-mails are lost. We cannot restore them.
+    limit-once: The token is shown only once. Store it in a password manager or print it.
+    limit-secret: Anyone who has the token can reset your password. Keep it as safe as your password.
   download: Download as text file
   store-hint: Store it in a password manager or print it. Without your password and this token, your encrypted e-mails are lost.
   file-content: |
@@ -560,11 +570,16 @@ init_settings:
     configured_successfully: Settings have been configured successfully. Your Userli installation is now ready to use!
     login_hint: You can now log in with <strong>%email%</strong> and the password you chose.
 openpgp:
+  info:
+    title: Why publish your OpenPGP key?
+    intro: With OpenPGP, others encrypt e-mails to you so that only you can read them. For that they need your public key.
+    benefit-wkd: "We publish it in the Web Key Directory: mail programs like Thunderbird then find it automatically via your address."
+    benefit-no-keyserver: No manual key exchange and no keyservers where old keys stay forever.
+    benefit-aliases: Works for your aliases too, each with its own key.
+    limit-public-only: Only upload your public key, never your private one.
+    limit-copies: If you delete the key here, it disappears from the directory. Copies others already have remain.
   delete-button: Delete
   information: Information
-  information-details: >
-    If you upload your OpenPGP key here, it will be published in our <a target="_blank" href="https://gnupg.org/faq/wkd.html">Web Key Directory</a>.
-    You thereby help friends to discover your key automatically and securely.
   keyid-label: "Key ID:"
   fingerprint-label: "Fingerprint:"
   expiretime-label: "Expiry date:"

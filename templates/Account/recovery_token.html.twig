@@ -56,16 +56,12 @@
                         {% endif %}
                     </twig:Card>
 
-                    <!-- Right column: Information -->
-                    <twig:Card>
-                        <twig:SectionHeader icon="heroicons:information-circle" class="mb-6" :title="'openpgp.information'|trans" />
-
-                        <div class="space-y-4 text-label">
-                            <p class="font-medium">{{ "recovery-token.created-info"|trans }}</p>
-                            <hr class="my-4 border-border" />
-                            <p>{{ "recovery-token.displayed-once"|trans }}</p>
-                        </div>
-                    </twig:Card>
+                    <twig:InfoCard :title="'recovery-token.info.title'|trans" :intro="'recovery-token.info.intro'|trans" :items="[
+                        {text: 'recovery-token.info.benefit-reset'|trans},
+                        {text: 'recovery-token.info.limit-lost'|trans, limit: true},
+                        {text: 'recovery-token.info.limit-once'|trans, limit: true},
+                        {text: 'recovery-token.info.limit-secret'|trans, limit: true},
+                    ]" />
                 </div>
             </div>
         </div>

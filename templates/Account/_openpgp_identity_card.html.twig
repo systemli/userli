@@ -15,9 +15,9 @@
     </div>
 
     {# Body #}
-    <div class="bg-card px-4 py-4 sm:px-5">
+    <div class="@container bg-card px-4 py-4 sm:px-5">
         {% if identity.key %}
-            <div class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-4 @xl:flex-row @xl:items-center @xl:justify-between">
                 <dl class="space-y-1 text-xs min-w-0">
                     <div class="flex">
                         <dt class="w-20 flex-shrink-0 text-right leading-5 text-muted-foreground">{{ "openpgp.keyid-label"|trans }}</dt>
@@ -39,7 +39,7 @@
                     </div>
                 </dl>
 
-                <div class="flex items-center gap-2 flex-shrink-0">
+                <div class="flex items-center gap-2 flex-shrink-0 self-end @xl:self-auto">
                     <twig:Button size="sm" class="p-2 sm:gap-1.5 sm:px-3.5 sm:py-2" type="button" data-action="modal#open" data-modal-email-param="{{ identity.email }}" title="{{ 'openpgp.update-key'|trans }}">
                         {{ ux_icon('heroicons:cloud-arrow-up', {'class': 'w-4 h-4'}) }}
                         <span class="hidden sm:inline">{{ "openpgp.update-key"|trans }}</span>
