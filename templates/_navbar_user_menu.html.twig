@@ -2,18 +2,17 @@
 {% if app.user %}
     <div class="flex items-center space-x-4 ml-auto">
         {# Dark Mode Toggle #}
-        <button type="button"
-                data-controller="dark-mode"
-                data-action="dark-mode#toggle"
-                class="navbar-action hidden sm:inline-flex items-center justify-center p-2 rounded-2xl text-navbar-muted-foreground hover:text-navbar-foreground hover:bg-navbar-accent focus:outline-none focus:ring-2 focus:ring-navbar-ring transition-all duration-300 hover:scale-105"
-                title="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}"
-                aria-label="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}"
-                aria-pressed="false">
+        <twig:NavbarButton class="hidden sm:inline-flex"
+                           data-controller="dark-mode"
+                           data-action="dark-mode#toggle"
+                           title="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}"
+                           aria-label="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}"
+                           aria-pressed="false">
             {# Sun icon (shown in dark mode) #}
             {{ ux_icon('heroicons:sun', {class: 'w-5 h-5 hidden', 'data-dark-mode-target': 'sun'}) }}
             {# Moon icon (shown in light mode) #}
             {{ ux_icon('heroicons:moon', {class: 'w-5 h-5', 'data-dark-mode-target': 'moon'}) }}
-        </button>
+        </twig:NavbarButton>
 
         {# User Dropdown - Visible on md screens and up #}
         <twig:DropdownMenu class="hidden md:block" menu_class="w-72 sm:w-80" trigger_class="navbar-action bg-navbar-accent hover:bg-navbar-active flex text-sm rounded-2xl focus:outline-none focus:ring-2 focus:ring-navbar-ring focus:ring-offset-2 focus:ring-offset-transparent transition-all duration-300 hover:scale-105 backdrop-blur-sm max-w-xs">
@@ -49,16 +48,15 @@
         {# Mobile: Only hamburger menu button (only on small screens) #}
         <div class="md:hidden flex items-center">
             {# Mobile menu button #}
-            <button type="button"
-                    class="navbar-action bg-navbar-accent hover:bg-navbar-active inline-flex items-center justify-center p-2 rounded-2xl text-navbar-muted-foreground hover:text-navbar-foreground focus:outline-none focus:ring-2 focus:ring-navbar-ring transition-all duration-300 hover:scale-105 backdrop-blur-sm"
-                    data-dropdown-target="button"
-                    data-action="dropdown#toggle"
-                    aria-controls="mobile-menu"
-                    aria-expanded="false">
+            <twig:NavbarButton variant="filled"
+                               data-dropdown-target="button"
+                               data-action="dropdown#toggle"
+                               aria-controls="mobile-menu"
+                               aria-expanded="false">
                 <span class="sr-only">{{ "navbar.open-main-menu"|trans }}</span>
                 {{ ux_icon('heroicons:bars-3-solid', {class: 'block h-5 w-5', 'data-dropdown-target': 'iconOpen'}) }}
                 {{ ux_icon('heroicons:x-mark-solid', {class: 'hidden h-5 w-5', 'data-dropdown-target': 'iconClose'}) }}
-            </button>
+            </twig:NavbarButton>
         </div>
     </div>
 
@@ -66,23 +64,20 @@
     {# Unauthenticated User Navigation - Brand left, Login + Language Switcher right #}
     <div class="flex items-center space-x-3 ml-auto">
         {# Dark Mode Toggle #}
-        <button type="button"
-                data-controller="dark-mode"
-                data-action="dark-mode#toggle"
-                class="navbar-action inline-flex items-center justify-center p-2 rounded-2xl text-navbar-muted-foreground hover:text-navbar-foreground hover:bg-navbar-accent focus:outline-none focus:ring-2 focus:ring-navbar-ring transition-all duration-300 hover:scale-105"
-                title="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}"
-                aria-label="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}">
+        <twig:NavbarButton data-controller="dark-mode"
+                           data-action="dark-mode#toggle"
+                           title="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}"
+                           aria-label="{{ 'navbar.toggle-dark-mode'|trans|default('Toggle Dark Mode') }}">
             {# Sun icon (shown in dark mode) #}
             {{ ux_icon('heroicons:sun', {class: 'w-5 h-5 hidden', 'data-dark-mode-target': 'sun'}) }}
             {# Moon icon (shown in light mode) #}
             {{ ux_icon('heroicons:moon', {class: 'w-5 h-5', 'data-dark-mode-target': 'moon'}) }}
-        </button>
+        </twig:NavbarButton>
 
-        <a href="{{ path('login') }}"
-           class="flex items-center justify-center text-navbar-foreground hover:text-navbar-hover-foreground px-3 lg:px-4 py-2 rounded-2xl text-sm font-medium transition-all duration-300 hover:bg-navbar-accent hover:scale-105">
-            {{ ux_icon('heroicons:arrow-right-on-rectangle', {class: 'w-4 h-4 mr-2 flex-shrink-0'}) }}
+        <twig:NavbarButton variant="text" href="{{ path('login') }}">
+            {{ ux_icon('heroicons:arrow-right-on-rectangle', {class: 'size-4 shrink-0', 'aria-hidden': 'true'}) }}
             {{ "navbar_right.login"|trans }}
-        </a>
+        </twig:NavbarButton>
 
         {# Language Switcher for non-authenticated users - always visible #}
         {% include '_locale_switcher.html.twig' %}

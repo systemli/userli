@@ -1,0 +1,16 @@
+{% props href = null, variant = 'ghost' %}
+{#
+    Action on the right of the top bar: an icon button, or a link with href.
+    Variants: ghost (icon, background on hover) | filled (icon on a tinted background) |
+    text (icon and label, e.g. the sign-in link).
+#}
+{% set variants = {
+    ghost: 'p-2 text-navbar-muted-foreground hover:bg-navbar-accent hover:text-navbar-foreground',
+    filled: 'p-2 bg-navbar-accent text-navbar-muted-foreground backdrop-blur-sm hover:bg-navbar-active hover:text-navbar-foreground',
+    text: 'gap-2 px-3 py-2 text-sm font-medium text-navbar-foreground hover:bg-navbar-accent hover:text-navbar-hover-foreground lg:px-4',
+} %}
+{% set classes = 'navbar-action inline-flex items-center justify-center rounded-2xl transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-navbar-ring ' ~ (variants[variant] ?? variants.ghost) %}
+{% set tag = href ? 'a' : 'button' %}
+<{{ tag }} {% if href %}href="{{ href }}"{% else %}type="button"{% endif %} class="{{ (classes ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+</{{ tag }}>

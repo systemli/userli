@@ -29,24 +29,21 @@
 
         {# Dark Mode Toggle Section #}
         <div class="p-3 sm:p-4">
-            <button type="button"
-                    data-controller="dark-mode"
-                    data-action="dark-mode#toggle"
-                    class="flex items-center w-full px-3 sm:px-4 py-2 sm:py-3 rounded-2xl text-sm sm:text-base font-medium text-label hover:bg-accent hover:text-foreground transition-all duration-300">
-                {{ ux_icon('heroicons:sun', {class: 'w-4 h-4 sm:w-5 sm:h-5 mr-3 flex-shrink-0 hidden', 'data-dark-mode-target': 'sun'}) }}
-                {{ ux_icon('heroicons:moon', {class: 'w-4 h-4 sm:w-5 sm:h-5 mr-3 flex-shrink-0', 'data-dark-mode-target': 'moon'}) }}
+            <twig:NavLink variant="menu" class="w-full" data-controller="dark-mode" data-action="dark-mode#toggle">
+                <twig:block name="icon">
+                    {{ ux_icon('heroicons:sun', {class: 'size-4 shrink-0 hidden sm:size-5', 'aria-hidden': 'true', 'data-dark-mode-target': 'sun'}) }}
+                    {{ ux_icon('heroicons:moon', {class: 'size-4 shrink-0 sm:size-5', 'aria-hidden': 'true', 'data-dark-mode-target': 'moon'}) }}
+                </twig:block>
                 <span class="dark:hidden">{{ "navbar.dark-mode"|trans|default('Dark Mode') }}</span>
                 <span class="hidden dark:inline">{{ "navbar.light-mode"|trans|default('Light Mode') }}</span>
-            </button>
+            </twig:NavLink>
         </div>
 
         {# Logout Section #}
         <div class="p-3 sm:p-4">
-            <a href="{{ path('logout') }}"
-               class="flex items-center px-3 sm:px-4 py-2 sm:py-3 rounded-2xl text-sm sm:text-base font-medium text-destructive hover:bg-destructive-subtle hover:text-destructive-description transition-all duration-300">
-                {{ ux_icon('heroicons:arrow-right-on-rectangle', {class: 'w-4 h-4 sm:w-5 sm:h-5 mr-3 flex-shrink-0'}) }}
+            <twig:NavLink variant="menu" tone="destructive" href="{{ path('logout') }}" icon="heroicons:arrow-right-on-rectangle">
                 {{ "navbar_right.logout"|trans }}
-            </a>
+            </twig:NavLink>
         </div>
     </div>
 </div>
