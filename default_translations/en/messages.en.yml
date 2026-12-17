@@ -38,6 +38,8 @@ start:
   registration-button: Create account
   account-settings: Account settings
   account-settings-desc: Manage your password, security and mail app access.
+  account: Account
+  account-desc: Manage your account
   aliases: Aliases
   aliases-desc: Hide your identity
   vouchers: Invite codes

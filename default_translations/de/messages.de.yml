@@ -38,6 +38,8 @@ start:
   registration-button: Konto anlegen
   account-settings: Konto-Einstellungen
   account-settings-desc: Verwalte dein Passwort, deine Sicherheit und den Zugriff für Mail-Apps.
+  account: Konto
+  account-desc: Verwalte dein Konto
   aliases: Aliase
   aliases-desc: Verschleiere deine Identität
   vouchers: Einladungscodes
