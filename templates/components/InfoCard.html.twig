@@ -1,0 +1,21 @@
+{# Explains a feature next to its form: optional intro, then benefits (check) and limitations (warning).
+   items: list of {text, limit (bool, optional), link (optional {href, label})}; texts come translated. #}
+{% props title, intro = null, items = [] %}
+<twig:Card {{ ...attributes }}>
+    <twig:SectionHeader icon="heroicons:information-circle" class="mb-6" :title="title" />
+    {% if intro %}
+        <p class="mb-4 text-label">{{ intro }}</p>
+    {% endif %}
+    <ul class="space-y-3">
+        {% for item in items %}
+            {% set limit = item.limit ?? false %}
+            <li class="flex items-start">
+                {{ ux_icon(limit ? 'heroicons:exclamation-triangle-20-solid' : 'heroicons:check-circle-20-solid', {class: 'mt-0.5 mr-2 size-5 shrink-0 ' ~ (limit ? 'text-warning-icon' : 'text-success-icon'), 'aria-hidden': 'true'}) }}
+                <span class="text-label">
+                    {{- item.text -}}
+                    {% if item.link is defined %} <a href="{{ item.link.href }}" class="text-link transition-colors duration-200 hover:text-link-hover focus:underline focus:outline-none">{{ item.link.label }}</a>{% endif %}
+                </span>
+            </li>
+        {% endfor %}
+    </ul>
+</twig:Card>
