@@ -1,37 +1,42 @@
 {% extends 'base.html.twig' %}
 
 {% block content %}
+    {#
+        Render the step blocks first: a block written inside a component body belongs
+        to the component, so child templates could not override it there.
+    #}
+    {% set step_progress %}{% block step_progress %}{% endblock %}{% endset %}
+    {% set step_icon %}{% block step_icon %}{% endblock %}{% endset %}
+    {% set step_title %}{% block step_title %}{% endblock %}{% endset %}
+    {% set step_description %}{% block step_description %}{% endblock %}{% endset %}
+    {% set step_content %}{% block step_content %}{% endblock %}{% endset %}
+    {% set step_footer %}{% block step_footer %}{% endblock %}{% endset %}
+
     <div class="py-2 sm:py-4">
         <div class="max-w-lg mx-auto">
-            {# Same look as the Card component; the template blocks below cannot be nested inside a component #}
-            <div class="bg-card rounded-xl shadow-sm border border-border overflow-hidden">
-                {# Main content section #}
-                <div class="p-6 sm:p-8">
-                    {# Optional progress indicator for multi-step flows #}
-                    {% block step_progress %}{% endblock %}
+            <twig:Card class="overflow-hidden">
+                {# Optional progress indicator for multi-step flows #}
+                {{ step_progress }}
 
-                    {# Optional icon section #}
-                    <div class="flex justify-center mb-6">
-                        {% block step_icon %}{% endblock %}
-                    </div>
-
-                    {# Step header #}
-                    <div class="text-center mb-8">
-                        <h1 class="text-xl sm:text-2xl font-bold text-foreground mb-2">
-                            {% block step_title %}{% endblock %}
-                        </h1>
-                        {% block step_description %}
-                            {# Optional description that child templates can override #}
-                        {% endblock %}
-                    </div>
-
-                    {# Step content #}
-                    {% block step_content %}{% endblock %}
-
-                    {# Optional footer content within main section #}
-                    {% block step_footer %}{% endblock %}
+                {# Optional icon section #}
+                <div class="flex justify-center mb-6">
+                    {{ step_icon }}
                 </div>
-            </div>
+
+                {# Step header #}
+                <div class="text-center mb-8">
+                    <h1 class="text-xl sm:text-2xl font-bold text-foreground mb-2">
+                        {{ step_title }}
+                    </h1>
+                    {{ step_description }}
+                </div>
+
+                {# Step content #}
+                {{ step_content }}
+
+                {# Optional footer content within main section #}
+                {{ step_footer }}
+            </twig:Card>
         </div>
     </div>
 {% endblock %}

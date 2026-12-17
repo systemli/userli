@@ -6,8 +6,6 @@
 
 {% block page_subtitle %}{{ "account.twofactor.lead"|trans }}{% endblock %}
 
-{% set card_class = 'flex flex-col bg-card rounded-xl shadow-sm border border-border p-6' %}
-
 {% macro status(enabled, label, warning = false) %}
     {% if enabled and warning %}
         <twig:Badge variant="warning">
@@ -35,46 +33,49 @@
                                 :description="(user.twofactorEnabled ? 'account.twofactor.overview-enabled-description' : 'account.twofactor.enable-description')|trans" />
         </twig:Card>
 
+        {# Macros are not visible inside component bodies, so render the badges first #}
+        {% set totp_status = _self.status(user.totpAuthenticationEnabled, (user.totpAuthenticationEnabled ? "account.twofactor.enabled" : "account.twofactor.disabled")|trans) %}
+        {% set webauthn_status = _self.status(webauthn_credentials is not empty, "account.webauthn.count"|trans({'%count%': webauthn_credentials|length})) %}
+        {% set backup_status = user.twofactorEnabled ? _self.status(true, "account.twofactor.backup-count"|trans({'%count%': user.totpBackupCodes|length}), user.totpBackupCodes|length <= 2) : '' %}
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {# Authenticator app #}
-            <div class="{{ card_class }}" data-twofactor-method="totp">
+            <twig:Card class="flex flex-col p-6 sm:p-6" data-twofactor-method="totp">
                 <div class="flex items-center justify-between mb-3">
                     <div class="w-10 h-10 bg-brand-soft rounded-xl flex items-center justify-center">
                         {{ ux_icon('heroicons:device-phone-mobile', {'class': 'w-5 h-5 text-brand'}) }}
                     </div>
-                    {{ _self.status(user.totpAuthenticationEnabled, (user.totpAuthenticationEnabled ? "account.twofactor.enabled" : "account.twofactor.disabled")|trans) }}
+                    {{ totp_status }}
                 </div>
                 <h3 class="text-lg font-semibold text-foreground mb-1">{{ "account.twofactor.totp-title"|trans }}</h3>
                 <p class="text-sm text-description mb-6 flex-grow">{{ "account.twofactor.totp-description"|trans }}</p>
                 <twig:Button size="lg" class="w-full" href="{{ path('account_twofactor_totp') }}" :variant="user.totpAuthenticationEnabled ? 'outline' : 'default'">
                     {{ (user.totpAuthenticationEnabled ? "account.twofactor.totp-manage" : "account.twofactor.setup-button")|trans }}
                 </twig:Button>
-            </div>
+            </twig:Card>
 
             {# Security keys #}
-            <div class="{{ card_class }}" data-twofactor-method="webauthn">
+            <twig:Card class="flex flex-col p-6 sm:p-6" data-twofactor-method="webauthn">
                 <div class="flex items-center justify-between mb-3">
                     <div class="w-10 h-10 bg-brand-soft rounded-xl flex items-center justify-center">
                         {{ ux_icon('heroicons:key', {'class': 'w-5 h-5 text-brand'}) }}
                     </div>
-                    {{ _self.status(webauthn_credentials is not empty, "account.webauthn.count"|trans({'%count%': webauthn_credentials|length})) }}
+                    {{ webauthn_status }}
                 </div>
                 <h3 class="text-lg font-semibold text-foreground mb-1">{{ "account.webauthn.title"|trans }}</h3>
                 <p class="text-sm text-description mb-6 flex-grow">{{ "account.webauthn.lead"|trans }}</p>
                 <twig:Button size="lg" class="w-full" href="{{ path('account_webauthn') }}" :variant="webauthn_credentials is not empty ? 'outline' : 'default'">
                     {{ (webauthn_credentials is not empty ? "account.twofactor.totp-manage" : "account.twofactor.add")|trans }}
                 </twig:Button>
-            </div>
+            </twig:Card>
 
             {# Backup codes #}
-            <div class="{{ card_class }}" data-twofactor-method="backup-codes">
+            <twig:Card class="flex flex-col p-6 sm:p-6" data-twofactor-method="backup-codes">
                 <div class="flex items-center justify-between mb-3">
                     <div class="w-10 h-10 bg-brand-soft rounded-xl flex items-center justify-center">
                         {{ ux_icon('heroicons:lifebuoy', {'class': 'w-5 h-5 text-brand'}) }}
                     </div>
-                    {% if user.twofactorEnabled %}
-                        {{ _self.status(true, "account.twofactor.backup-count"|trans({'%count%': user.totpBackupCodes|length}), user.totpBackupCodes|length <= 2) }}
-                    {% endif %}
+                    {{ backup_status }}
                 </div>
                 <h3 class="text-lg font-semibold text-foreground mb-1">{{ "account.twofactor.backup-ack-lead"|trans }}</h3>
                 <p class="text-sm text-description mb-6 flex-grow">
@@ -85,7 +86,7 @@
                         {{ "account.twofactor.backup-regenerate-short"|trans }}
                     </twig:Button>
                 {% endif %}
-            </div>
+            </twig:Card>
         </div>
 
         {% include 'Account/_twofactor_info.html.twig' %}
