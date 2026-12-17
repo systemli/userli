@@ -205,6 +205,28 @@ class ComponentsTest extends KernelTestCase
         self::assertStringContainsString('<button type="button"', $button);
         self::assertStringContainsString('focus:ring-destructive', $button);
         self::assertStringNotContainsString('focus:ring-ring', $button);
+        self::assertStringNotContainsString('<h2', $button);
+
+        $tile = (string) $this->renderTwigComponent('LinkCard', [
+            'href' => '/account/settings',
+            'tone' => 'muted',
+            'icon' => 'heroicons:cog-6-tooth',
+            'iconSize' => 'lg',
+            'title' => 'Settings',
+            'description' => 'Manage your account',
+            'descriptionId' => 'settings-desc',
+        ], content: '<span>Badge</span>');
+        self::assertStringContainsString('aria-describedby="settings-desc"', $tile);
+        self::assertStringContainsString('flex flex-col', $tile);
+        self::assertStringContainsString('size-16', $tile);
+        self::assertStringContainsString('bg-subtle group-hover:bg-muted', $tile);
+        self::assertStringContainsString('group-hover:text-label">Settings</h2>', $tile);
+        self::assertStringContainsString('<p id="settings-desc" class="text-sm leading-relaxed text-description">Manage your account</p>', $tile);
+        self::assertStringContainsString('<span>Badge</span>', $tile);
+
+        $plain = (string) $this->renderTwigComponent('LinkCard', ['href' => '/', 'icon' => 'heroicons:key', 'title' => 'Key']);
+        self::assertStringContainsString('size-12', $plain);
+        self::assertStringNotContainsString('mt-4 flex grow', $plain);
     }
 
     public function testInfoCard(): void

@@ -12,175 +12,73 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr place-content-center">
 
         {# Password Change card #}
-        <div class="group h-full">
-            <twig:LinkCard href="{{ path('account_password') }}" aria-describedby="password-desc" class="flex flex-col">
-                <div class="flex flex-col h-full p-6 text-center">
-                    <div class="flex-shrink-0">
-                        <div class="w-12 h-12 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
-                            {{ ux_icon('heroicons:key', {class: 'w-full h-full text-brand'}) }}
-                        </div>
-                        <h2 class="text-lg font-semibold text-foreground mb-2 group-hover:text-link transition-colors duration-200">
-                            {{ "account.password.title"|trans }}
-                        </h2>
-                        <p id="password-desc" class="text-sm text-description leading-relaxed mb-4">
-                            {{ "account.password.desc"|trans }}
-                        </p>
-                    </div>
-                    <div class="flex-grow flex justify-center items-end">
-                        <div class="flex-shrink-0">
-                            {% if hasNotifications('password_compromised') %}
-                                <twig:Badge variant="destructive">
-                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'aria-hidden': 'true'}) }}
-                                    {{ 'notifications.password_compromised.title'|trans }}
-                                </twig:Badge>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-            </twig:LinkCard>
-        </div>
+        <twig:LinkCard href="{{ path('account_password') }}" icon="heroicons:key"
+                       title="{{ 'account.password.title'|trans }}" description="{{ 'account.password.desc'|trans }}" descriptionId="password-desc">
+            {% if hasNotifications('password_compromised') %}
+                <twig:Badge variant="destructive">
+                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'aria-hidden': 'true'}) }}
+                    {{ 'notifications.password_compromised.title'|trans }}
+                </twig:Badge>
+            {% endif %}
+        </twig:LinkCard>
 
         {# Two Factor Authentication card #}
-        <div class="group h-full">
-            <twig:LinkCard href="{{ path('account_twofactor') }}" aria-describedby="twofactor-desc" class="flex flex-col">
-                <div class="flex flex-col h-full p-6 text-center">
-                    <div class="flex-shrink-0">
-                        <div class="w-12 h-12 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
-                            {{ ux_icon('heroicons:lock-closed', {class: 'w-full h-full text-brand'}) }}
-                        </div>
-                        <h2 class="text-lg font-semibold text-foreground mb-2 group-hover:text-link transition-colors duration-200">
-                            {{ "account.twofactor.title"|trans }}
-                        </h2>
-                        <p id="twofactor-desc" class="text-sm text-description leading-relaxed mb-4">
-                            {{ "account.twofactor.desc"|trans }}
-                        </p>
-                    </div>
-                    <div class="flex-grow flex justify-center items-end">
-                        <div class="flex-shrink-0">
-                            {% if user.twofactorEnabled %}
-                                <twig:Badge variant="success">
-                                    {{ ux_icon('heroicons:check-circle-20-solid', {'aria-hidden': 'true'}) }}
-                                    {{ "account.twofactor.enabled"|trans }}
-                                </twig:Badge>
-                            {% else %}
-                                <twig:Badge variant="warning">
-                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'aria-hidden': 'true'}) }}
-                                    {{ "account.twofactor.disabled"|trans }}
-                                </twig:Badge>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-            </twig:LinkCard>
-        </div>
+        <twig:LinkCard href="{{ path('account_twofactor') }}" icon="heroicons:lock-closed"
+                       title="{{ 'account.twofactor.title'|trans }}" description="{{ 'account.twofactor.desc'|trans }}" descriptionId="twofactor-desc">
+            {% if user.twofactorEnabled %}
+                <twig:Badge variant="success">
+                    {{ ux_icon('heroicons:check-circle-20-solid', {'aria-hidden': 'true'}) }}
+                    {{ "account.twofactor.enabled"|trans }}
+                </twig:Badge>
+            {% else %}
+                <twig:Badge variant="warning">
+                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'aria-hidden': 'true'}) }}
+                    {{ "account.twofactor.disabled"|trans }}
+                </twig:Badge>
+            {% endif %}
+        </twig:LinkCard>
 
         {# Recovery Token card #}
-        <div class="group h-full">
-            <twig:LinkCard href="{{ path('account_recovery_token') }}" aria-describedby="recovery-desc" class="flex flex-col">
-                <div class="flex flex-col h-full p-6 text-center">
-                    <div class="flex-shrink-0">
-                        <div class="w-12 h-12 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
-                            {{ ux_icon('heroicons:shield-check', {class: 'w-full h-full text-brand'}) }}
-                        </div>
-                        <h2 class="text-lg font-semibold text-foreground mb-2 group-hover:text-link transition-colors duration-200">
-                            {{ "account.recovery.title"|trans }}
-                        </h2>
-                        <p id="recovery-desc" class="text-sm text-description leading-relaxed mb-4">
-                            {{ "account.recovery.desc"|trans }}
-                        </p>
-                    </div>
-                    <div class="flex-grow flex justify-center items-end">
-                        <div class="flex-shrink-0">
-                            {% if user.hasRecoverySecretBox %}
-                                <twig:Badge variant="success">
-                                    {{ ux_icon('heroicons:check-circle-20-solid', {'aria-hidden': 'true'}) }}
-                                    {{ "account.recovery.configured"|trans }}
-                                </twig:Badge>
-                            {% else %}
-                                <twig:Badge variant="neutral">
-                                    {{ ux_icon('heroicons:x-circle-20-solid', {'aria-hidden': 'true'}) }}
-                                    {{ "account.recovery.not-configured"|trans }}
-                                </twig:Badge>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-            </twig:LinkCard>
-        </div>
+        <twig:LinkCard href="{{ path('account_recovery_token') }}" icon="heroicons:shield-check"
+                       title="{{ 'account.recovery.title'|trans }}" description="{{ 'account.recovery.desc'|trans }}" descriptionId="recovery-desc">
+            {% if user.hasRecoverySecretBox %}
+                <twig:Badge variant="success">
+                    {{ ux_icon('heroicons:check-circle-20-solid', {'aria-hidden': 'true'}) }}
+                    {{ "account.recovery.configured"|trans }}
+                </twig:Badge>
+            {% else %}
+                <twig:Badge variant="neutral">
+                    {{ ux_icon('heroicons:x-circle-20-solid', {'aria-hidden': 'true'}) }}
+                    {{ "account.recovery.not-configured"|trans }}
+                </twig:Badge>
+            {% endif %}
+        </twig:LinkCard>
 
         {# App Passwords card #}
-        <div class="group h-full">
-            <twig:LinkCard href="{{ path('account_app_passwords') }}" aria-describedby="app-passwords-desc" class="flex flex-col">
-                <div class="flex flex-col h-full p-6 text-center">
-                    <div class="flex-shrink-0">
-                        <div class="w-12 h-12 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
-                            {{ ux_icon('heroicons:device-phone-mobile', {class: 'w-full h-full text-brand'}) }}
-                        </div>
-                        <h2 class="text-lg font-semibold text-foreground mb-2 group-hover:text-link transition-colors duration-200">
-                            {{ "account.app-passwords.title"|trans }}
-                        </h2>
-                        <p id="app-passwords-desc" class="text-sm text-description leading-relaxed mb-4">
-                            {{ "account.app-passwords.desc"|trans }}
-                        </p>
-                    </div>
-                </div>
-            </twig:LinkCard>
-        </div>
+        <twig:LinkCard href="{{ path('account_app_passwords') }}" icon="heroicons:device-phone-mobile"
+                       title="{{ 'account.app-passwords.title'|trans }}" description="{{ 'account.app-passwords.desc'|trans }}" descriptionId="app-passwords-desc" />
 
         {% if not is_granted('ROLE_SPAM') %}
             {# OpenPGP card #}
-            <div class="group h-full">
-                <twig:LinkCard href="{{ path('openpgp') }}" aria-describedby="openpgp-desc" class="flex flex-col">
-                    <div class="flex flex-col h-full p-6 text-center">
-                        <div class="flex-shrink-0">
-                            <div class="w-12 h-12 mx-auto mb-4 p-3 bg-brand-subtle rounded-xl group-hover:bg-brand-subtle-hover transition-colors duration-200">
-                                {{ ux_icon('heroicons:shield-exclamation', {class: 'w-full h-full text-brand'}) }}
-                            </div>
-                            <h2 class="text-lg font-semibold text-foreground mb-2 group-hover:text-link transition-colors duration-200">
-                                {{ "account.openpgp.title"|trans }}
-                            </h2>
-                            <p id="openpgp-desc" class="text-sm text-description leading-relaxed mb-4">
-                                {{ "account.openpgp.desc"|trans }}
-                            </p>
-                        </div>
-                        <div class="flex-grow flex justify-center items-end">
-                            <div class="flex-shrink-0">
-                                {% if openpgp_key %}
-                                    <twig:Badge variant="success">
-                                        {{ ux_icon('heroicons:check-circle-20-solid', {'aria-hidden': 'true'}) }}
-                                        {{ "account.openpgp.configured"|trans }}
-                                    </twig:Badge>
-                                {% else %}
-                                    <twig:Badge variant="neutral">
-                                        {{ ux_icon('heroicons:x-circle-20-solid', {'aria-hidden': 'true'}) }}
-                                        {{ "account.openpgp.not-configured"|trans }}
-                                    </twig:Badge>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-                </twig:LinkCard>
-            </div>
+            <twig:LinkCard href="{{ path('openpgp') }}" icon="heroicons:shield-exclamation"
+                           title="{{ 'account.openpgp.title'|trans }}" description="{{ 'account.openpgp.desc'|trans }}" descriptionId="openpgp-desc">
+                {% if openpgp_key %}
+                    <twig:Badge variant="success">
+                        {{ ux_icon('heroicons:check-circle-20-solid', {'aria-hidden': 'true'}) }}
+                        {{ "account.openpgp.configured"|trans }}
+                    </twig:Badge>
+                {% else %}
+                    <twig:Badge variant="neutral">
+                        {{ ux_icon('heroicons:x-circle-20-solid', {'aria-hidden': 'true'}) }}
+                        {{ "account.openpgp.not-configured"|trans }}
+                    </twig:Badge>
+                {% endif %}
+            </twig:LinkCard>
         {% endif %}
 
         {# Account Deletion card #}
-        <div class="group h-full">
-            <twig:LinkCard id="delete-account-button" data-action="modal#open" aria-describedby="delete-desc" tone="destructive" class="flex flex-col w-full">
-                <div class="flex flex-col h-full p-6 text-center">
-                    <div class="flex-shrink-0">
-                        <div class="w-12 h-12 mx-auto mb-4 p-3 bg-destructive-subtle rounded-xl group-hover:bg-destructive-soft transition-colors duration-200">
-                            {{ ux_icon('heroicons:trash', {class: 'w-full h-full text-destructive'}) }}
-                        </div>
-                        <h2 class="text-lg font-semibold text-foreground mb-2 group-hover:text-destructive transition-colors duration-200">
-                            {{ "account.delete.title"|trans }}
-                        </h2>
-                        <p id="delete-desc" class="text-sm text-description leading-relaxed mb-4">
-                            {{ "account.delete.desc"|trans }}
-                        </p>
-                    </div>
-                </div>
-            </twig:LinkCard>
-        </div>
+        <twig:LinkCard id="delete-account-button" data-action="modal#open" tone="destructive" icon="heroicons:trash"
+                       title="{{ 'account.delete.title'|trans }}" description="{{ 'account.delete.desc'|trans }}" descriptionId="delete-desc" />
     </div>
 
     {# Delete account modal #}

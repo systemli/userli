@@ -1,16 +1,41 @@
-{# Clickable card for dashboard tiles: a link with href, otherwise a button (type="button").
-   Lifts on hover; tone sets the hover border and focus ring. Layout classes (block, flex flex-col) come from the caller. #}
-{% props href = null, tone = 'neutral' %}
+{#
+    Clickable card for dashboard tiles: a link with href, otherwise a button (type="button").
+    Lifts on hover; tone sets the hover border, focus ring and the tile colors.
+    With icon and title it renders the tile itself: icon box, heading, description, and the
+    component content (e.g. a status badge) pinned to the bottom. Without them it is only the frame.
+    Props: href, tone (neutral | muted | success | destructive), icon (ux_icon name), title,
+    description, descriptionId (sets aria-describedby), iconSize (md | lg).
+#}
+{% props href = null, tone = 'neutral', icon = null, title = null, description = null, descriptionId = null, iconSize = 'md' %}
 {% set tones = {
-    neutral: 'hover:border-interactive-hover-border focus:ring-ring',
-    muted: 'hover:border-control-border focus:ring-ring',
-    success: 'hover:border-success-subtle-border focus:ring-success',
-    destructive: 'hover:border-destructive-subtle-border focus:ring-destructive',
+    neutral: {card: 'hover:border-interactive-hover-border focus:ring-ring', box: 'bg-brand-subtle group-hover:bg-brand-subtle-hover', icon: 'text-brand', title: 'group-hover:text-link'},
+    muted: {card: 'hover:border-control-border focus:ring-ring', box: 'bg-subtle group-hover:bg-muted', icon: 'text-description', title: 'group-hover:text-label'},
+    success: {card: 'hover:border-success-subtle-border focus:ring-success', box: 'bg-success-subtle group-hover:bg-success-soft', icon: 'text-success', title: 'group-hover:text-success'},
+    destructive: {card: 'hover:border-destructive-subtle-border focus:ring-destructive', box: 'bg-destructive-subtle group-hover:bg-destructive-soft', icon: 'text-destructive', title: 'group-hover:text-destructive'},
 } %}
-{% set classes = 'h-full rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background '
-    ~ (tones[tone] ?? tones.neutral) %}
+{% set t = tones[tone] ?? tones.neutral %}
+{% set classes = 'group h-full rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background ' ~ t.card ~ (title ? ' flex flex-col' : '') %}
 {% set tag = href ? 'a' : 'button' %}
+{% set body %}{% block content %}{% endblock %}{% endset %}
 <{{ tag }} {% if href %}href="{{ href }}"{% else %}type="button"{% endif %}
+    {%- if descriptionId %} aria-describedby="{{ descriptionId }}"{% endif %}
     class="{{ (classes ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
-    {%- block content %}{% endblock -%}
+    {%- if title -%}
+        <div class="flex h-full w-full flex-col p-6 text-center">
+            {% if icon %}
+                <div class="{{ iconSize == 'lg' ? 'size-16' : 'size-12' }} mx-auto mb-4 shrink-0 rounded-xl p-3 transition-colors duration-200 {{ t.box }}">
+                    {{ ux_icon(icon, {class: 'size-full ' ~ t.icon, 'aria-hidden': 'true'}) }}
+                </div>
+            {% endif %}
+            <h2 class="mb-2 text-lg font-semibold text-foreground transition-colors duration-200 {{ t.title }}">{{ title }}</h2>
+            {% if description %}
+                <p {% if descriptionId %}id="{{ descriptionId }}" {% endif %}class="text-sm leading-relaxed text-description">{{ description }}</p>
+            {% endif %}
+            {% if body|trim is not empty %}
+                <div class="mt-4 flex grow items-end justify-center"><div>{{ body }}</div></div>
+            {% endif %}
+        </div>
+    {%- else -%}
+        {{ body }}
+    {%- endif -%}
 </{{ tag }}>
