@@ -14,7 +14,7 @@
     </twig:block>
 
     {# Upload form #}
-    {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
+    {{ form_start(form, {'attr': {'class': 'flex flex-col gap-6'}}) }}
 
     {# Hidden email field – populated by the Stimulus controller #}
     {{ form_widget(form.email, {'attr': {'data-modal-target': 'emailField'}}) }}
@@ -58,12 +58,12 @@
             {{ form_widget(form.keyText, {'attr': {'class': 'shadow-sm placeholder-placeholder focus:border-transparent font-mono text-sm', 'rows': '8', 'placeholder': 'openpgp-key-text-placeholder'|trans}}) }}
         </div>
 
-        <div class="flex justify-end gap-3 pt-2">
+        <twig:Dialog:Footer class="pt-2">
             <twig:Button variant="outline" size="lg" type="button" data-action="modal#close">
                 {{ "delete.cancel"|trans }}
             </twig:Button>
             {{ form_widget(form.submit) }}
-        </div>
+        </twig:Dialog:Footer>
     </div>
 
     {{ form_end(form) }}
