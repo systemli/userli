@@ -57,37 +57,18 @@
             {% endfor %}
         </div>
     </twig:DropdownMenu>
-{% endif %}
-{# Fallback for browsers without JavaScript - only in main navigation mode #}
-{% if not (dropdown_style is defined and dropdown_style) %}
-<noscript>
-    <div class="relative inline-block text-left">
-        <select
-            data-controller="navigate"
-            data-action="change->navigate#go"
-            class="bg-navbar text-navbar-foreground text-sm border-navbar-border rounded-2xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-navbar-ring backdrop-blur-md"
-            aria-label="{{ 'navbar.select-language'|trans }}"
-        >
-            <option value="">{{ app.request.locale|upper }}</option>
-            {% for locale in locales %}
-                {% if locale != app.request.locale %}
-                    <option value="{{ path(route, params|merge({ _locale: locale })) }}">
-                        {% set locale_names = {
-                            'en': 'English',
-                            'de': 'Deutsch',
-                            'fr': 'Français',
-                            'es': 'Español',
-                            'it': 'Italiano',
-                            'pt': 'Português',
-                            'nb': 'Norsk',
-                            'gsw': 'Alemannisch',
-                        } %}
-                        {{ locale_names[locale] ?? locale|upper }}
-                    </option>
-                {% endif %}
-            {% endfor %}
-        </select>
-    </div>
-</noscript>
 
+    {# Without JavaScript the dropdown cannot open: offer the languages as plain links #}
+    <noscript>
+        <div class="flex flex-wrap items-center gap-1" role="group" aria-label="{{ 'navbar.select-language'|trans }}">
+            {% for locale in locales %}
+                {% set current = locale == app.request.locale %}
+                <a href="{{ path(route, params|merge({ _locale: locale })) }}" hreflang="{{ locale|replace({'_': '-'}) }}" title="{{ locale_names[locale] ?? locale|upper }}"
+                   {%- if current %} aria-current="true"{% endif %}
+                   class="rounded-2xl px-2 py-1 text-xs font-medium transition-colors duration-300 {{ current ? 'bg-navbar-active text-navbar-foreground' : 'text-navbar-muted-foreground hover:bg-navbar-accent hover:text-navbar-foreground' }}">
+                    {{- locale|upper -}}
+                </a>
+            {% endfor %}
+        </div>
+    </noscript>
 {% endif %}
