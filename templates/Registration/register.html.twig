@@ -46,8 +46,7 @@
                     <div class="px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
                         {# Form errors with improved accessibility #}
                         {% if form.vars.errors|length > 0 %}
-                            <twig:Alert variant="destructive" icon="heroicons:x-circle" class="mb-6" role="alert" aria-live="polite">
-                                <h3 class="text-sm font-medium text-destructive-subtle-foreground mb-1">{{ "form.errors-found"|trans }}</h3>
+                            <twig:Alert variant="destructive" icon="heroicons:x-circle" class="mb-6" role="alert" aria-live="polite" title="{{ 'form.errors-found'|trans }}">
                                 <ul class="text-sm text-destructive-description space-y-1">
                                     {% for error in form.vars.errors %}
                                         <li>{{ error.message|trans }}</li>
