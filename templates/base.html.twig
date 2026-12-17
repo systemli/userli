@@ -28,7 +28,7 @@
         })();
     </script>
 </head>
-<body class="bg-background transition-colors duration-200">
+<body class="flex min-h-screen flex-col bg-background transition-colors duration-200">
     {# Skip link for keyboard users #}
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-popover focus:text-popover-foreground focus:rounded-lg focus:shadow-lg focus:ring-2 focus:ring-ring">
         {{ 'accessibility.skip-to-content'|trans }}
@@ -39,7 +39,7 @@
     {% endblock %}
 
     {% block container %}
-        <main id="main-content" class="max-w-7xl mx-auto px-4 py-6">
+        <main id="main-content" class="w-full max-w-7xl flex-1 mx-auto px-4 py-6">
             {% block flashes %}
                 {% include '_flashes.html.twig' %}
             {% endblock flashes %}
@@ -71,6 +71,10 @@
 
         </main>
     {% endblock %}
+
+    {% block footer %}
+        {% include '_footer.html.twig' %}
+    {% endblock footer %}
 
     {% block foot_script %}
     {% endblock foot_script %}
