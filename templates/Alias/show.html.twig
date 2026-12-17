@@ -77,20 +77,15 @@
                                 </div>
                                 {{ form_end(custom_alias_form) }}
                             {% else %}
-                                <div class="mb-6 p-4 bg-warning-subtle border border-warning-subtle-border rounded-md">
-                                    <div class="flex">
-                                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-warning-icon mt-0.5 mr-3'}) }}
-                                        <div>
-                                            <h3 class="text-sm font-medium text-warning-subtle-foreground">{{ "index.alias-limit-reached"|trans }}</h3>
-                                            <p class="text-sm text-warning-description mt-1">
-                                                {{ "index.alias-limit"|trans({
-                                                    '%alias_limit%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_CUSTOM'),
-                                                    '%alias_type%': 'custom'|trans
-                                                }) }} {{ "index.alias-deletion-custom"|trans }}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
+                                <twig:Alert variant="warning" icon="heroicons:exclamation-triangle" class="mb-6">
+                                    <h3 class="text-sm font-medium text-warning-subtle-foreground">{{ "index.alias-limit-reached"|trans }}</h3>
+                                    <p class="text-sm text-warning-description mt-1">
+                                        {{ "index.alias-limit"|trans({
+                                            '%alias_limit%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_CUSTOM'),
+                                            '%alias_type%': 'custom'|trans
+                                        }) }} {{ "index.alias-deletion-custom"|trans }}
+                                    </p>
+                                </twig:Alert>
                             {% endif %}
                             </div>
 
@@ -105,7 +100,7 @@
                                             <div class="flex-1 min-w-0">
                                                 <span class="font-mono text-sm text-foreground truncate block font-stretch-semi-condensed" title="{{ alias.source }}">{{ alias.source }}</span>
                                                 {% if alias.note %}
-                                                    <span class="mt-1 inline-flex items-center px-2 py-0.5 rounded text-xs bg-brand-soft text-info-subtle-foreground" title="{{ alias.note }}">{{ alias.note|u.truncate(40, '…') }}</span>
+                                                    <twig:Badge variant="brand" class="mt-1" title="{{ alias.note }}">{{ alias.note|u.truncate(40, '…') }}</twig:Badge>
                                                 {% endif %}
                                             </div>
                                             <div class="flex items-center space-x-2 flex-shrink-0">
@@ -196,20 +191,15 @@
                                 </div>
                                 {{ form_end(random_alias_form) }}
                             {% else %}
-                                <div class="mb-6 p-4 bg-warning-subtle border border-warning-subtle-border rounded-md">
-                                    <div class="flex">
-                                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-warning-icon mt-0.5 mr-3'}) }}
-                                        <div>
-                                            <h3 class="text-sm font-medium text-warning-subtle-foreground">{{ "index.alias-limit-reached"|trans }}</h3>
-                                            <p class="text-sm text-warning-description mt-1">
-                                                {{ "index.alias-limit"|trans({
-                                                    '%alias_limit%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_RANDOM'),
-                                                    '%alias_type%': 'random'|trans
-                                                }) }} {{ "index.alias-deletion-random"|trans }}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
+                                <twig:Alert variant="warning" icon="heroicons:exclamation-triangle" class="mb-6">
+                                    <h3 class="text-sm font-medium text-warning-subtle-foreground">{{ "index.alias-limit-reached"|trans }}</h3>
+                                    <p class="text-sm text-warning-description mt-1">
+                                        {{ "index.alias-limit"|trans({
+                                            '%alias_limit%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_RANDOM'),
+                                            '%alias_type%': 'random'|trans
+                                        }) }} {{ "index.alias-deletion-random"|trans }}
+                                    </p>
+                                </twig:Alert>
                             {% endif %}
                             </div>
 
@@ -224,7 +214,7 @@
                                             <div class="flex-1 min-w-0">
                                                 <span class="font-mono text-sm text-foreground truncate block font-stretch-semi-condensed" title="{{ alias.source }}">{{ alias.source }}</span>
                                                 {% if alias.note %}
-                                                    <span class="mt-1 inline-flex items-center px-2 py-0.5 rounded text-xs bg-brand-soft text-info-subtle-foreground" title="{{ alias.note }}">{{ alias.note|u.truncate(40, '…') }}</span>
+                                                    <twig:Badge variant="brand" class="mt-1" title="{{ alias.note }}">{{ alias.note|u.truncate(40, '…') }}</twig:Badge>
                                                 {% endif %}
                                             </div>
                                             <div class="flex items-center space-x-2 flex-shrink-0">

@@ -39,12 +39,12 @@
                 {label: 'admin.table.actions', align: 'right'},
             ]">
                 {% for delivery in deliveries %}
-                    <tr class="hover:bg-subtle">
-                        <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ delivery.id }}</td>
-                        <td class="px-4 py-3">
+                    <twig:Table:Row>
+                        <twig:Table:Cell class="hidden xl:table-cell whitespace-nowrap text-sm font-medium">{{ delivery.id }}</twig:Table:Cell>
+                        <twig:Table:Cell>
                             <twig:Badge variant="brand">{{ delivery.type }}</twig:Badge>
-                        </td>
-                        <td class="px-4 py-3">
+                        </twig:Table:Cell>
+                        <twig:Table:Cell>
                             {% if delivery.success %}
                                 <twig:Badge variant="success">{{ 'admin.webhook.deliveries.status.delivered'|trans }}</twig:Badge>
                             {% elseif delivery.error %}
@@ -52,11 +52,11 @@
                             {% else %}
                                 <twig:Badge>{{ 'admin.webhook.deliveries.status.pending'|trans }}</twig:Badge>
                             {% endif %}
-                        </td>
-                        <td class="px-4 py-3 text-sm text-caption">
+                        </twig:Table:Cell>
+                        <twig:Table:Cell class="text-sm text-caption">
                             {{ delivery.dispatchedTime|format_datetime('none', 'medium') }}
-                        </td>
-                        <td class="px-4 py-3 text-right">
+                        </twig:Table:Cell>
+                        <twig:Table:Cell align="right">
                             <span class="inline-flex items-center rounded-lg border border-subtle-border divide-x divide-subtle-border">
                                 <twig:RowAction icon="heroicons:eye" label="{{ 'admin.webhook.deliveries.detail.action'|trans }}" href="{{ path('admin_webhook_delivery_show', {id: delivery.id}) }}" grouped />
                                 {% if delivery.error and not delivery.success %}
@@ -71,8 +71,8 @@
                                     </form>
                                 {% endif %}
                             </span>
-                        </td>
-                    </tr>
+                        </twig:Table:Cell>
+                    </twig:Table:Row>
                 {% else %}
                     <tr>
                         <td colspan="5"
@@ -81,28 +81,15 @@
                 {% endfor %}
             </twig:Table>
 
-            {% if totalPages > 1 %}
-                <div class="mt-6 flex items-center justify-between border-t border-border pt-4">
-                    <div class="text-sm text-muted-foreground">
-                        {{ 'admin.webhook.deliveries.pagination.total'|trans({'%count%': total}) }}
-                    </div>
-                    <div class="flex gap-2">
-                        {% if page > 1 %}
-                            <twig:Button variant="outline" size="sm" href="{{ path('admin_webhook_delivery_index', {id: endpoint.id, page: page - 1, status: status, eventType: eventType}|filter(v => v)) }}">
-                                {{ ux_icon('heroicons:chevron-left', {class: 'size-4'}) }} {{ 'admin.webhook.deliveries.pagination.newer'|trans }}
-                            </twig:Button>
-                        {% endif %}
-                        <span class="inline-flex items-center px-3 py-1.5 text-sm text-muted-foreground">
-                            {{ 'admin.webhook.deliveries.pagination.page'|trans({'%page%': page, '%totalPages%': totalPages}) }}
-                        </span>
-                        {% if page < totalPages %}
-                            <twig:Button variant="outline" size="sm" href="{{ path('admin_webhook_delivery_index', {id: endpoint.id, page: page + 1, status: status, eventType: eventType}|filter(v => v)) }}">
-                                {{ 'admin.webhook.deliveries.pagination.older'|trans }} {{ ux_icon('heroicons:chevron-right', {class: 'size-4'}) }}
-                            </twig:Button>
-                        {% endif %}
-                    </div>
-                </div>
-            {% endif %}
+            {{ component('Pagination', {
+                index_route: 'admin_webhook_delivery_index',
+                total_key: 'admin.webhook.deliveries.pagination.total',
+                previous_key: 'admin.webhook.deliveries.pagination.newer',
+                next_key: 'admin.webhook.deliveries.pagination.older',
+                page_key: 'admin.webhook.deliveries.pagination.page',
+                pagination: {page: page, total: total, totalPages: totalPages},
+                extra_params: {id: endpoint.id, status: status, eventType: eventType},
+            }) }}
 
         {% if deliveries|filter(d => d.error and not d.success)|length > 0 %}
             {% include '_confirm_modal.html.twig' with {

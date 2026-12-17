@@ -69,20 +69,14 @@
 
             {# Warning banners #}
             {% if stats.password_compromised %}
-                <div class="mb-4 p-4 bg-warning-subtle border border-warning-subtle-border rounded-lg">
-                    <div class="flex items-center">
-                        {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon mr-2 shrink-0'}) }}
-                        <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.user.show.password_compromised'|trans }}</p>
-                    </div>
-                </div>
+                <twig:Alert variant="warning" icon="heroicons:exclamation-triangle" class="mb-4">
+                    <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.user.show.password_compromised'|trans }}</p>
+                </twig:Alert>
             {% endif %}
             {% if user.passwordChangeRequired %}
-                <div class="mb-4 p-4 bg-warning-subtle border border-warning-subtle-border rounded-lg">
-                    <div class="flex items-center">
-                        {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon mr-2 shrink-0'}) }}
-                        <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.user.show.password_change_required_warning'|trans }}</p>
-                    </div>
-                </div>
+                <twig:Alert variant="warning" icon="heroicons:exclamation-triangle" class="mb-4">
+                    <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.user.show.password_change_required_warning'|trans }}</p>
+                </twig:Alert>
             {% endif %}
 
             {# User properties — compact info bar #}

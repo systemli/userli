@@ -46,19 +46,14 @@
                     <div class="px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
                         {# Form errors with improved accessibility #}
                         {% if form.vars.errors|length > 0 %}
-                            <div class="mb-6 p-4 rounded-lg bg-destructive-subtle border border-destructive-subtle-border" role="alert" aria-live="polite">
-                                <div class="flex items-start">
-                                    {{ ux_icon('heroicons:x-circle', {'class': 'w-5 h-5 text-destructive-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-                                    <div>
-                                        <h3 class="text-sm font-medium text-destructive-subtle-foreground mb-1">{{ "form.errors-found"|trans }}</h3>
-                                        <ul class="text-sm text-destructive-description space-y-1">
-                                            {% for error in form.vars.errors %}
-                                                <li>{{ error.message|trans }}</li>
-                                            {% endfor %}
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
+                            <twig:Alert variant="destructive" icon="heroicons:x-circle" class="mb-6" role="alert" aria-live="polite">
+                                <h3 class="text-sm font-medium text-destructive-subtle-foreground mb-1">{{ "form.errors-found"|trans }}</h3>
+                                <ul class="text-sm text-destructive-description space-y-1">
+                                    {% for error in form.vars.errors %}
+                                        <li>{{ error.message|trans }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </twig:Alert>
                         {% endif %}
 
                         {# Registration form with semantic HTML and accessibility features #}

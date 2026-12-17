@@ -8,20 +8,11 @@
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:key" title="{{ 'admin.api.table.title'|trans }}" description="{{ 'admin.api.table.description'|trans }}" />
 
             {% if newToken is defined and newToken is not null %}
-                <div class="bg-success-subtle border border-success-subtle-border rounded-lg p-4 mb-6">
-                    <div class="flex items-center mb-3">
-                        {{ ux_icon('heroicons:check-circle', {class: 'w-5 h-5 text-success mr-2'}) }}
-                        <span class="text-sm font-medium text-success-subtle-foreground">{{ "admin.api.created.title"|trans }}</span>
-                    </div>
-                    <p class="mb-3 text-sm text-success-subtle-foreground">{{ "admin.api.created.description"|trans }}</p>
-                    <div class="flex items-center bg-input-background border border-success-subtle-border rounded-lg p-3"
-                         data-controller="clipboard">
-                        <pre data-clipboard-target="source" class="flex-1 text-sm font-mono text-foreground mr-3 whitespace-pre-wrap break-all">{{ newToken }}</pre>
-                        <twig:Button variant="success" size="sm" type="button" data-controller="tooltip" data-clipboard-target="button" data-action="clipboard#copy" title="{{ 'copy-to-clipboard'|trans }}" aria-label="{{ 'copy-to-clipboard'|trans }}" class="shrink-0 rounded py-2">
-                            {{ ux_icon('heroicons:clipboard', {class: 'w-4 h-4'}) }}
-                        </twig:Button>
-                    </div>
-                </div>
+                <twig:Alert variant="success" icon="heroicons:check-circle" class="mb-6">
+                    <p class="mb-1 font-medium">{{ "admin.api.created.title"|trans }}</p>
+                    <p class="mb-3">{{ "admin.api.created.description"|trans }}</p>
+                    <twig:CopyField :value="newToken" />
+                </twig:Alert>
             {% endif %}
 
             <div class="mb-6">
@@ -43,12 +34,12 @@
                     {label: 'admin.table.actions', align: 'right'},
                 ]">
                     {% for token in tokens %}
-                        <tr class="hover:bg-subtle">
-                            <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="hidden xl:table-cell whitespace-nowrap text-sm font-medium">
                                 {{ token.id }}
-                            </td>
-                            <td class="px-4 py-3 text-sm font-mono text-foreground max-w-xs truncate" title="{{ token.name|e }}">{{ token.name|e }}</td>
-                            <td class="px-4 py-3">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono max-w-xs truncate" title="{{ token.name }}">{{ token.name|e }}</twig:Table:Cell>
+                            <twig:Table:Cell>
                                 <div class="flex flex-wrap gap-1">
                                     {% for scope in token.scopes %}
                                         <twig:Badge variant="brand">
@@ -56,18 +47,18 @@
                                         </twig:Badge>
                                     {% endfor %}
                                 </div>
-                            </td>
-                            <td class="px-4 py-3 text-sm text-caption">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm text-caption">
                                 {{ token.creationTime|format_datetime('short', 'short') }}
-                            </td>
-                            <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell class="hidden xl:table-cell text-sm text-caption">
                                 {% if token.lastUsedTime %}
                                     {{ token.lastUsedTime|format_datetime('short', 'short') }}
                                 {% else %}
                                     <span class="text-placeholder italic">{{ "admin.api.table.never-used"|trans }}</span>
                                 {% endif %}
-                            </td>
-                            <td class="px-4 py-3 text-right">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell align="right">
                                 <form method="POST"
                                       action="{{ path('admin_api_delete', {'id': token.id}) }}"
                                       data-action="submit->modal#open"
@@ -76,8 +67,8 @@
                                     <input type="hidden" name="_token" value="{{ csrf_token('delete_api_token_' ~ token.id) }}">
                                     <twig:RowAction icon="heroicons:trash" label="{{ 'admin.api.table.delete'|trans }}" />
                                 </form>
-                            </td>
-                        </tr>
+                            </twig:Table:Cell>
+                        </twig:Table:Row>
                     {% endfor %}
                 </twig:Table>
             {% endif %}

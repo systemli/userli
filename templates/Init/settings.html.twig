@@ -17,19 +17,11 @@
                         <p class="text-label">{{ "init_settings.text"|trans }}</p>
                     </div>
 
-                    <div class="mt-8 bg-info-subtle border border-info-subtle-border rounded-lg p-4">
-                        <div class="flex">
-                            <div class="flex-shrink-0">
-                                <!-- heroicons:information-circle -->
-                                {{ ux_icon('heroicons:information-circle', {class: 'w-5 h-5 text-brand'}) }}
-                            </div>
-                            <div class="ml-3">
-                                <p class="text-sm text-info-subtle-foreground">
-                                    {{ "init_settings.info"|trans }}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                    <twig:Alert variant="info" icon="heroicons:information-circle" class="mt-8">
+                        <p class="text-sm text-info-subtle-foreground">
+                            {{ "init_settings.info"|trans }}
+                        </p>
+                    </twig:Alert>
                 </div>
 
                 <!-- Right column: Form (2/3) -->

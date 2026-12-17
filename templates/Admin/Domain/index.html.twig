@@ -32,13 +32,13 @@
                     {label: 'admin.table.actions', align: 'right'},
                 ]">
                     {% for domain in pagination.items %}
-                        <tr class="hover:bg-subtle">
-                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ domain.id }}</td>
-                            <td class="px-4 py-3 text-sm font-mono text-foreground">{{ domain.name }}</td>
-                            <td class="px-4 py-3 text-sm text-caption">
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="whitespace-nowrap text-sm font-medium">{{ domain.id }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono">{{ domain.name }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm text-caption">
                                 {{ domain.creationTime|format_datetime('short', 'short') }}
-                            </td>
-                            <td class="px-4 py-3 text-right">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell align="right">
                                 <div class="inline-flex items-center gap-1">
                                     <twig:RowAction icon="heroicons:eye" label="{{ 'admin.domain.actions.show'|trans }}" href="{{ path('admin_domain_show', {id: domain.id}) }}" />
                                     <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.domain.actions.edit'|trans }}" href="{{ path('admin_domain_edit', {id: domain.id}) }}" />
@@ -48,8 +48,8 @@
                                                 data-modal-message-param="{{ 'delete.domain.lead_specific'|trans({'%name%': domain.name}) }}"
                                                 aria-label="{{ 'admin.domain.actions.delete'|trans }} {{ domain.name }}" />
                                 </div>
-                            </td>
-                        </tr>
+                            </twig:Table:Cell>
+                        </twig:Table:Row>
                     {% endfor %}
                 </twig:Table>
 

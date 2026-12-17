@@ -24,17 +24,17 @@
                     {label: 'admin.table.actions', align: 'right'},
                 ]">
                     {% for endpoint in endpoints %}
-                        <tr class="hover:bg-subtle">
-                            <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ endpoint.id }}</td>
-                            <td class="px-4 py-3 text-sm font-mono text-foreground max-w-xs truncate" title="{{ endpoint.url|e }}">{{ endpoint.url|e }}</td>
-                            <td class="px-4 py-3">
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="hidden xl:table-cell whitespace-nowrap text-sm font-medium">{{ endpoint.id }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono max-w-xs truncate" title="{{ endpoint.url }}">{{ endpoint.url|e }}</twig:Table:Cell>
+                            <twig:Table:Cell>
                                 <div class="flex flex-wrap gap-1">
                                     {% for event in endpoint.events %}
                                         <twig:Badge variant="brand">{{ event }}</twig:Badge>
                                     {% endfor %}
                                 </div>
-                            </td>
-                            <td class="px-4 py-3">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell>
                                 <div class="flex flex-wrap gap-1">
                                     {% if endpoint.domains is empty %}
                                         <twig:Badge class="whitespace-nowrap">{{ 'admin.webhook.all_domains'|trans }}</twig:Badge>
@@ -44,12 +44,12 @@
                                         {% endfor %}
                                     {% endif %}
                                 </div>
-                            </td>
-                            <td class="px-4 py-3">{% if endpoint.enabled %}<span
+                            </twig:Table:Cell>
+                            <twig:Table:Cell>{% if endpoint.enabled %}<span
                                         class="text-success font-medium">{{ 'admin.webhook.enabled'|trans }}</span>{% else %}
                                     <span class="text-placeholder">{{ 'admin.webhook.disabled'|trans }}</span>{% endif %}
-                            </td>
-                            <td class="px-4 py-3 text-right">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell align="right">
                                 <span class="inline-flex items-center rounded-lg border border-subtle-border divide-x divide-subtle-border">
                                     <twig:RowAction icon="heroicons:paper-airplane" label="{{ 'admin.webhook.actions.deliveries'|trans }}" href="{{ path('admin_webhook_delivery_index', {id: endpoint.id}) }}" grouped />
                                     <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.webhook.actions.edit'|trans }}" href="{{ path('admin_webhook_endpoint_edit', {id: endpoint.id}) }}" grouped />
@@ -62,8 +62,8 @@
                                         <twig:RowAction icon="heroicons:trash" label="{{ 'admin.webhook.actions.delete'|trans }}" grouped />
                                     </form>
                                 </span>
-                            </td>
-                        </tr>
+                            </twig:Table:Cell>
+                        </twig:Table:Row>
                     {% endfor %}
                 </twig:Table>
             {% endif %}

@@ -306,7 +306,7 @@ Feature: User
 
     Then I should be on "/account/twofactor/confirm"
     And I should see text matching "The verification code is not valid."
-    And I set the placeholder "totpCode" from html element "code#totp-secret"
+    And I set the placeholder "totpCode" from html element "#totp-secret code"
     And I generate a TOTP code from "totpCode" and fill to field "twofactor_confirm_code"
     And I press "Verify"
 
@@ -329,7 +329,7 @@ Feature: User
       | password_confirmation_password | asdasd |
     And I press "Set up"
     Then I should be on "/account/twofactor/confirm"
-    And I set the placeholder "totpCode" from html element "code#totp-secret"
+    And I set the placeholder "totpCode" from html element "#totp-secret code"
     And I generate a TOTP code from "totpCode" and fill to field "twofactor_confirm_code"
     And I press "Verify"
     Then I should be on "/account/twofactor"

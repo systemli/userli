@@ -37,17 +37,12 @@
                 <div class="flex items-start transition-opacity duration-200"
                      data-invitation-settings-target="autoSection"
                 >
-                    <label class="relative inline-flex items-center cursor-pointer flex-shrink-0 mt-0.5 mr-4">
-                        <input type="checkbox"
-                               class="sr-only peer"
-                               data-invitation-settings-target="autoToggle"
-                               data-action="change->invitation-settings#autoChanged"
-                        />
-                        <twig:Switch:Track />
-                    </label>
+                    <twig:Switch class="mt-0.5 mr-4"
+                                 data-invitation-settings-target="autoToggle"
+                                 data-action="change->invitation-settings#autoChanged" />
                     <div>
                         <span class="block text-sm font-medium text-label">{{ 'admin.domain.form.auto_invitations'|trans }}</span>
-                        <p class="mt-1 text-xs text-muted-foreground">{{ 'admin.domain.form.auto_invitations_help'|trans }}</p>
+                        <twig:FormHelp class="mt-1 text-xs">{{ 'admin.domain.form.auto_invitations_help'|trans }}</twig:FormHelp>
                     </div>
                 </div>
 

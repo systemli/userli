@@ -33,19 +33,19 @@
                     {label: 'admin.openpgp-key.table.expiry'},
                 ]">
                     {% for key in pagination.items %}
-                        <tr class="hover:bg-subtle">
-                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ key.id }}</td>
-                            <td class="px-4 py-3 text-sm font-mono text-foreground">{{ key.email }}</td>
-                            <td class="px-4 py-3 text-sm font-mono text-caption">{{ key.keyId }}</td>
-                            <td class="px-4 py-3 text-sm font-mono text-caption">{{ key.keyFingerprint }}</td>
-                            <td class="px-4 py-3 text-sm text-caption">
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="whitespace-nowrap text-sm font-medium">{{ key.id }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono">{{ key.email }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono text-caption">{{ key.keyId }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono text-caption">{{ key.keyFingerprint }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm text-caption">
                                 {% if key.keyExpireTime %}
                                     {{ key.keyExpireTime|format_datetime('short', 'short') }}
                                 {% else %}
                                     <span class="text-placeholder">{{ 'admin.openpgp-key.table.no-expiry'|trans }}</span>
                                 {% endif %}
-                            </td>
-                        </tr>
+                            </twig:Table:Cell>
+                        </twig:Table:Row>
                     {% endfor %}
                 </twig:Table>
 

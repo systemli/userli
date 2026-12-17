@@ -29,21 +29,11 @@
 
                     <!-- Manual Entry Alternative -->
                     <div class="mb-6 p-4 bg-subtle rounded-lg">
-                        <div class="flex items-center justify-between mb-2">
-                            <twig:SectionHeader icon="heroicons:key" size="sm" as="h3" :title="'account.twofactor.setup-key'|trans" />
-                            <twig:RowAction icon="heroicons:clipboard"
-                                           label="{{ 'copy-to-clipboard'|trans }}"
-                                           type="button"
-                                           data-controller="clipboard"
-                                           data-clipboard-content-value="{{ user.totpSecret }}"
-                                           data-action="clipboard#copy" />
-                        </div>
+                        <twig:SectionHeader icon="heroicons:key" size="sm" as="h3" class="mb-2" :title="'account.twofactor.setup-key'|trans" />
                         <p class="mb-3 text-sm text-description">
                             {{ "account.twofactor.setup-key-description"|trans }}
                         </p>
-                        <div class="bg-control p-3 rounded border border-control-border">
-                            <code id="totp-secret" class="font-stretch-semi-condensed text-sm font-mono text-foreground break-all">{{ user.totpSecret }}</code>
-                        </div>
+                        <twig:CopyField :value="user.totpSecret" condensed id="totp-secret" />
                     </div>
 
                     <!-- Verification Form -->

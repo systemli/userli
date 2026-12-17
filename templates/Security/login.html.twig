@@ -19,15 +19,10 @@
 {% block step_content %}
     {# Error message with improved accessibility #}
     {% if error %}
-        <div class="mb-6 p-4 rounded-lg bg-destructive-subtle border border-destructive-subtle-border" role="alert" aria-live="polite">
-            <div class="flex items-start">
-                {{ ux_icon('heroicons:x-circle', {'class': 'w-5 h-5 text-destructive-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-                <div>
-                    <h3 class="text-sm font-medium text-destructive-subtle-foreground mb-1">{{ "form.auth-failed"|trans }}</h3>
-                    <p class="text-sm text-destructive-description">{{ error.message|trans }}</p>
-                </div>
-            </div>
-        </div>
+        <twig:Alert variant="destructive" icon="heroicons:x-circle" class="mb-6" role="alert" aria-live="polite">
+            <h3 class="text-sm font-medium text-destructive-subtle-foreground mb-1">{{ "form.auth-failed"|trans }}</h3>
+            <p class="text-sm text-destructive-description">{{ error.message|trans }}</p>
+        </twig:Alert>
     {% endif %}
 
     {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}

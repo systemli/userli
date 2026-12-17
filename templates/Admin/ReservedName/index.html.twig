@@ -39,13 +39,13 @@
                     {label: 'admin.table.actions', align: 'right'},
                 ]">
                     {% for reservedName in pagination.items %}
-                        <tr class="hover:bg-subtle">
-                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ reservedName.id }}</td>
-                            <td class="px-4 py-3 text-sm font-mono text-foreground">{{ reservedName.name }}</td>
-                            <td class="px-4 py-3 text-sm text-caption">
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="whitespace-nowrap text-sm font-medium">{{ reservedName.id }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono">{{ reservedName.name }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm text-caption">
                                 {{ reservedName.creationTime|format_datetime('short', 'short') }}
-                            </td>
-                            <td class="px-4 py-3 text-right">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell align="right">
                                 <form method="post"
                                       action="{{ path('admin_reserved_name_delete', {id: reservedName.id}) }}"
                                       data-action="submit->modal#open"
@@ -54,8 +54,8 @@
                                            value="{{ csrf_token('delete_reserved_name_' ~ reservedName.id) }}">
                                     <twig:RowAction icon="heroicons:trash" label="{{ 'admin.reserved-name.actions.delete'|trans }}" />
                                 </form>
-                            </td>
-                        </tr>
+                            </twig:Table:Cell>
+                        </twig:Table:Row>
                     {% endfor %}
                 </twig:Table>
 
