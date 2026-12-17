@@ -20,8 +20,7 @@
     {% set checkPath = checkPathUrl ? checkPathUrl : path(checkPathRoute) %}
 
     {% if authenticationError %}
-        <twig:Alert variant="destructive" icon="heroicons:x-circle" class="mb-6" role="alert" aria-live="polite">
-            <h3 class="text-sm font-medium text-destructive-subtle-foreground mb-1">{{ "form.auth-failed"|trans }}</h3>
+        <twig:Alert variant="destructive" icon="heroicons:x-circle" class="mb-6" role="alert" aria-live="polite" title="{{ 'form.auth-failed'|trans }}">
             <p class="text-sm text-destructive-description">{{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}</p>
         </twig:Alert>
     {% endif %}

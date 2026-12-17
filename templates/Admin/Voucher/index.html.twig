@@ -6,9 +6,8 @@
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:ticket" title="{{ 'admin.voucher.heading'|trans }}" description="{{ 'admin.voucher.description'|trans }}" />
 
             {% if invitationDisabled %}
-                <twig:Alert variant="warning" icon="heroicons:no-symbol" class="mb-6">
-                    <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.voucher.invitations_disabled.title'|trans }}</p>
-                    <p class="mt-1 text-sm text-warning-description">{{ 'admin.voucher.invitations_disabled.description'|trans }}</p>
+                <twig:Alert variant="warning" icon="heroicons:no-symbol" class="mb-6" title="{{ 'admin.voucher.invitations_disabled.title'|trans }}">
+                    <p class="text-warning-description">{{ 'admin.voucher.invitations_disabled.description'|trans }}</p>
                 </twig:Alert>
             {% endif %}
 
