@@ -430,6 +430,7 @@ error:
   page_not_found: Die Seite die du aufgerufen hast, existiert nicht.
   access_denied: Zugriff verweigert. Du hast keine Berechtigung für diese Ressource.
   generic_error: Es ist ein Fehler passiert. Das tut uns leid.
+  status_code: Fehler %code%
 spam:
   title: Konto eingeschränkt
   text: Dein Konto wurde kompromittiert und/oder hat Spam versendet. Daher wurde es eingeschränkt.

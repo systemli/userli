@@ -1,59 +1,11 @@
-<!DOCTYPE html>
-<html lang="{{ app.request.locale|default('en') }}" class="dark">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ setting('app_name') }} - {{ "error.title"|trans|default("Oops, an error occurred.") }}</title>
-    <link rel="stylesheet" href="{{ asset('build/app.css') }}">
-    <script nonce="{{ csp_nonce('script') }}">
-        (function() {
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-        })();
-    </script>
-</head>
-<body class="bg-background">
-    <div class="min-h-screen flex flex-col items-center justify-center px-4">
-        <div class="max-w-md text-center">
-            {# Error icon and title #}
-            <div class="mb-8">
-                {% if status_code == 404 %}
-                    {# Heroicons: face-frown #}
-                    <div class="w-24 h-24 mx-auto mb-6 bg-warning-soft rounded-xl flex items-center justify-center">
-                        {{ ux_icon('heroicons:face-frown', {'class': 'w-12 h-12 text-warning-icon'}) }}
-                    </div>
-                {% else %}
-                    {# Heroicons: exclamation-triangle #}
-                    <div class="w-24 h-24 mx-auto mb-6 bg-destructive-soft rounded-xl flex items-center justify-center">
-                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-12 h-12 text-destructive'}) }}
-                    </div>
-                {% endif %}
+{% extends '@Twig/Exception/error.html.twig' %}
 
-                <h1 class="text-4xl font-bold text-foreground mb-4">
-                    {{ "error.title"|trans|default("Oops, an error occurred.") }}
-                </h1>
-            </div>
-
-            {# Error message #}
-            <p class="text-lg text-description mb-8">
-                {% if status_code == 404 %}
-                    {{ "error.page_not_found"|trans|default("The page you requested does not exist.") }}
-                {% else %}
-                    {{ "error.generic_error"|trans|default("An error occurred. We're sorry.") }}
-                {% endif %}
-            </p>
-
-            {# Back to home button #}
-            <twig:Button size="lg" href="/">
-                {# Heroicons: arrow-left #}
-                {{ ux_icon('heroicons:arrow-left', {'class': 'w-5 h-5'}) }}
-                {{ "error.back_link"|trans|default("Back to home") }}
-            </twig:Button>
-        </div>
+{% block error_icon %}
+    <div class="w-24 h-24 mx-auto mb-6 bg-warning-soft rounded-xl flex items-center justify-center">
+        {{ ux_icon('heroicons:face-frown', {'class': 'w-12 h-12 text-warning-icon', 'aria-hidden': 'true'}) }}
     </div>
-</body>
-</html>
+{% endblock %}
+
+{% block error_message %}{{ "error.page_not_found"|trans }}{% endblock %}
+
+{% block error_status %}{% endblock %}

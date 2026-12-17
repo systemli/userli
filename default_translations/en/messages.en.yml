@@ -430,6 +430,7 @@ error:
   page_not_found: The page you requested does not exist.
   access_denied: Access denied. You don't have permission to access this resource.
   generic_error: An error occured. We're sorry.
+  status_code: Error %code%
 spam:
   title: Account restricted
   text: Your account has been compromised and/or has sent spam. Therefore it has been restricted.

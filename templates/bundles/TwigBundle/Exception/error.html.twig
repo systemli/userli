@@ -1,54 +1,47 @@
-<!DOCTYPE html>
-<html lang="{{ app.request.locale|default('en') }}" class="dark">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ setting('app_name') }} - {{ "error.title"|trans|default("Oops, an error occurred.") }}</title>
-    <link rel="stylesheet" href="{{ asset('build/app.css') }}">
-    <script nonce="{{ csp_nonce('script') }}">
-        (function() {
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-        })();
-    </script>
-</head>
-<body class="bg-background">
-    <div class="min-h-screen flex flex-col items-center justify-center px-4">
+{% extends 'base.html.twig' %}
+
+{#
+    Error page: same head as every page (assets, operator theme, dark mode), but
+    without navbar, notifications and footer, so it renders even when they fail.
+    error403/error404 override the icon and message blocks.
+#}
+
+{% block title %}{{ setting('app_name') }} - {{ "error.title"|trans }}{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block container %}
+    <main id="main-content" class="flex flex-1 flex-col items-center justify-center px-4">
         <div class="max-w-md text-center">
-            {# Error icon and title #}
             <div class="mb-8">
-                {# Heroicons: exclamation-triangle #}
-                <div class="w-24 h-24 mx-auto mb-6 bg-destructive-soft rounded-xl flex items-center justify-center">
-                    {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-12 h-12 text-destructive'}) }}
-                </div>
+                {% block error_icon %}
+                    <div class="w-24 h-24 mx-auto mb-6 bg-destructive-soft rounded-xl flex items-center justify-center">
+                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-12 h-12 text-destructive', 'aria-hidden': 'true'}) }}
+                    </div>
+                {% endblock %}
                 <h1 class="text-4xl font-bold text-foreground mb-4">
-                    {{ "error.title"|trans|default("Oops, an error occurred.") }}
+                    {{ "error.title"|trans }}
                 </h1>
             </div>
 
-            {# Error message #}
             <p class="text-lg text-description mb-8">
-                {{ "error.generic_error"|trans|default("An error occurred. We're sorry.") }}
+                {% block error_message %}{{ "error.generic_error"|trans }}{% endblock %}
             </p>
 
-            {# Status code display if available #}
-            {% if status_code is defined and status_code %}
-                <p class="text-sm text-caption mb-8">
-                    Error {{ status_code }}
-                </p>
-            {% endif %}
+            {% block error_status %}
+                {% if status_code is defined and status_code %}
+                    <p class="text-sm text-caption mb-8">
+                        {{ "error.status_code"|trans({'%code%': status_code}) }}
+                    </p>
+                {% endif %}
+            {% endblock %}
 
-            {# Back to home button #}
             <twig:Button size="lg" href="/">
-                {# Heroicons: arrow-left #}
-                {{ ux_icon('heroicons:arrow-left', {'class': 'w-5 h-5'}) }}
-                {{ "error.back_link"|trans|default("Back to home") }}
+                {{ ux_icon('heroicons:arrow-left', {'class': 'w-5 h-5', 'aria-hidden': 'true'}) }}
+                {{ "error.back_link"|trans }}
             </twig:Button>
         </div>
-    </div>
-</body>
-</html>
+    </main>
+{% endblock %}
