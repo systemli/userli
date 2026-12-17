@@ -6,15 +6,10 @@
             <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:ticket" title="{{ 'admin.voucher.heading'|trans }}" description="{{ 'admin.voucher.description'|trans }}" />
 
             {% if invitationDisabled %}
-                <div class="mb-6 rounded-lg border border-warning-subtle-border bg-warning-subtle p-4">
-                    <div class="flex items-start">
-                        {{ ux_icon('heroicons:no-symbol', {class: 'w-5 h-5 text-warning-icon mt-0.5 mr-3 flex-shrink-0'}) }}
-                        <div>
-                            <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.voucher.invitations_disabled.title'|trans }}</p>
-                            <p class="mt-1 text-sm text-warning-description">{{ 'admin.voucher.invitations_disabled.description'|trans }}</p>
-                        </div>
-                    </div>
-                </div>
+                <twig:Alert variant="warning" icon="heroicons:no-symbol" class="mb-6">
+                    <p class="text-sm font-medium text-warning-subtle-foreground">{{ 'admin.voucher.invitations_disabled.title'|trans }}</p>
+                    <p class="mt-1 text-sm text-warning-description">{{ 'admin.voucher.invitations_disabled.description'|trans }}</p>
+                </twig:Alert>
             {% endif %}
 
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -65,22 +60,22 @@
                     {label: 'admin.table.actions', align: 'right'},
                 ]">
                     {% for voucher in pagination.items %}
-                        <tr class="hover:bg-subtle">
-                            <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ voucher.id }}</td>
-                            <td class="px-4 py-3 text-sm font-mono text-foreground max-w-[10rem] truncate" title="{{ voucher.code }}">{{ voucher.code }}</td>
-                            <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ voucher.user ? voucher.user.email : '' }}">{{ voucher.user ? voucher.user.email : '—' }}</td>
-                            <td class="px-4 py-3 text-sm text-caption">{{ voucher.domain ? voucher.domain.name : '—' }}</td>
-                            <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="hidden xl:table-cell whitespace-nowrap text-sm font-medium">{{ voucher.id }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono max-w-[10rem] truncate" title="{{ voucher.code }}">{{ voucher.code }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm max-w-xs truncate" title="{{ voucher.user ? voucher.user.email : '' }}">{{ voucher.user ? voucher.user.email : '—' }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm text-caption">{{ voucher.domain ? voucher.domain.name : '—' }}</twig:Table:Cell>
+                            <twig:Table:Cell class="hidden xl:table-cell text-sm text-caption">
                                 {{ voucher.creationTime|format_datetime('short', 'short') }}
-                            </td>
-                            <td class="px-4 py-3">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell>
                                 {% if voucher.redeemed %}
                                     <twig:Badge variant="success">{{ 'admin.voucher.status.redeemed'|trans }}</twig:Badge>
                                 {% else %}
                                     <twig:Badge>{{ 'admin.voucher.status.unredeemed'|trans }}</twig:Badge>
                                 {% endif %}
-                            </td>
-                            <td class="px-4 py-3 text-right">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell align="right">
                                 <form method="post"
                                       action="{{ path('admin_voucher_delete', {id: voucher.id}) }}"
                                       data-action="submit->modal#open"
@@ -89,8 +84,8 @@
                                            value="{{ csrf_token('delete_voucher_' ~ voucher.id) }}">
                                     <twig:RowAction icon="heroicons:trash" label="{{ 'admin.voucher.actions.delete'|trans }}" />
                                 </form>
-                            </td>
-                        </tr>
+                            </twig:Table:Cell>
+                        </twig:Table:Row>
                     {% endfor %}
                 </twig:Table>
 

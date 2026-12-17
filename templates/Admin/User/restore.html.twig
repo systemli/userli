@@ -17,14 +17,11 @@
                 </twig:Button>
             </div>
 
-            <div class="mb-6 p-4 bg-warning-subtle border border-warning-subtle-border rounded-lg">
-                <div class="flex items-start">
-                    {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-5 h-5 text-warning-icon mr-2 mt-0.5 shrink-0'}) }}
-                    <p class="text-sm text-warning-subtle-foreground">
-                        {{ 'admin.user.restore.warning'|trans }}
-                    </p>
-                </div>
-            </div>
+            <twig:Alert variant="warning" icon="heroicons:exclamation-triangle" class="mb-6">
+                <p class="text-sm text-warning-subtle-foreground">
+                    {{ 'admin.user.restore.warning'|trans }}
+                </p>
+            </twig:Alert>
 
             {{ form_start(form) }}
             {{ form_errors(form) }}

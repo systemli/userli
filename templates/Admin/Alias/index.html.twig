@@ -50,21 +50,21 @@
                     {label: 'admin.table.actions', align: 'right'},
                 ]">
                     {% for alias in pagination.items %}
-                        <tr class="hover:bg-subtle">
-                            <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ alias.id }}</td>
-                            <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ alias.source }}">{{ alias.source }}</td>
-                            <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ alias.destination ?? '' }}">{{ alias.destination ?? '—' }}</td>
-                            <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="hidden xl:table-cell whitespace-nowrap text-sm font-medium">{{ alias.id }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm max-w-xs truncate" title="{{ alias.source }}">{{ alias.source }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm max-w-xs truncate" title="{{ alias.destination ?? '' }}">{{ alias.destination ?? '—' }}</twig:Table:Cell>
+                            <twig:Table:Cell class="hidden xl:table-cell text-sm text-caption">
                                 {{ alias.creationTime|format_datetime('short', 'short') }}
-                            </td>
-                            <td class="px-4 py-3">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell>
                                 {% if alias.deleted %}
                                     <twig:Badge variant="destructive">{{ 'admin.alias.status.deleted'|trans }}</twig:Badge>
                                 {% else %}
                                     <twig:Badge variant="success">{{ 'admin.alias.status.active'|trans }}</twig:Badge>
                                 {% endif %}
-                            </td>
-                            <td class="px-4 py-3 text-right">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell align="right">
                                 <div class="inline-flex items-center gap-1">
                                     {% if not alias.deleted %}
                                         <twig:RowAction icon="heroicons:pencil-square" label="{{ 'admin.alias.actions.edit'|trans }}" href="{{ path('admin_alias_edit', {id: alias.id}) }}" />
@@ -81,8 +81,8 @@
                                         </form>
                                     {% endif %}
                                 </div>
-                            </td>
-                        </tr>
+                            </twig:Table:Cell>
+                        </twig:Table:Row>
                     {% endfor %}
                 </twig:Table>
 

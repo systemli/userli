@@ -80,41 +80,41 @@
                     {label: 'admin.table.actions', align: 'right'},
                 ]">
                     {% for user in pagination.items %}
-                        <tr class="hover:bg-subtle">
-                            <td class="hidden xl:table-cell px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ user.id }}</td>
-                            <td class="px-4 py-3 text-sm text-foreground max-w-xs truncate" title="{{ user.email }}">{{ user.email }}</td>
-                            <td class="hidden xl:table-cell px-4 py-3 text-sm text-caption">
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="hidden xl:table-cell whitespace-nowrap text-sm font-medium">{{ user.id }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm max-w-xs truncate" title="{{ user.email }}">{{ user.email }}</twig:Table:Cell>
+                            <twig:Table:Cell class="hidden xl:table-cell text-sm text-caption">
                                 {{ user.creationTime|format_datetime('short', 'short') }}
-                            </td>
-                            <td class="px-4 py-3">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell>
                                 <div class="flex flex-wrap gap-1">
                                     {% for role in user.roles %}
                                         <twig:Badge>{{ role_label(role) }}</twig:Badge>
                                     {% endfor %}
                                 </div>
-                            </td>
-                            <td class="hidden lg:table-cell px-4 py-3 text-center">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell align="center" class="hidden lg:table-cell">
                                 {% if user.twofactorEnabled %}
                                     {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.filter.enabled'|trans}) }}
                                 {% else %}
                                     {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-icon-muted inline', title: 'admin.user.filter.disabled'|trans}) }}
                                 {% endif %}
-                            </td>
-                            <td class="hidden lg:table-cell px-4 py-3 text-center">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell align="center" class="hidden lg:table-cell">
                                 {% if user.mailCryptEnabled %}
                                     {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.filter.enabled'|trans}) }}
                                 {% else %}
                                     {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-icon-muted inline', title: 'admin.user.filter.disabled'|trans}) }}
                                 {% endif %}
-                            </td>
-                            <td class="px-4 py-3 text-center">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell align="center">
                                 {% if user.deleted %}
                                     {{ ux_icon('heroicons:x-circle-20-solid', {class: 'w-5 h-5 text-destructive inline', title: 'admin.user.status.deleted'|trans}) }}
                                 {% else %}
                                     {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon inline', title: 'admin.user.status.active'|trans}) }}
                                 {% endif %}
-                            </td>
-                            <td class="px-4 py-3 text-right">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell align="right">
                                 <div class="inline-flex items-center gap-1">
                                     <twig:RowAction icon="heroicons:eye" label="{{ 'admin.user.actions.show'|trans }}" href="{{ path('admin_user_show', {id: user.id}) }}" />
                                     {% if not user.deleted %}
@@ -132,8 +132,8 @@
                                         <twig:RowAction icon="heroicons:arrow-path" label="{{ 'admin.user.actions.restore'|trans }}" href="{{ path('admin_user_restore', {id: user.id}) }}" tone="success" />
                                     {% endif %}
                                 </div>
-                            </td>
-                        </tr>
+                            </twig:Table:Cell>
+                        </twig:Table:Row>
                     {% endfor %}
                 </twig:Table>
 

@@ -32,12 +32,12 @@
                     {label: 'admin.app-password.table.last-used'},
                 ]">
                     {% for item in pagination.items %}
-                        <tr class="hover:bg-subtle">
-                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ item.id }}</td>
-                            <td class="px-4 py-3 text-sm font-mono text-foreground">{{ item.user.email }}</td>
-                            <td class="px-4 py-3 text-sm text-foreground">{{ item.name }}</td>
-                            <td class="px-4 py-3 whitespace-nowrap text-sm text-caption">{{ item.lastLoginTime ? item.lastLoginTime|format_date('short') : 'admin.user.show.never'|trans }}</td>
-                        </tr>
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="whitespace-nowrap text-sm font-medium">{{ item.id }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono">{{ item.user.email }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm">{{ item.name }}</twig:Table:Cell>
+                            <twig:Table:Cell class="whitespace-nowrap text-sm text-caption">{{ item.lastLoginTime ? item.lastLoginTime|format_date('short') : 'admin.user.show.never'|trans }}</twig:Table:Cell>
+                        </twig:Table:Row>
                     {% endfor %}
                 </twig:Table>
 

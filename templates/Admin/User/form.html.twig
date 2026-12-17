@@ -50,12 +50,9 @@
                     </div>
                     <p class="text-xs text-muted-foreground hidden mt-1" data-password-strength-target="feedback" aria-live="polite"></p>
                     {% if form.plainPassword.first.vars.help %}
-                        <div class="mt-2 p-3 bg-warning-subtle border border-warning-subtle-border rounded-lg">
-                            <p class="text-sm text-warning-subtle-foreground">
-                                {{ ux_icon('heroicons:exclamation-triangle', {class: 'w-4 h-4 inline mr-1'}) }}
-                                {{ form.plainPassword.first.vars.help|trans }}
-                            </p>
-                        </div>
+                        <twig:Alert variant="warning" icon="heroicons:exclamation-triangle" class="mt-2 p-3">
+                            {{ form.plainPassword.first.vars.help|trans }}
+                        </twig:Alert>
                     {% endif %}
                 </div>
 
@@ -110,12 +107,9 @@
                     {{ form_errors(form.totpConfirmed) }}
                 </div>
                 {% if form.totpConfirmed.vars.disabled %}
-                    <div class="-mt-4 p-3 bg-info-subtle border border-info-subtle-border rounded-lg">
-                        <p class="text-sm text-info-subtle-foreground">
-                            {{ ux_icon('heroicons:information-circle', {class: 'w-4 h-4 inline mr-1'}) }}
-                            {{ 'admin.user.form.totp.help_disabled'|trans }}
-                        </p>
-                    </div>
+                    <twig:Alert variant="info" icon="heroicons:information-circle" class="-mt-4 p-3">
+                        {{ 'admin.user.form.totp.help_disabled'|trans }}
+                    </twig:Alert>
                 {% else %}
                     <p class="-mt-4 text-sm text-caption">
                         {{ 'admin.user.form.totp.help'|trans }}

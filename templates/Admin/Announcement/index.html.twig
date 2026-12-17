@@ -30,17 +30,17 @@
                     {label: 'admin.table.created'},
                 ]">
                     {% for announcement in pagination.items %}
-                        <tr class="hover:bg-subtle">
-                            <td class="px-4 py-3 text-sm font-medium text-foreground">
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="text-sm font-medium">
                                 <details>
                                     <summary class="cursor-pointer">{{ announcement.subject }}</summary>
                                     <pre class="mt-2 whitespace-pre-wrap break-words font-mono text-xs text-label">{{ announcement.body }}</pre>
                                 </details>
-                            </td>
-                            <td class="px-4 py-3 text-sm text-foreground">{{ announcement.domain.name }}</td>
-                            <td class="px-4 py-3 text-sm font-mono text-foreground">{{ announcement.author ? announcement.author.email : '–' }}</td>
-                            <td class="px-4 py-3 text-sm text-foreground">{{ announcement.recipientCount }}</td>
-                            <td class="px-4 py-3 text-sm text-caption whitespace-nowrap">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm">{{ announcement.domain.name }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono">{{ announcement.author ? announcement.author.email : '–' }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm">{{ announcement.recipientCount }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm text-caption whitespace-nowrap">
                                 {% if announcement.status.value == 'queued' %}
                                     –
                                 {% else %}
@@ -52,18 +52,18 @@
                                         <span>{{ 'admin.announcement.delivery.pending'|trans({'%count%': announcement.pendingCount}) }}</span>
                                     {% endif %}
                                 {% endif %}
-                            </td>
-                            <td class="px-4 py-3">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell>
                                 {% set display_status = announcement.status.value in ['queued', 'failed'] ? announcement.status.value : (announcement.delivered ? 'sent' : 'delivering') %}
                                 {% set status_variants = {sent: 'success', failed: 'destructive'} %}
                                 <twig:Badge variant="{{ status_variants[display_status] ?? 'warning' }}">
                                     {{ ('admin.announcement.status.' ~ display_status)|trans }}
                                 </twig:Badge>
-                            </td>
-                            <td class="px-4 py-3 text-sm text-caption">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm text-caption">
                                 {{ announcement.creationTime|format_datetime('short', 'short') }}
-                            </td>
-                        </tr>
+                            </twig:Table:Cell>
+                        </twig:Table:Row>
                     {% endfor %}
                 </twig:Table>
 

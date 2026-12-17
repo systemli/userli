@@ -48,16 +48,16 @@
                     {label: 'admin.table.created'},
                 ]">
                     {% for notification in pagination.items %}
-                        <tr class="hover:bg-subtle">
-                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-foreground">{{ notification.id }}</td>
-                            <td class="px-4 py-3 text-sm font-mono text-foreground">{{ notification.user }}</td>
-                            <td class="px-4 py-3">
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="whitespace-nowrap text-sm font-medium">{{ notification.id }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono">{{ notification.user }}</twig:Table:Cell>
+                            <twig:Table:Cell>
                                 <twig:Badge variant="warning">{{ notification.type.value }}</twig:Badge>
-                            </td>
-                            <td class="px-4 py-3 text-sm text-caption">
+                            </twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm text-caption">
                                 {{ notification.creationTime|format_datetime('short', 'short') }}
-                            </td>
-                        </tr>
+                            </twig:Table:Cell>
+                        </twig:Table:Row>
                     {% endfor %}
                 </twig:Table>
 

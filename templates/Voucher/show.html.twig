@@ -35,18 +35,13 @@
 
                             {# Form errors (only show if there are errors) #}
                             {% if voucher_form.vars.errors|length > 0 %}
-                                <div class="mb-4 p-3 rounded-lg bg-destructive-subtle border border-destructive-subtle-border" role="alert" aria-live="polite">
-                                    <div class="flex items-start">
-                                        {{ ux_icon('heroicons:x-circle', {'class': 'w-4 h-4 text-destructive-icon mt-0.5 mr-2 flex-shrink-0'}) }}
-                                        <div>
-                                            <ul class="text-xs text-destructive-description space-y-1">
-                                                {% for error in voucher_form.vars.errors %}
-                                                    <li>{{ error.message|trans }}</li>
-                                                {% endfor %}
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
+                                <twig:Alert variant="destructive" icon="heroicons:x-circle" class="mb-4 p-3" role="alert" aria-live="polite">
+                                    <ul class="text-xs text-destructive-description space-y-1">
+                                        {% for error in voucher_form.vars.errors %}
+                                            <li>{{ error.message|trans }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </twig:Alert>
                             {% endif %}
 
                             {{ form_widget(voucher_form.submit, {
@@ -120,18 +115,13 @@
 
                             {# Form errors (only show if there are errors) #}
                             {% if voucher_form.vars.errors|length > 0 %}
-                                <div class="mb-4 p-3 rounded-lg bg-destructive-subtle border border-destructive-subtle-border" role="alert" aria-live="polite">
-                                    <div class="flex items-start">
-                                        {{ ux_icon('heroicons:x-circle', {'class': 'w-4 h-4 text-destructive-icon mt-0.5 mr-2 flex-shrink-0'}) }}
-                                        <div>
-                                            <ul class="text-xs text-destructive-description space-y-1">
-                                                {% for error in voucher_form.vars.errors %}
-                                                    <li>{{ error.message|trans }}</li>
-                                                {% endfor %}
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
+                                <twig:Alert variant="destructive" icon="heroicons:x-circle" class="mb-4 p-3" role="alert" aria-live="polite">
+                                    <ul class="text-xs text-destructive-description space-y-1">
+                                        {% for error in voucher_form.vars.errors %}
+                                            <li>{{ error.message|trans }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </twig:Alert>
                             {% endif %}
 
                             {{ form_widget(voucher_form.submit, {
