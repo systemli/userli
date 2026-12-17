@@ -340,15 +340,17 @@
   --radius-3xl: calc(var(--radius) * 6);
 }
 
-/* Browser Autofill Styles - Override default browser autofill background */
+/* Native colors (text selection, scrollbars, form controls) follow the chosen
+   theme, not the system setting: the theme script sets .dark when needed */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 .dark {
   color-scheme: dark;
 }
 
+/* Browser Autofill Styles - Override default browser autofill background */
 .dark input,
 .dark textarea,
 .dark select {
