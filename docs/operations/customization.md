@@ -173,7 +173,7 @@ elements carry classes without styles of their own that you can target:
 | Class | Element |
 |-------|---------|
 | `navbar-item` | Main links in the top navigation bar (the current page has `aria-current="page"`) |
-| `navbar-action` | Icon buttons and account menu on the right of the navigation bar |
+| `navbar-action` | Icon buttons, sign-in link, language switcher and account menu on the right of the navigation bar |
 
 ```css title="public/theme/theme.css"
 .navbar-item {

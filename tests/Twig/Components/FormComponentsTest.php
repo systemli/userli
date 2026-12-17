@@ -174,4 +174,32 @@ class FormComponentsTest extends KernelTestCase
         self::assertStringContainsString('text-label', $html);
         self::assertStringContainsString('<svg', $html);
     }
+
+    public function testNavLinkWithoutHrefIsButtonAndDestructiveTone(): void
+    {
+        $button = (string) $this->renderTwigComponent('NavLink', ['variant' => 'menu'], content: 'Dark mode');
+        self::assertStringContainsString('<button type="button"', $button);
+        self::assertStringNotContainsString('href=', $button);
+
+        $logout = (string) $this->renderTwigComponent('NavLink', ['href' => '/logout', 'variant' => 'menu', 'tone' => 'destructive'], content: 'Sign out');
+        self::assertStringContainsString('text-destructive', $logout);
+        self::assertStringNotContainsString('text-label', $logout);
+    }
+
+    public function testNavbarButton(): void
+    {
+        $ghost = (string) $this->renderTwigComponent('NavbarButton', ['class' => 'hidden sm:inline-flex'], content: 'Icon');
+        self::assertStringContainsString('<button type="button"', $ghost);
+        self::assertStringContainsString('navbar-action', $ghost);
+        self::assertStringContainsString('hover:bg-navbar-accent', $ghost);
+        self::assertStringContainsString('hidden sm:inline-flex', $ghost);
+        self::assertStringNotContainsString(' inline-flex items-center', $ghost);
+
+        $filled = (string) $this->renderTwigComponent('NavbarButton', ['variant' => 'filled'], content: 'Menu');
+        self::assertStringContainsString('bg-navbar-accent', $filled);
+
+        $link = (string) $this->renderTwigComponent('NavbarButton', ['variant' => 'text', 'href' => '/login'], content: 'Sign in');
+        self::assertStringContainsString('<a href="/login"', $link);
+        self::assertStringContainsString('text-navbar-foreground', $link);
+    }
 }
