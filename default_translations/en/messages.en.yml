@@ -45,10 +45,9 @@ index:
   voucher-info:
     title: Why invitations?
     intro: "%project_name% grows through networks of trust: new accounts are only created through invitations from the community."
-    benefit-trust: Everyone here was invited by someone who knows them. This keeps the service a community instead of an anonymous mass offering.
     benefit-link: Each code works once and leads straight to the registration. Share the link in person.
     benefit-quota: You receive %limit% codes after %waitingPeriodDays% days.
-    limit-trust: "Only invite people you trust: abused accounts harm everyone on the server."
+    limit-trust: Only invite people you know and trust.
   title: Manage your email account
   voucher-subtitle: Invite your friends
   voucher-limit: You don't have any invite codes left.
@@ -363,7 +362,7 @@ roles:
 recovery-token:
   info:
     title: Why a recovery token?
-    intro: Your mailbox is encrypted with your password. Not even we can open it without your password.
+    intro: Your e-mails are encrypted on our server with your password.
     benefit-reset: If you forget your password, you set a new one with the token and keep all your e-mails.
     limit-lost: Without your password and without the token, your encrypted e-mails are lost. We cannot restore them.
     limit-once: The token is shown only once. Store it in a password manager or print it.

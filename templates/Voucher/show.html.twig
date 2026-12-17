@@ -9,7 +9,6 @@
 {% block page_content %}
     {% set limit = user.domain.invitationSettings.limit %}
     {% set info_items = [
-        {text: 'index.voucher-info.benefit-trust'|trans},
         {text: 'index.voucher-info.benefit-link'|trans},
     ] %}
     {% if limit > 0 %}
