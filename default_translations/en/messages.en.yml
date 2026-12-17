@@ -8,6 +8,11 @@ steps:
   label: Progress
   step: Step %current%
 
+footer:
+  documentation: Documentation
+  support: Support
+  powered-by: Powered by
+
 navbar:
   language: Language
   select-language: Select language

@@ -1,0 +1,15 @@
+<footer class="border-t border-border">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted-foreground sm:px-6 lg:px-8">
+        <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a href="{{ setting('project_url') }}" class="rounded-sm font-medium text-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/50">{{ setting('project_name') }}</a>
+            {% if setting('support_address') is not empty %}
+                <a href="mailto:{{ setting('support_address') }}" class="rounded-sm outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/50">{{ 'footer.support'|trans }}</a>
+            {% endif %}
+            <a href="{{ docs_url }}" class="rounded-sm outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/50">{{ 'footer.documentation'|trans }}</a>
+        </p>
+        <p>
+            {{ 'footer.powered-by'|trans }}
+            <a href="https://github.com/systemli/userli" class="rounded-sm outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/50">Userli</a>
+        </p>
+    </div>
+</footer>

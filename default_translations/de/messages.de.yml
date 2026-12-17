@@ -8,6 +8,11 @@ steps:
   label: Fortschritt
   step: Schritt %current%
 
+footer:
+  documentation: Dokumentation
+  support: Support
+  powered-by: Betrieben mit
+
 navbar:
   home: Home
   vouchers: Invites

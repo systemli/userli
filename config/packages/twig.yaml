@@ -3,6 +3,7 @@ twig:
   form_themes: ['Form/fields.html.twig']
   globals:
     locales: '%locales%'
+    docs_url: 'https://systemli.github.io/userli/'
   file_name_pattern: '*.twig'
 
 when@test:
