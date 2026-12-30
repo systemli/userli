@@ -9,6 +9,7 @@ use App\Entity\Alias;
 use App\Entity\AppPassword;
 use App\Entity\Domain;
 use App\Entity\User;
+use App\Entity\UserNotification;
 use App\Enum\MailCrypt;
 use App\Enum\Roles;
 use App\Enum\UserNotificationType;
@@ -232,7 +233,7 @@ final readonly class UserManager
             'openpgp_keys' => $this->openPgpKeyRepository->countByEmails($this->getOpenPgpAddresses($user)),
             'app_passwords' => $this->em->getRepository(AppPassword::class)->count(['user' => $user, 'expiresAt' => null]),
             'security_keys' => $user->getWebauthnCredentials()->count(),
-            'password_compromised' => $this->userNotificationRepository->hasRecentNotification($user, UserNotificationType::PASSWORD_COMPROMISED, 24 * 365),
+            'password_compromised' => $this->userNotificationRepository->hasRecentNotification($user, UserNotificationType::PASSWORD_COMPROMISED, 24 * UserNotification::RETENTION_DAYS),
         ];
     }
 

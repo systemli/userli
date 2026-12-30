@@ -34,7 +34,8 @@ class PruneUserNotificationsHandlerTest extends TestCase
             ->with($this->callback(static fn ($expr) => str_contains($expr, 'n.creationTime')))
             ->willReturnSelf();
         $qb->expects($this->once())->method('setParameter')
-            ->with('before', $this->callback(static fn ($dt) => $dt instanceof DateTimeImmutable))
+            ->with('before', $this->callback(static fn ($dt) => $dt instanceof DateTimeImmutable
+                && $dt->format('Y-m-d') === new DateTimeImmutable('-365 days')->format('Y-m-d')))
             ->willReturnSelf();
         $qb->expects($this->once())->method('getQuery')->willReturn($query);
 

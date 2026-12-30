@@ -758,7 +758,7 @@ admin:
     description: Führe Wartungsaufgaben bei Bedarf aus
     pruneUserNotifications:
       title: Alte Benachrichtigungen aufräumen
-      description: Löscht Benachrichtigungen, die älter als 30 Tage sind.
+      description: Löscht Benachrichtigungen, die älter als ein Jahr sind.
       button: Aufräumen starten
     pruneWebhookDeliveries:
       title: Webhook-Zustellungen bereinigen

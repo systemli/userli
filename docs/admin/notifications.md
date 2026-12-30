@@ -25,4 +25,4 @@ If the password was found:
 No email is sent to the user.
 
 Notifications are removed when the user changes the password, when the account
-is deleted, and automatically after 30 days (see [Maintenance](maintenance.md)).
+is deleted, and automatically after one year (see [Maintenance](maintenance.md)).
