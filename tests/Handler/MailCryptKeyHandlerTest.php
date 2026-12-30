@@ -13,6 +13,8 @@ use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use PHPUnit\Framework\TestCase;
 
+use const OPENSSL_KEYTYPE_EC;
+
 class MailCryptKeyHandlerTest extends TestCase
 {
     private function createHandler(): MailCryptKeyHandler
@@ -46,6 +48,25 @@ UQ==
 
         self::assertNotEmpty($privateKeyPkcs8);
         self::assertStringStartsWith('-----BEGIN PRIVATE KEY-----', $privateKeyPkcs8);
+    }
+
+    public function testToPkcs8DoesNotDependOnWorkingDirectory(): void
+    {
+        $originalDirectory = getcwd();
+        $directory = sys_get_temp_dir().'/userli_'.bin2hex(random_bytes(8));
+        mkdir($directory);
+        chdir($directory);
+        // A removed directory is unusable for root as well, unlike one without permissions
+        rmdir($directory);
+
+        try {
+            $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'secp521r1']);
+            openssl_pkey_export($key, $privateKey);
+
+            self::assertStringStartsWith('-----BEGIN PRIVATE KEY-----', $this->createHandler()->toPkcs8($privateKey));
+        } finally {
+            chdir($originalDirectory);
+        }
     }
 
     public function testCreate(): void
