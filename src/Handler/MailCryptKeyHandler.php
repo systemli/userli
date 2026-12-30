@@ -47,7 +47,9 @@ final readonly class MailCryptKeyHandler
         //
         // Invoke `openssl pkey` system process to transform the EC key to PKCS#8 format
 
-        $process = new Process(['openssl', 'pkey']);
+        // Console commands may be started from a directory the current user can't access,
+        // so don't inherit the working directory
+        $process = new Process(['openssl', 'pkey'], '/');
         $inputStream = new InputStream();
         $process->setInput($inputStream);
         $process->start();
