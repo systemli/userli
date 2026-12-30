@@ -9,8 +9,10 @@ use App\Entity\Alias;
 use App\Entity\AppPassword;
 use App\Entity\Domain;
 use App\Entity\User;
+use App\Entity\UserNotification;
 use App\Entity\WebauthnCredential;
 use App\Enum\Roles;
+use App\Enum\UserNotificationType;
 use App\Event\UserEvent;
 use App\Exception\AliasConversionException;
 use App\Form\Model\UserAdminModel;
@@ -469,6 +471,39 @@ class UserManagerTest extends TestCase
         );
 
         self::assertSame(2, $manager->getUserStats($user)['openpgp_keys']);
+    }
+
+    public function testGetUserStatsChecksCompromisedPasswordForRetentionPeriod(): void
+    {
+        $user = new User('user@example.org');
+
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('getRepository')->willReturn($this->createStub(AppPasswordRepository::class));
+
+        /** @var UserNotificationRepository&MockObject $userNotificationRepository */
+        $userNotificationRepository = $this->createMock(UserNotificationRepository::class);
+        $userNotificationRepository->expects($this->once())
+            ->method('hasRecentNotification')
+            ->with($user, UserNotificationType::PASSWORD_COMPROMISED, 24 * UserNotification::RETENTION_DAYS)
+            ->willReturn(true);
+
+        $manager = new UserManager(
+            $entityManager,
+            $this->repository,
+            $this->passwordUpdater,
+            $this->mailCryptKeyHandler,
+            $this->settingsService,
+            $this->domainGuesser,
+            $this->userResetService,
+            $this->deleteHandler,
+            $this->aliasRepository,
+            $this->voucherRepository,
+            $this->openPgpKeyRepository,
+            $userNotificationRepository,
+            $this->eventDispatcher,
+        );
+
+        self::assertTrue($manager->getUserStats($user)['password_compromised']);
     }
 
     public function testGetUserStatsCountsSecurityKeys(): void

@@ -625,7 +625,7 @@ admin:
     description: Run on-demand maintenance tasks
     pruneUserNotifications:
       title: Prune user notifications
-      description: Remove user notifications older than 30 days.
+      description: Remove user notifications older than one year.
       button: Run pruning
     pruneWebhookDeliveries:
       title: Prune webhook deliveries

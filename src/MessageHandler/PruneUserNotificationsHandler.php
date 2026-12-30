@@ -22,7 +22,7 @@ final readonly class PruneUserNotificationsHandler
 
     public function __invoke(PruneUserNotifications $message): void
     {
-        $before = new DateTimeImmutable('-30 days');
+        $before = new DateTimeImmutable(sprintf('-%d days', UserNotification::RETENTION_DAYS));
 
         $qb = $this->entityManager->createQueryBuilder()
             ->delete(UserNotification::class, 'n')
