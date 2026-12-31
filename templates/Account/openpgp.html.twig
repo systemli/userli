@@ -7,17 +7,12 @@
 {% block page_subtitle %}{{ "openpgp.manage-subtitle"|trans }}{% endblock %}
 
 {% block page_content %}
-    <div class="max-w-3xl mx-auto" data-controller="modal delete-modal">
-        {# Brief information explanation #}
-        <div class="mb-8 text-center">
-            <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
-                {{ "openpgp.information-details"|trans|raw }}
-            </p>
-        </div>
-
+    <div data-controller="modal delete-modal">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div>
         {# ── Your Email ──────────────────────────────────── #}
         <div class="mb-8">
-            <h2 class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+            <h2 class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
                 {{ ux_icon('heroicons:user', {'class': 'w-4 h-4'}) }}
                 {{ "openpgp.your-email"|trans }}
             </h2>
@@ -32,7 +27,7 @@
 
         {% if alias_identities|length > 0 %}
             <div class="mb-8">
-                <h2 class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+                <h2 class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
                     {{ ux_icon('heroicons:at-symbol', {'class': 'w-4 h-4'}) }}
                     {{ "openpgp.alias-addresses"|trans }}
                 </h2>
@@ -44,6 +39,16 @@
                 </div>
             </div>
         {% endif %}
+        </div>
+
+        <twig:InfoCard class="self-start" :title="'openpgp.info.title'|trans" :intro="'openpgp.info.intro'|trans" :items="[
+            {text: 'openpgp.info.benefit-wkd'|trans},
+            {text: 'openpgp.info.benefit-no-keyserver'|trans},
+            {text: 'openpgp.info.benefit-aliases'|trans},
+            {text: 'openpgp.info.limit-public-only'|trans, limit: true},
+            {text: 'openpgp.info.limit-copies'|trans, limit: true},
+        ]" />
+        </div>
 
         {# ── Upload Modal ────────────────────────────────── #}
         {% include 'Account/_openpgp_upload_modal.html.twig' %}
@@ -54,7 +59,7 @@
             modal_description: 'delete.openpgp.lead'|trans({'%email%': ''}),
             modal_submit_label: 'openpgp-delete'|trans,
             controller_name: 'delete-modal',
-            modal_id: 'delete-openpgp-modal-title',
+            modal_id: 'delete-openpgp-modal',
         } %}
     </div>
 {% endblock %}

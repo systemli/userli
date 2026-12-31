@@ -63,6 +63,7 @@ export default class extends Controller {
     tooltip.className = "tooltip fade";
     tooltip.innerHTML = `<div class="tooltip-inner">${text.replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</div>`;
     tooltip.setAttribute("role", "tooltip");
+    tooltip.dataset.state = "closed";
 
     document.body.appendChild(tooltip);
 
@@ -73,7 +74,10 @@ export default class extends Controller {
     tooltip.style.left = `${rect.left + window.scrollX + rect.width / 2 - tooltipRect.width / 2}px`;
 
     // Trigger transition
-    requestAnimationFrame(() => tooltip.classList.add("in"));
+    requestAnimationFrame(() => {
+      tooltip.classList.add("in");
+      tooltip.dataset.state = "open";
+    });
 
     this._tooltip = tooltip;
   }

@@ -60,10 +60,10 @@ Feature: Settings (Domains)
     And I should see "example.org"
     And I should see "Users"
     And I should see "Aliases"
-    And I should see "Domain Admins"
-    And I should see "Invite Codes"
+    And I should see "Domain admins"
+    And I should see "Invite codes"
     And I should see "Invitations"
-    And I should see "Automatic Invitations"
+    And I should see "Automatic invitations"
 
   @domains
   Scenario: Admin can search domains
@@ -140,11 +140,11 @@ Feature: Settings (Domains)
     When I am on "/admin/domains/edit/__domain_id__"
 
     Then the response status code should be 200
-    And I should see "Enable Invitations"
+    And I should see "Enable invitations"
     And I should see "Number of invite codes per user"
 
     When I fill in "domain_edit[invitationLimit]" with "5"
-    And I press "Save Changes"
+    And I press "Save changes"
 
     Then I should see "Domain settings have been updated successfully"
 

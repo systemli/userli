@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Dto\PaginatedResult;
+use App\Entity\Domain;
 use App\Entity\User;
 use App\Entity\WebauthnChallenge;
 use App\Entity\WebauthnCredential;
@@ -71,6 +73,8 @@ final readonly class WebauthnService
     // Seconds a challenge can be used. The timeout only starts when the user uses the key,
     // the challenge is issued when the page is rendered, so it has to outlive the timeout.
     private const int CHALLENGE_TTL = 300;
+
+    private const int PAGE_SIZE = 20;
 
     private SerializerInterface $serializer;
 
@@ -302,6 +306,19 @@ final readonly class WebauthnService
         $this->manager->flush();
 
         return true;
+    }
+
+    /**
+     * @return PaginatedResult<WebauthnCredential>
+     */
+    public function findPaginated(int $page = 1, string $search = '', ?Domain $domain = null): PaginatedResult
+    {
+        return PaginatedResult::paginate(
+            $page,
+            self::PAGE_SIZE,
+            fn (): int => $this->repository->countByFilters($search, $domain),
+            fn (int $limit, int $offset): array => $this->repository->findPaginatedByFilters($search, $domain, $limit, $offset),
+        );
     }
 
     public function getRpId(): string

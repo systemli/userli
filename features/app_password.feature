@@ -25,7 +25,7 @@ Feature: App passwords
     Then the response status code should be 200
     And I should see text matching "Copy your new app password now"
     And I should see text matching "Thunderbird"
-    And I should see a "code[data-app-password]" element
+    And I should see a "[data-app-password] code" element
 
   Scenario: List shows when app passwords were last used
     Given the following AppPassword exists:
@@ -62,7 +62,7 @@ Feature: App passwords
 
     Then I should see text matching "This value is already used."
     And I should see 1 "[data-app-password-row]" elements
-    And I should not see a "code[data-app-password]" element
+    And I should not see a "[data-app-password] code" element
 
   Scenario: Create app password with wrong password
     When I am authenticated as "user@example.org"
@@ -73,7 +73,7 @@ Feature: App passwords
     And I press "Generate app password"
 
     Then I should see text matching "Wrong password"
-    And I should not see a "code[data-app-password]" element
+    And I should not see a "[data-app-password] code" element
 
   Scenario: Create app password when MailCrypt key is encrypted with another password
     Given the following User exists:
@@ -87,7 +87,7 @@ Feature: App passwords
     And I press "Generate app password"
 
     Then I should see text matching "Your mailbox encryption key could not be unlocked with your password"
-    And I should not see a "code[data-app-password]" element
+    And I should not see a "[data-app-password] code" element
     And I should not see a "[data-app-password-row]" element
 
   Scenario: List and delete app password

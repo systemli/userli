@@ -33,7 +33,11 @@ Feature: registration
       | registration[password][second] | P4ssW0rt!!!1 |
     And I press "Submit"
 
-    Then I should be on "/register"
+    Then I should be on "/register/recovery_token"
+    And I should see text matching "Please copy and securely store this recovery token"
+
+    When I reload the page
+    Then I should be on "/register/recovery_token"
     And I should see text matching "Please copy and securely store this recovery token"
 
     When I am on "/logout"
@@ -83,7 +87,7 @@ Feature: registration
     And I should see "The invite code is invalid."
 
   @registration
-  Scenario: Register with invalid e-mail domain
+  Scenario: Register with invalid email domain
     When I am on "/"
     And I fill in "voucher_check[voucher]" with "TEST00"
     And I press "voucher_check[submit]"
@@ -96,7 +100,7 @@ Feature: registration
     And I press "Submit"
 
     Then I should be on "/register"
-    And I should see "The e-mail is invalid."
+    And I should see "The email is invalid."
 
   @registration
   Scenario: Register with invalid password
@@ -144,7 +148,7 @@ Feature: registration
     And I press "Submit"
 
     Then I should be on "/register"
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
 
   @registration
   Scenario: Register with taken alias address
@@ -160,7 +164,7 @@ Feature: registration
     And I press "Submit"
 
     Then I should be on "/register"
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
 
   @registration
   Scenario: Register with reserved address
@@ -176,7 +180,7 @@ Feature: registration
     And I press "Submit"
 
     Then I should be on "/register"
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
 
   @registration
   Scenario: Register with reserved address (case insensitive)
@@ -192,7 +196,7 @@ Feature: registration
     And I press "Submit"
 
     Then I should be on "/register"
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
 
   @registration
   Scenario: Register with too short username

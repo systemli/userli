@@ -82,7 +82,7 @@ Feature: Security keys
         When I am authenticated as "user@example.org"
         And I am on "/account/twofactor"
         Then I should see "One code left"
-        And I should see an "[data-twofactor-method=backup-codes] .bg-yellow-100" element
+        And I should see an "[data-twofactor-method=backup-codes] .bg-warning-soft" element
 
     Scenario: Login asks for the security key
         Given the User "user@example.org" has the security key "YubiKey"

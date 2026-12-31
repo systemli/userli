@@ -1,0 +1,27 @@
+{% props variant = 'info', icon = null, title = null %}
+{#
+    Inline callout box: tinted background, border, optional leading icon, small text.
+    Props: variant (info | success | warning | destructive), icon (ux_icon name),
+    title (optional bold first line above the content).
+    Pass role="alert" / role="note" as an attribute where it fits; a class like
+    text-destructive-description overrides the text color.
+#}
+{% set variants = {
+    info: 'border-info-subtle-border bg-info-subtle text-info-subtle-foreground',
+    success: 'border-success-subtle-border bg-success-subtle text-success-subtle-foreground',
+    warning: 'border-warning-subtle-border bg-warning-subtle text-warning-subtle-foreground',
+    destructive: 'border-destructive-subtle-border bg-destructive-subtle text-destructive-subtle-foreground',
+} %}
+{% set icon_colors = {
+    info: 'text-info-icon',
+    success: 'text-success-icon',
+    warning: 'text-warning-icon',
+    destructive: 'text-destructive-icon',
+} %}
+<div class="{{ ('flex gap-3 rounded-lg border p-4 text-sm ' ~ variants[variant] ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- if icon %}{{ ux_icon(icon, {class: 'mt-0.5 size-5 shrink-0 ' ~ icon_colors[variant], 'aria-hidden': 'true'}) }}{% endif -%}
+    <div class="min-w-0 flex-1">
+        {%- if title %}<p class="mb-1 font-medium">{{ title }}</p>{% endif -%}
+        {%- block content %}{% endblock -%}
+    </div>
+</div>

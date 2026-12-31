@@ -10,10 +10,10 @@
 {% block page_subtitle %}{{ "index.alias-subtitle"|trans }}{% endblock %}
 
 {% block page_content %}
-    <div class="max-w-4xl mx-auto" data-controller="delete-modal">
+    <div data-controller="delete-modal">
         {# Brief motivational explanation #}
                 <div class="mb-8 text-center">
-                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
+                    <p class="text-lg text-description leading-relaxed max-w-3xl mx-auto">
                         {{ "index.alias-motivation"|trans|safe_html }}
                     </p>
                 </div>
@@ -21,44 +21,36 @@
                 <!-- Two Column Layout for Alias Types -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <!-- Custom Aliases Column -->
-                    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow duration-200">
+                    <twig:Card padding="none" class="rounded-2xl transition-shadow duration-200 hover:shadow-md">
                         <div class="p-6 sm:p-8">
-                            <div class="flex items-center mb-6">
-                                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/50 rounded-xl flex items-center justify-center mr-4">
-                                    {{ ux_icon('heroicons:pencil', {class: 'w-6 h-6 text-blue-600 dark:text-blue-400'}) }}
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100">{{ "custom-aliases.title"|trans }}</h3>
-                                    <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">{{ "custom-aliases.subtitle"|trans({
-                                        '%alias_limit_custom%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_CUSTOM')
-                                    }) }}</p>
-                                </div>
-                            </div>
+                            <twig:SectionHeader icon="heroicons:pencil" as="h3" class="mb-6"
+                                :title="'custom-aliases.title'|trans"
+                                :description="'custom-aliases.subtitle'|trans({'%alias_limit_custom%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_CUSTOM')})" />
 
                             {# Features, limitations and management hint for custom aliases #}
                             <div class="mb-6 space-y-3">
                                 <div class="flex items-start">
-                                    {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-green-500 dark:text-green-400 mt-0.5 mr-2 flex-shrink-0'}) }}
-                                    <span class="text-gray-700 dark:text-gray-300">{{ "custom-aliases.feature-choose-name"|trans|safe_html }}</span>
+                                    {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon mt-0.5 mr-2 flex-shrink-0'}) }}
+                                    <span class="text-label">{{ "custom-aliases.feature-choose-name"|trans|safe_html }}</span>
                                 </div>
                                 <div class="flex items-start">
-                                    {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-green-500 dark:text-green-400 mt-0.5 mr-2 flex-shrink-0'}) }}
-                                    <span class="text-gray-700 dark:text-gray-300">{{ "custom-aliases.feature-easy-remember"|trans|safe_html }}</span>
+                                    {{ ux_icon('heroicons:check-circle-20-solid', {class: 'w-5 h-5 text-success-icon mt-0.5 mr-2 flex-shrink-0'}) }}
+                                    <span class="text-label">{{ "custom-aliases.feature-easy-remember"|trans|safe_html }}</span>
                                 </div>
                                 <div class="flex items-start">
-                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {class: 'w-5 h-5 text-amber-500 dark:text-amber-400 mt-0.5 mr-2 flex-shrink-0'}) }}
-                                    <span class="text-gray-700 dark:text-gray-300">{{ "custom-aliases.limitation-permanent"|trans|safe_html }}</span>
+                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {class: 'w-5 h-5 text-warning-icon mt-0.5 mr-2 flex-shrink-0'}) }}
+                                    <span class="text-label">{{ "custom-aliases.limitation-permanent"|trans|safe_html }}</span>
                                 </div>
                                 <div class="flex items-start">
-                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {class: 'w-5 h-5 text-amber-500 dark:text-amber-400 mt-0.5 mr-2 flex-shrink-0'}) }}
-                                    <span class="text-gray-700 dark:text-gray-300">{{ "custom-aliases.limitation-limited"|trans({
+                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {class: 'w-5 h-5 text-warning-icon mt-0.5 mr-2 flex-shrink-0'}) }}
+                                    <span class="text-label">{{ "custom-aliases.limitation-limited"|trans({
                                         '%alias_limit_custom%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_CUSTOM')
                                     })|safe_html }}</span>
                                 </div>
 
                                 {# Management hint #}
                                 <div class="mt-4 pt-3">
-                                    <p class="text-sm text-gray-500 dark:text-gray-300">{{ "custom-aliases.management-hint"|trans|raw }}</p>
+                                    <p class="text-sm text-caption">{{ "custom-aliases.management-hint"|trans|raw }}</p>
                                 </div>
                             </div>
 
@@ -67,7 +59,7 @@
                                 {%  if alias_creation_custom %}
                                 {{ form_start(custom_alias_form, {'attr': {'class': 'w-full'}}) }}
                                 <div class="mb-6">
-                                    {{ form_label(custom_alias_form.alias, "index.alias-custom-create"|trans, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'}}) }}
+                                    {{ form_label(custom_alias_form.alias, "index.alias-custom-create"|trans) }}
 
                                     <div class="mb-3">
                                         {{ form_widget(custom_alias_form.alias, {
@@ -79,56 +71,44 @@
 
                                     {{ form_widget(custom_alias_form.submit, {
                                         'attr': {
-                                            'class': 'w-full px-4 py-2 bg-blue-600 dark:bg-blue-500 text-white text-sm font-medium rounded-md hover:bg-blue-700 dark:hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors'
+                                            'class': 'w-full rounded-md text-sm'
                                         }
                                     }) }}
                                 </div>
                                 {{ form_end(custom_alias_form) }}
                             {% else %}
-                                <div class="mb-6 p-4 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-md">
-                                    <div class="flex">
-                                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-amber-400 dark:text-amber-500 mt-0.5 mr-3'}) }}
-                                        <div>
-                                            <h3 class="text-sm font-medium text-amber-800 dark:text-amber-200">{{ "index.alias-limit-reached"|trans }}</h3>
-                                            <p class="text-sm text-amber-700 dark:text-amber-300 mt-1">
-                                                {{ "index.alias-limit"|trans({
-                                                    '%alias_limit%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_CUSTOM'),
-                                                    '%alias_type%': 'custom'|trans
-                                                }) }} {{ "index.alias-deletion-custom"|trans }}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
+                                <twig:Alert variant="warning" icon="heroicons:exclamation-triangle" class="mb-6" title="{{ 'index.alias-limit-reached'|trans }}">
+                                    <p class="text-warning-description">
+                                        {{ "index.alias-limit"|trans({
+                                            '%alias_limit%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_CUSTOM'),
+                                            '%alias_type%': 'custom'|trans
+                                        }) }} {{ "index.alias-deletion-custom"|trans }}
+                                    </p>
+                                </twig:Alert>
                             {% endif %}
                             </div>
 
                             {# Alias list section - flexible height #}
                             <div class="space-y-2">
                                 {%  if aliases_custom is empty %}
-                                    <div class="text-center py-8 text-gray-500 dark:text-gray-300">
-                                        {{ ux_icon('heroicons:inbox', {class: 'w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-gray-600'}) }}
-                                        <p class="text-sm">{{ "index.alias-empty"|trans({'%alias_type%': 'custom'|trans}) }}</p>
-                                    </div>
+                                    <twig:EmptyState size="sm" icon="heroicons:inbox" :description="'index.alias-empty'|trans({'%alias_type%': 'custom'|trans})" />
                                 {%  else %}
-                                    <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">{{ "index.alias-active-custom"|trans }}</h3>
+                                    <h3 class="text-sm font-medium text-label mb-3">{{ "index.alias-active-custom"|trans }}</h3>
                                     {% for alias in aliases_custom %}
-                                        <div class="flex items-start justify-between p-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md gap-3">
+                                        <div class="flex items-start justify-between p-3 bg-subtle border border-subtle-border rounded-md gap-3">
                                             <div class="flex-1 min-w-0">
-                                                <span class="font-mono text-sm text-gray-900 dark:text-gray-100 truncate block font-stretch-semi-condensed" title="{{ alias.source }}">{{ alias.source }}</span>
+                                                <span class="font-mono text-sm text-foreground truncate block font-stretch-semi-condensed" title="{{ alias.source }}">{{ alias.source }}</span>
                                                 {% if alias.note %}
-                                                    <span class="mt-1 inline-flex items-center px-2 py-0.5 rounded text-xs bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200" title="{{ alias.note }}">{{ alias.note|u.truncate(40, '…') }}</span>
+                                                    <twig:Badge variant="brand" class="mt-1" title="{{ alias.note }}">{{ alias.note|u.truncate(40, '…') }}</twig:Badge>
                                                 {% endif %}
                                             </div>
                                             <div class="flex items-center space-x-2 flex-shrink-0">
-                                                <button type="button"
-                                                        class="inline-flex items-center p-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-600 rounded hover:bg-gray-200 dark:hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-1 dark:focus:ring-offset-gray-700 transition-colors"
-                                                        data-controller="clipboard tooltip"
-                                                        data-clipboard-content-value="{{ alias.source }}"
-                                                        data-action="clipboard#copy"
-                                                        title="{{ "copy-to-clipboard"|trans }}"
-                                                        aria-label="{{ "copy-to-clipboard"|trans }}">
-                                                    {{ ux_icon('heroicons:clipboard', {class: 'w-4 h-4'}) }}
-                                                </button>
+                                                <twig:RowAction icon="heroicons:clipboard"
+                                                               label="{{ 'copy-to-clipboard'|trans }}"
+                                                               type="button"
+                                                               data-controller="clipboard"
+                                                               data-clipboard-content-value="{{ alias.source }}"
+                                                               data-action="clipboard#copy" />
                                                 {% if is_granted('delete', alias) %}
                                                     <form method="post"
                                                           action="{{ path('alias_delete_submit', {'id': alias.id}) }}"
@@ -137,13 +117,10 @@
                                                           data-delete-modal-message-param="{{ 'delete.alias.lead_specific'|trans({'%alias%': alias.source})|e('html_attr') }}"
                                                           class="inline-flex">
                                                         <input type="hidden" name="_token" value="{{ csrf_token('delete_alias_' ~ alias.id) }}">
-                                                        <button type="submit"
-                                                                class="inline-flex items-center p-2 text-red-700 dark:text-red-400 bg-red-100 dark:bg-red-900/50 rounded hover:bg-red-200 dark:hover:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1 dark:focus:ring-offset-gray-700 transition-colors"
-                                                                title="{{ "alias.delete"|trans }}"
-                                                                aria-label="{{ "alias.delete"|trans }} {{ alias.source }}"
-                                                                data-controller="tooltip">
-                                                            {{ ux_icon('heroicons:x-mark', {class: 'w-4 h-4'}) }}
-                                                        </button>
+                                                        <twig:RowAction icon="heroicons:x-mark"
+                                                                       label="{{ 'alias.delete'|trans }}"
+                                                                       tone="destructive"
+                                                                       aria-label="{{ 'alias.delete'|trans }} {{ alias.source }}" />
                                                     </form>
                                                 {% endif %}
                                             </div>
@@ -152,45 +129,37 @@
                                 {% endif %}
                             </div>
                         </div>
-                    </div>
+                    </twig:Card>
 
                     <!-- Random Aliases Column -->
-                    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow duration-200">
+                    <twig:Card padding="none" class="rounded-2xl transition-shadow duration-200 hover:shadow-md">
                         <div class="p-6 sm:p-8">
-                            <div class="flex items-center mb-6">
-                                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/50 rounded-xl flex items-center justify-center mr-4">
-                                    {{ ux_icon('heroicons:arrow-path', {class: 'w-6 h-6 text-blue-600 dark:text-blue-400'}) }}
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100">{{ "random-aliases.title"|trans }}</h3>
-                                    <p class="text-sm text-gray-500 dark:text-gray-300 mt-1">{{ "random-aliases.subtitle"|trans({
-                                        '%alias_limit_random%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_RANDOM')
-                                    }) }}</p>
-                                </div>
-                            </div>
+                            <twig:SectionHeader icon="heroicons:arrow-path" as="h3" class="mb-6"
+                                :title="'random-aliases.title'|trans"
+                                :description="'random-aliases.subtitle'|trans({'%alias_limit_random%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_RANDOM')})" />
 
                             {# Features, limitations and management hint for random aliases #}
                             <div class="mb-6 space-y-3">
                                 <div class="flex items-start">
-                                    {{ ux_icon('heroicons:check-circle-20-solid', {'class': 'w-5 h-5 text-green-500 dark:text-green-400 mt-0.5 mr-2 flex-shrink-0'}) }}
-                                    <span class="text-gray-700 dark:text-gray-300">{{ "random-aliases.feature-secure"|trans|safe_html }}</span>
+                                    {{ ux_icon('heroicons:check-circle-20-solid', {'class': 'w-5 h-5 text-success-icon mt-0.5 mr-2 flex-shrink-0'}) }}
+                                    <span class="text-label">{{ "random-aliases.feature-secure"|trans|safe_html }}</span>
                                 </div>
                                 <div class="flex items-start">
-                                    {{ ux_icon('heroicons:check-circle-20-solid', {'class': 'w-5 h-5 text-green-500 dark:text-green-400 mt-0.5 mr-2 flex-shrink-0'}) }}
-                                    <span class="text-gray-700 dark:text-gray-300">{{ "random-aliases.feature-privacy"|trans|safe_html }}</span>
+                                    {{ ux_icon('heroicons:check-circle-20-solid', {'class': 'w-5 h-5 text-success-icon mt-0.5 mr-2 flex-shrink-0'}) }}
+                                    <span class="text-label">{{ "random-aliases.feature-privacy"|trans|safe_html }}</span>
                                 </div>
                                 <div class="flex items-start">
-                                    {{ ux_icon('heroicons:check-circle-20-solid', {'class': 'w-5 h-5 text-green-500 dark:text-green-400 mt-0.5 mr-2 flex-shrink-0'}) }}
-                                    <span class="text-gray-700 dark:text-gray-300">{{ "random-aliases.feature-deletable"|trans|safe_html }}</span>
+                                    {{ ux_icon('heroicons:check-circle-20-solid', {'class': 'w-5 h-5 text-success-icon mt-0.5 mr-2 flex-shrink-0'}) }}
+                                    <span class="text-label">{{ "random-aliases.feature-deletable"|trans|safe_html }}</span>
                                 </div>
                                 <div class="flex items-start">
-                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'class': 'w-5 h-5 text-amber-500 dark:text-amber-400 mt-0.5 mr-2 flex-shrink-0'}) }}
-                                    <span class="text-gray-700 dark:text-gray-300">{{ "random-aliases.limitation-random-name"|trans|safe_html }}</span>
+                                    {{ ux_icon('heroicons:exclamation-triangle-20-solid', {'class': 'w-5 h-5 text-warning-icon mt-0.5 mr-2 flex-shrink-0'}) }}
+                                    <span class="text-label">{{ "random-aliases.limitation-random-name"|trans|safe_html }}</span>
                                 </div>
 
                                 {# Management hint #}
                                 <div class="mt-4 pt-3">
-                                    <p class="text-sm text-gray-500 dark:text-gray-300">{{ "random-aliases.management-hint"|trans|raw }}</p>
+                                    <p class="text-sm text-caption">{{ "random-aliases.management-hint"|trans|raw }}</p>
                                 </div>
                             </div>
 
@@ -199,12 +168,12 @@
                                 {%  if alias_creation_random %}
                                 {{ form_start(random_alias_form, {'attr': {'class': 'w-full'}}) }}
                                 <div class="mb-6">
-                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    <label class="block text-sm font-medium text-label mb-2">
                                         {{ "index.alias-random-generate"|trans }}
                                     </label>
                                     <div class="mb-3">
                                         <div class="mt-3">
-                                            {{ form_label(random_alias_form.note, null, {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-2'}}) }}
+                                            {{ form_label(random_alias_form.note) }}
                                             {{ form_widget(random_alias_form.note, {
                                                 'attr': {
                                                     'class': 'w-full'
@@ -215,56 +184,44 @@
                                     </div>
                                     {{ form_widget(random_alias_form.submit, {
                                         'attr': {
-                                            'class': 'w-full px-4 py-2 bg-blue-600 dark:bg-blue-500 text-white text-sm font-medium rounded-md hover:bg-blue-700 dark:hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors'
+                                            'class': 'w-full rounded-md text-sm'
                                         }
                                     }) }}
                                 </div>
                                 {{ form_end(random_alias_form) }}
                             {% else %}
-                                <div class="mb-6 p-4 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-md">
-                                    <div class="flex">
-                                        {{ ux_icon('heroicons:exclamation-triangle', {'class': 'w-5 h-5 text-amber-400 dark:text-amber-500 mt-0.5 mr-3'}) }}
-                                        <div>
-                                            <h3 class="text-sm font-medium text-amber-800 dark:text-amber-200">{{ "index.alias-limit-reached"|trans }}</h3>
-                                            <p class="text-sm text-amber-700 dark:text-amber-300 mt-1">
-                                                {{ "index.alias-limit"|trans({
-                                                    '%alias_limit%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_RANDOM'),
-                                                    '%alias_type%': 'random'|trans
-                                                }) }} {{ "index.alias-deletion-random"|trans }}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
+                                <twig:Alert variant="warning" icon="heroicons:exclamation-triangle" class="mb-6" title="{{ 'index.alias-limit-reached'|trans }}">
+                                    <p class="text-warning-description">
+                                        {{ "index.alias-limit"|trans({
+                                            '%alias_limit%': constant('App\\Service\\AliasManager::ALIAS_LIMIT_RANDOM'),
+                                            '%alias_type%': 'random'|trans
+                                        }) }} {{ "index.alias-deletion-random"|trans }}
+                                    </p>
+                                </twig:Alert>
                             {% endif %}
                             </div>
 
                             {# Alias list section - flexible height #}
                             <div class="space-y-2">
                                 {%  if aliases_random is empty %}
-                                    <div class="text-center py-8 text-gray-500 dark:text-gray-300">
-                                        {{ ux_icon('heroicons:inbox', {'class': 'w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-gray-600'}) }}
-                                        <p class="text-sm">{{ "index.alias-empty"|trans({'%alias_type%': 'random'|trans}) }}</p>
-                                    </div>
+                                    <twig:EmptyState size="sm" icon="heroicons:inbox" :description="'index.alias-empty'|trans({'%alias_type%': 'random'|trans})" />
                                 {%  else %}
-                                    <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">{{ "index.alias-active-random"|trans }}</h3>
+                                    <h3 class="text-sm font-medium text-label mb-3">{{ "index.alias-active-random"|trans }}</h3>
                                     {% for alias in aliases_random %}
-                                        <div class="flex items-start justify-between p-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md gap-3">
+                                        <div class="flex items-start justify-between p-3 bg-subtle border border-subtle-border rounded-md gap-3">
                                             <div class="flex-1 min-w-0">
-                                                <span class="font-mono text-sm text-gray-900 dark:text-gray-100 truncate block font-stretch-semi-condensed" title="{{ alias.source }}">{{ alias.source }}</span>
+                                                <span class="font-mono text-sm text-foreground truncate block font-stretch-semi-condensed" title="{{ alias.source }}">{{ alias.source }}</span>
                                                 {% if alias.note %}
-                                                    <span class="mt-1 inline-flex items-center px-2 py-0.5 rounded text-xs bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200" title="{{ alias.note }}">{{ alias.note|u.truncate(40, '…') }}</span>
+                                                    <twig:Badge variant="brand" class="mt-1" title="{{ alias.note }}">{{ alias.note|u.truncate(40, '…') }}</twig:Badge>
                                                 {% endif %}
                                             </div>
                                             <div class="flex items-center space-x-2 flex-shrink-0">
-                                                <button type="button"
-                                                        class="inline-flex items-center p-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-600 rounded hover:bg-gray-200 dark:hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-1 dark:focus:ring-offset-gray-700 transition-colors"
-                                                        data-controller="clipboard tooltip"
-                                                        data-clipboard-content-value="{{ alias.source }}"
-                                                        data-action="clipboard#copy"
-                                                        title="{{ "copy-to-clipboard"|trans }}"
-                                                        aria-label="{{ "copy-to-clipboard"|trans }}">
-                                                {{ ux_icon('heroicons:clipboard', {'class': 'w-4 h-4'}) }}
-                                                </button>
+                                                <twig:RowAction icon="heroicons:clipboard"
+                                                               label="{{ 'copy-to-clipboard'|trans }}"
+                                                               type="button"
+                                                               data-controller="clipboard"
+                                                               data-clipboard-content-value="{{ alias.source }}"
+                                                               data-action="clipboard#copy" />
                                                 <form method="post"
                                                       action="{{ path('alias_delete_submit', {'id': alias.id}) }}"
                                                       data-action="submit->delete-modal#open"
@@ -272,13 +229,10 @@
                                                       data-delete-modal-message-param="{{ 'delete.alias.lead_specific'|trans({'%alias%': alias.source})|e('html_attr') }}"
                                                       class="inline-flex">
                                                     <input type="hidden" name="_token" value="{{ csrf_token('delete_alias_' ~ alias.id) }}">
-                                                    <button type="submit"
-                                                            class="inline-flex items-center p-2 text-red-700 dark:text-red-400 bg-red-100 dark:bg-red-900/50 rounded hover:bg-red-200 dark:hover:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1 dark:focus:ring-offset-gray-700 transition-colors"
-                                                            title="{{ "alias.delete"|trans }}"
-                                                            aria-label="{{ "alias.delete"|trans }} {{ alias.source }}"
-                                                            data-controller="tooltip">
-                                                        {{ ux_icon('heroicons:x-mark', {'class': 'w-4 h-4'}) }}
-                                                    </button>
+                                                    <twig:RowAction icon="heroicons:x-mark"
+                                                                   label="{{ 'alias.delete'|trans }}"
+                                                                   tone="destructive"
+                                                                   aria-label="{{ 'alias.delete'|trans }} {{ alias.source }}" />
                                                 </form>
                                             </div>
                                         </div>
@@ -286,7 +240,7 @@
                                 {% endif %}
                             </div>
                         </div>
-                    </div>
+                    </twig:Card>
                 </div>
 
         {# Delete alias modal (confirm only, no password) #}

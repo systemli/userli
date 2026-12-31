@@ -48,7 +48,8 @@ base.html.twig              # Root: HTML shell, dark mode, assets, navbar, flash
 - **TailwindCSS** utility classes everywhere — no custom CSS classes
 - **Heroicons**: `{{ ux_icon('heroicons:icon-name') }}` — not raw SVG
 - **Translations**: All text via `{{ 'key'|trans }}` — never hardcoded strings
-- **Dark mode**: All templates support dark mode via `dark:` Tailwind prefix
+- **Colors**: Semantic tokens only (`bg-card`, `text-caption`, `border-destructive-subtle-border`, …) from `assets/css/app.css`; they already cover dark mode. Raw palette classes (`bg-gray-50`, `dark:text-red-400`) fail `tests/Twig/PaletteClassesTest.php` unless the line has a `ds:allow-palette` comment with a reason
+- **Components**: Prefer `templates/components/` (`<twig:Button>`, `<twig:Card>`, `<twig:Table>`, `<twig:Badge>`, …) over repeating markup
 - **Responsive**: Mobile-first with `sm:`, `md:`, `lg:` breakpoints
 - **Accessibility**: ARIA attributes, semantic HTML (`<nav>`, `<main>`, `<section>`)
 - **User content**: Use `|safe_html` filter — NEVER `|raw`

@@ -10,6 +10,7 @@ use App\Enum\UserNotificationType;
 use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<UserNotification>
@@ -136,7 +137,7 @@ final class UserNotificationRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('un')
             ->join('un.user', 'u')
-            ->orderBy('un.id', 'DESC')
+            ->orderBy('un.id', SortDirection::Descending)
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 

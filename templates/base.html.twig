@@ -7,6 +7,9 @@
 
     {% block head_style %}
         {{ encore_entry_link_tags('app') }}
+        {# Optional operator theme (APP_THEME_STYLESHEET), overrides the design tokens #}
+        {% set theme_css = theme_stylesheet() %}
+        {% if theme_css %}<link rel="stylesheet" href="{{ theme_css }}">{% endif %}
     {% endblock %}
 
     {% block head_script %}
@@ -25,9 +28,9 @@
         })();
     </script>
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+<body class="flex min-h-screen flex-col bg-background transition-colors duration-200">
     {# Skip link for keyboard users #}
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-white focus:dark:bg-gray-800 focus:text-gray-900 focus:dark:text-gray-100 focus:rounded-lg focus:shadow-lg focus:ring-2 focus:ring-blue-500">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-popover focus:text-popover-foreground focus:rounded-lg focus:shadow-lg focus:ring-2 focus:ring-ring">
         {{ 'accessibility.skip-to-content'|trans }}
     </a>
 
@@ -36,7 +39,7 @@
     {% endblock %}
 
     {% block container %}
-        <main id="main-content" class="max-w-7xl mx-auto px-4 py-6">
+        <main id="main-content" class="w-full max-w-7xl flex-1 mx-auto px-4 py-6">
             {% block flashes %}
                 {% include '_flashes.html.twig' %}
             {% endblock flashes %}
@@ -50,7 +53,7 @@
                 <div class="mb-8 sm:mb-12">
                     <div class="text-center">
                         {% block page_title %}
-                            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+                            <h1 class="text-3xl sm:text-4xl font-bold text-foreground mb-2">
                                 {{ block('subtitle')|raw }}
                             </h1>
                         {% endblock %}
@@ -68,6 +71,10 @@
 
         </main>
     {% endblock %}
+
+    {% block footer %}
+        {% include '_footer.html.twig' %}
+    {% endblock footer %}
 
     {% block foot_script %}
     {% endblock foot_script %}

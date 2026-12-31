@@ -1,0 +1,6 @@
+{% props invalid = false %}
+{# Caller class lands on the wrapper; every other attribute (id, name, checked, ...) on the input. #}
+<label class="{{ ('relative inline-flex shrink-0 cursor-pointer items-center has-disabled:cursor-not-allowed has-disabled:opacity-50 ' ~ attributes.render('class'))|tailwind_merge }}">
+    <input type="checkbox" role="switch" class="peer sr-only"{% if invalid %} aria-invalid="true"{% endif %} {{ attributes.without('class') }}>
+    <twig:Switch:Track />
+</label>

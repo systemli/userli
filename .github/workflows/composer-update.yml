@@ -43,6 +43,11 @@ jobs:
       - name: Apply Rector changes
         run: bin/rector process --no-ansi
 
+      # Rector adds imports without sorting them; let PHP CS Fixer normalize
+      # its output so the update PR passes the code style check.
+      - name: Apply code style fixes
+        run: bin/php-cs-fixer fix --no-ansi
+
       - name: Generate update summary
         run: |
           composer global config allow-plugins.ion-bazan/composer-diff true

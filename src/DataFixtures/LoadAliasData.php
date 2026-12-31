@@ -25,6 +25,15 @@ final class LoadAliasData extends Fixture implements FixtureGroupInterface, Depe
         $alias2 = self::buildAlias($user, 'alias2');
         $manager->persist($alias2);
 
+        // The default example user gets custom and random aliases, so the alias page shows both lists.
+        $exampleUser = $manager->getRepository(User::class)->findByEmail('user@example.org');
+        $manager->persist(self::buildAlias($exampleUser, 'newsletter'));
+        $manager->persist(self::buildAlias($exampleUser, 'shopping'));
+        $random = self::buildAlias($exampleUser);
+        $random->setNote('Online shop');
+        $manager->persist($random);
+        $manager->persist(self::buildAlias($exampleUser));
+
         $manager->flush();
         $manager->clear();
     }

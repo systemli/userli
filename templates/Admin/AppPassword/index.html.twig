@@ -2,14 +2,8 @@
 {% extends 'Admin/base_admin.html.twig' %}
 {% block title %}{{ setting('app_name') }} - {{ 'admin.app-password.title'|trans }}{% endblock %}
 {% block admin_content %}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
-        <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:device-phone-mobile',
-                icon_color: 'purple',
-                heading_key: 'admin.app-password.heading',
-                description_key: 'admin.app-password.description',
-            } %}
+    <twig:Card>
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:device-phone-mobile" title="{{ 'admin.app-password.heading'|trans }}" description="{{ 'admin.app-password.description'|trans }}" />
 
             <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
                 <div class="flex flex-wrap items-end gap-4">
@@ -29,33 +23,25 @@
             </div>
 
             {% if pagination.items is empty %}
-                {% include 'Admin/_empty_state.html.twig' with {
-                    icon: 'heroicons:device-phone-mobile',
-                    title_key: 'admin.app-password.table.empty-title',
-                    description_key: 'admin.app-password.table.empty-description',
-                } %}
+                <twig:EmptyState icon="heroicons:device-phone-mobile" title="{{ 'admin.app-password.table.empty-title'|trans }}" description="{{ 'admin.app-password.table.empty-description'|trans }}" />
             {% else %}
-                {% embed 'Admin/_table.html.twig' with {
-                    headers: [
-                        {label: 'admin.table.id'},
-                        {label: 'admin.app-password.table.email'},
-                        {label: 'admin.table.name'},
-                        {label: 'admin.app-password.table.last-used'},
-                    ]
-                } %}
-                    {% block table_body %}
-                        {% for item in pagination.items %}
-                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                                <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">{{ item.id }}</td>
-                                <td class="px-4 py-3 text-sm font-mono text-gray-900 dark:text-gray-100">{{ item.user.email }}</td>
-                                <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ item.name }}</td>
-                                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">{{ item.lastLoginTime ? item.lastLoginTime|format_date('short') : 'admin.user.show.never'|trans }}</td>
-                            </tr>
-                        {% endfor %}
-                    {% endblock %}
-                {% endembed %}
+                <twig:Table :headers="[
+                    {label: 'admin.table.id'},
+                    {label: 'admin.app-password.table.email'},
+                    {label: 'admin.table.name'},
+                    {label: 'admin.app-password.table.last-used'},
+                ]">
+                    {% for item in pagination.items %}
+                        <twig:Table:Row>
+                            <twig:Table:Cell class="whitespace-nowrap text-sm font-medium">{{ item.id }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm font-mono">{{ item.user.email }}</twig:Table:Cell>
+                            <twig:Table:Cell class="text-sm">{{ item.name }}</twig:Table:Cell>
+                            <twig:Table:Cell class="whitespace-nowrap text-sm text-caption">{{ item.lastLoginTime ? item.lastLoginTime|format_date('short') : 'admin.user.show.never'|trans }}</twig:Table:Cell>
+                        </twig:Table:Row>
+                    {% endfor %}
+                </twig:Table>
 
-                {% include 'Admin/_pagination.html.twig' with {
+                {{ component('Pagination', {
                     index_route: 'admin_app_password_index',
                     total_key: 'admin.app-password.pagination.total',
                     previous_key: 'admin.app-password.pagination.newer',
@@ -64,8 +50,7 @@
                     pagination: pagination,
                     search: search,
                     extra_params: {domain: selectedDomain}|filter(v => v),
-                } %}
+                }) }}
             {% endif %}
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}

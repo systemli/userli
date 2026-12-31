@@ -1,0 +1,13 @@
+{% props steps = [], current = 1, label = '', done_label = '' %}
+{#
+    Horizontal progress indicator.
+    Props: steps (translated labels), current (1-based active step),
+    label (aria-label of the nav), done_label (screen-reader suffix for completed steps).
+#}
+<nav aria-label="{{ label }}" class="{{ attributes.render('class') }}" {{ attributes.without('class') }}>
+    <ol class="flex items-start justify-between">
+        {%- for step_label in steps %}
+            <twig:Stepper:Step :label="step_label" :index="loop.index" :state="loop.index < current ? 'complete' : (loop.index == current ? 'current' : 'upcoming')" :first="loop.first" :done_label="done_label" />
+        {%- endfor %}
+    </ol>
+</nav>

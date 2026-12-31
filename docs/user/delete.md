@@ -5,7 +5,7 @@
     Save the emails you want to keep, for example by copying them to a local
     folder in your email program. After deletion you can't sign in anymore.
 
-Go to **Account settings** and click **Delete Account**. In the dialog, enter
+Go to **Account settings** and click **Delete account**. In the dialog, enter
 your password and click **Delete account**. You are signed out immediately and
 can't sign in to the web interface or your email program anymore. Your
 provider usually removes the mailbox with your emails from the mail server

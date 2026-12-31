@@ -16,6 +16,7 @@ describe("TooltipController", () => {
 
     const tooltip = document.querySelector("[role='tooltip']");
     expect(tooltip).not.toBeNull();
+    expect((tooltip as HTMLElement).dataset.state).toBeDefined();
     expect(tooltip!.querySelector(".tooltip-inner")!.textContent).toBe(
       "Copy to clipboard",
     );

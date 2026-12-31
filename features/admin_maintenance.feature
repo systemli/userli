@@ -22,11 +22,11 @@ Feature: Admin (Maintenance)
     When I am on "/admin/maintenance"
     Then the response status code should be 200
     And I should see "Maintenance"
-    And I should see "Prune User Notifications"
-    And I should see "Prune Webhook Deliveries"
-    And I should see "Remove Inactive Users"
-    And I should see "Unlink Redeemed Invite Codes"
-    And I should see "Remove Unredeemed Invite Codes"
+    And I should see "Prune user notifications"
+    And I should see "Prune webhook deliveries"
+    And I should see "Remove inactive users"
+    And I should see "Unlink redeemed invite codes"
+    And I should see "Remove unredeemed invite codes"
 
   @maintenance
   Scenario: Admin can dispatch prune user notifications task

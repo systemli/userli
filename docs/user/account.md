@@ -7,7 +7,7 @@
 Open the web address of your provider and click **Sign in** (or use the form on
 the start page). Enter
 
-* **E-mail:** your full email address. On most services, the part before the
+* **Email:** your full email address. On most services, the part before the
   `@` is enough for addresses on the main domain.
 * **Password:** your password.
 
@@ -30,7 +30,7 @@ After signing in you see the overview of your account:
 | **Webmail**          | Opens the webmail of your provider (only shown if available).                                        |
 | **Invite codes**     | Shows your [invite codes](invite-codes.md) (only shown if invitations are enabled).                  |
 | **Alias addresses**  | Manage your [aliases](aliases.md).                                                                   |
-| **Account settings** | Password, two-factor authentication, recovery token, [app passwords](app-passwords.md), OpenPGP keys and [account deletion](delete.md). |
+| **Account**          | Password, two-factor authentication, recovery token, [app passwords](app-passwords.md), OpenPGP keys and [account deletion](delete.md). |
 
 ### Security alert
 

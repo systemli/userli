@@ -28,6 +28,9 @@ import { Controller } from "@hotwired/stimulus";
  *   - First focusable element (or autofocus target) receives focus on open.
  *   - Escape key closes the modal.
  *   - Body scroll is locked while open.
+ *   - Overlay and dialog get data-state="open|closed"; style transitions with
+ *     data-[state=open]:/data-[state=closed]: variants. The overlay uses the
+ *     hidden attribute while closed (set after a 200 ms transition).
  *   - Templates should set aria-modal="true", role="dialog", and
  *     aria-labelledby on the overlay element.
  *
@@ -40,7 +43,8 @@ import { Controller } from "@hotwired/stimulus";
  *
  *     <div data-modal-target="overlay"
  *          data-action="click->modal#backdropClose"
- *          class="hidden fixed inset-0 z-50 ..."
+ *          hidden data-state="closed"
+ *          class="fixed inset-0 z-50 ..."
  *          aria-modal="true"
  *          role="dialog"
  *          aria-labelledby="modal-title">
@@ -121,6 +125,7 @@ export default class extends Controller {
   private previouslyFocusedElement: HTMLElement | null = null;
   private pendingForm: HTMLFormElement | null = null;
   private confirming: boolean = false;
+  private closeTimer: ReturnType<typeof setTimeout> | null = null;
 
   connect(): void {
     this.boundOnKeydown = this.onKeydown.bind(this);
@@ -180,16 +185,15 @@ export default class extends Controller {
       this.formTarget.setAttribute("action", action);
     }
 
-    this.overlayTarget.classList.remove("hidden");
+    if (this.closeTimer !== null) {
+      clearTimeout(this.closeTimer);
+      this.closeTimer = null;
+    }
+
+    this.overlayTarget.hidden = false;
     // Force a reflow so the transition plays after removing hidden.
     void this.overlayTarget.offsetHeight;
-    this.overlayTarget.classList.remove("opacity-0");
-    this.overlayTarget.classList.add("opacity-100");
-
-    if (this.hasDialogTarget) {
-      this.dialogTarget.classList.remove("opacity-0", "scale-95");
-      this.dialogTarget.classList.add("opacity-100", "scale-100");
-    }
+    this.setState("open");
 
     this.isOpen = true;
     document.body.classList.add("overflow-hidden");
@@ -204,17 +208,13 @@ export default class extends Controller {
   close(): void {
     if (!this.hasOverlayTarget) return;
 
-    this.overlayTarget.classList.remove("opacity-100");
-    this.overlayTarget.classList.add("opacity-0");
-
-    if (this.hasDialogTarget) {
-      this.dialogTarget.classList.remove("opacity-100", "scale-100");
-      this.dialogTarget.classList.add("opacity-0", "scale-95");
-    }
+    this.setState("closed");
 
     // Wait for the transition to finish before hiding.
-    setTimeout(() => {
-      this.overlayTarget.classList.add("hidden");
+    if (this.closeTimer !== null) clearTimeout(this.closeTimer);
+    this.closeTimer = setTimeout(() => {
+      this.closeTimer = null;
+      this.overlayTarget.hidden = true;
     }, 200);
 
     this.isOpen = false;
@@ -250,6 +250,13 @@ export default class extends Controller {
       this.confirming = true;
       form.requestSubmit();
       this.confirming = false;
+    }
+  }
+
+  private setState(state: "open" | "closed"): void {
+    this.overlayTarget.dataset.state = state;
+    if (this.hasDialogTarget) {
+      this.dialogTarget.dataset.state = state;
     }
   }
 

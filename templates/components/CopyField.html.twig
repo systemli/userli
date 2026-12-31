@@ -1,0 +1,20 @@
+{% props value = '', condensed = false %}
+{#
+    Read-only secret or token with a copy button, e.g. a new app password or recovery token.
+    Props: value (copied text), condensed (semi-condensed font for long tokens).
+    Block "actions" adds more RowActions next to the copy button.
+#}
+<div class="{{ ('rounded border border-subtle-border bg-input-background ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    <div class="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between">
+        <code class="min-w-0 flex-1 font-mono text-sm break-all text-foreground select-all{{ condensed ? ' font-stretch-semi-condensed' }}">{{ value }}</code>
+        <div class="flex shrink-0 gap-2 self-end sm:self-auto">
+            <twig:RowAction icon="heroicons:clipboard"
+                           :label="'copy-to-clipboard'|trans"
+                           type="button"
+                           data-controller="clipboard"
+                           data-clipboard-content-value="{{ value }}"
+                           data-action="clipboard#copy" />
+            {%- block actions %}{% endblock -%}
+        </div>
+    </div>
+</div>

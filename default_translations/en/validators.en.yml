@@ -20,9 +20,9 @@ form:
 
 registration:
   voucher-invalid: "The invite code is invalid."
-  email-domain-not-exists: "The e-mail is invalid."
+  email-domain-not-exists: "The email is invalid."
   voucher-already-redeemed: "The invite code has already been used."
-  email-already-taken: "The e-mail address is already taken."
+  email-already-taken: "The email address is already taken."
   email-too-short: "The username must contain at least %min% characters."
   email-too-long: "The username must contain at most %max% characters."
   email-unexpected-characters: "The username contains unexpected characters. Only valid: Letters and numbers, as well as -, _ and ."

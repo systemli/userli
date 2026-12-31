@@ -93,7 +93,7 @@ Feature: Recovery
     And I press "recovery_process[submit]"
 
     Then I should be on "/recovery/reset_password"
-    And I should see text matching "You're now allowed to reset your password"
+    And I should see text matching "Choose a new password for your account."
     And the "li[aria-current='step']" element should contain "New password"
     And the response status code should be 200
 
@@ -107,7 +107,7 @@ Feature: Recovery
     And I reload the page
 
     Then I should be on "/recovery/reset_password"
-    And I should see text matching "You're now allowed to reset your password"
+    And I should see text matching "Choose a new password for your account."
     And the response status code should be 200
 
     When I fill in the following:
@@ -121,14 +121,14 @@ Feature: Recovery
     When I am on "/recovery/reset_password"
 
     Then I should be on "/recovery"
-    And I should see text matching "Please enter your e-mail address and recovery token again"
+    And I should see text matching "Please enter your email address and recovery token again"
 
   @recovery
   Scenario: Open password reset page without authentication
     When I am on "/recovery/reset_password"
 
     Then I should be on "/recovery"
-    And I should see text matching "Please enter your e-mail address and recovery token again"
+    And I should see text matching "Please enter your email address and recovery token again"
     And the response status code should be 200
 
   @recovery
@@ -197,7 +197,7 @@ Feature: Recovery
 
     Then I should be on "/recovery"
     And the response status code should be 401
-    And I should see text matching "The e-mail address or recovery token is not correct."
+    And I should see text matching "The email address or recovery token is not correct."
 
   @recovery
   Scenario: Reset password with invalid password in recovery process

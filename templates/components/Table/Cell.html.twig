@@ -1,0 +1,5 @@
+{% props align = 'left' %}
+{% set aligns = {left: 'text-left', center: 'text-center', right: 'text-right'} %}
+<td class="{{ ('px-4 py-3 align-middle text-foreground ' ~ aligns[align] ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+</td>

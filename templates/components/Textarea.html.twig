@@ -1,0 +1,7 @@
+{% props invalid = false, value = '', size = 'default' %}
+{# lg is the form field look used by the form theme #}
+{% set sizes = {
+    default: 'min-h-16 px-3 py-2 text-base md:text-sm',
+    lg: 'px-4 py-3 text-base duration-200',
+} %}
+<textarea class="{{ ('flex w-full rounded-lg border border-input bg-input-background text-foreground transition-colors outline-none placeholder:text-placeholder focus:border-ring focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 ' ~ sizes[size] ~ ' ' ~ attributes.render('class'))|tailwind_merge }}"{% if invalid %} aria-invalid="true"{% endif %} {{ attributes.without('class') }}>{{ value }}</textarea>

@@ -4,21 +4,359 @@
 /* Dark Mode Configuration - Uses system preference by default */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Browser Autofill Styles - Override default browser autofill background */
+/* ==========================================================================
+   Design tokens
+   Semantic colors for the design system. They map onto the palette the
+   templates use today (gray + blue), so adopting them does not change the
+   look. Components use semantic utilities (bg-background, bg-card,
+   text-muted-foreground, border-border, bg-primary, ...); dark mode only
+   redefines the variables, so those utilities need no `dark:` variants.
+
+   Theming: operators can override these variables (plus --radius,
+   --font-sans and --font-mono) in a stylesheet configured with
+   APP_THEME_STYLESHEET, loaded after this file. See docs/operations/customization.md.
+   ========================================================================== */
 :root {
-  color-scheme: light dark;
+  --background: var(--color-gray-50);
+  --foreground: var(--color-gray-900);
+  --card: var(--color-white);
+  --card-foreground: var(--color-gray-900);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-gray-900);
+  --popover-ring: color-mix(in oklab, var(--color-black) 10%, transparent);
+  --primary: var(--color-blue-600);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-gray-100);
+  --secondary-foreground: var(--color-gray-900);
+  --muted: var(--color-gray-100);
+  --muted-foreground: var(--color-gray-500);
+  --accent: var(--color-gray-100);
+  --accent-foreground: var(--color-gray-900);
+  --destructive: var(--color-red-600);
+  --destructive-foreground: var(--color-white);
+  --success: var(--color-green-600);
+  --success-foreground: var(--color-white);
+  --warning: var(--color-amber-500);
+  --warning-foreground: var(--color-gray-900);
+  --info: var(--color-blue-600);
+  --info-foreground: var(--color-white);
+  --border: var(--color-gray-200);
+  --input: var(--color-gray-300);
+  --ring: var(--color-blue-500);
+  --primary-hover: var(--color-blue-700);
+  --label: var(--color-gray-700);
+  --input-background: var(--color-white);
+  --placeholder: var(--color-gray-400);
+  --control: var(--color-white);
+  --control-border: var(--color-gray-300);
+  --addon: var(--color-gray-50);
+  --addon-foreground: var(--color-gray-500);
+  --destructive-subtle: var(--color-red-50);
+  --destructive-subtle-border: var(--color-red-200);
+  --destructive-subtle-foreground: var(--color-red-800);
+  --destructive-icon: var(--color-red-400);
+  --destructive-description: var(--color-red-700);
+  --info-icon: var(--color-blue-500);
+  --success-description: var(--color-green-700);
+  --link-hover: var(--color-blue-500);
+  --overlay: rgb(0 0 0 / 0.5);
+  --description: var(--color-gray-600);
+  --caption: var(--color-gray-500);
+  --brand: var(--color-blue-600);
+  --brand-soft: var(--color-blue-100);
+  --link: var(--brand);
+  --subtle: var(--color-gray-50);
+  --subtle-border: var(--color-gray-200);
+  --selected: var(--color-gray-900);
+  --selected-foreground: var(--color-white);
+  --destructive-soft: var(--color-red-100);
+  --success-soft: var(--color-green-100);
+  --success-subtle-foreground: var(--color-green-800);
+  --success-icon: var(--color-green-500);
+  --warning-soft: var(--color-amber-100);
+  --warning-subtle-foreground: var(--color-amber-800);
+  --info-subtle-foreground: var(--color-blue-800);
+  --navbar: color-mix(in oklab, var(--color-gray-900) 95%, transparent);
+  --navbar-border: color-mix(in oklab, var(--color-gray-700) 50%, transparent);
+  --navbar-foreground: var(--color-white);
+  --navbar-muted-foreground: var(--color-gray-300);
+  --navbar-hover-foreground: var(--color-gray-200);
+  --navbar-accent: color-mix(in oklab, var(--color-white) 10%, transparent);
+  --navbar-active: color-mix(in oklab, var(--color-white) 20%, transparent);
+  --navbar-ring: color-mix(in oklab, var(--color-white) 50%, transparent);
+  --sidebar: color-mix(in oklab, var(--color-gray-50) 80%, transparent);
+  --sidebar-border: color-mix(in oklab, var(--color-gray-200) 60%, transparent);
+  --sidebar-accent: color-mix(in oklab, var(--color-white) 50%, transparent);
+  --brand-subtle: var(--color-blue-50);
+  --brand-subtle-hover: var(--color-blue-100);
+  --info-subtle: var(--color-blue-50);
+  --info-subtle-border: var(--color-blue-200);
+  --success-subtle: var(--color-green-50);
+  --success-subtle-border: var(--color-green-200);
+  --input-hover: var(--color-gray-50);
+  --destructive-solid: var(--color-red-600);
+  --destructive-solid-hover: var(--color-red-700);
+  --destructive-solid-foreground: var(--color-white);
+  --muted-hover-foreground: var(--color-gray-700);
+  --hint: var(--color-gray-600);
+  --icon-muted: var(--color-gray-300);
+  --badge-foreground: var(--color-gray-800);
+  --neutral-soft: var(--color-gray-200);
+  --panel: var(--color-gray-50);
+  --tile: color-mix(in oklab, var(--color-gray-50) 50%, transparent);
+  --tile-hover: var(--color-gray-100);
+  --interactive-hover: var(--color-blue-50);
+  --interactive-hover-border: var(--color-blue-300);
+  --success-solid: var(--color-green-600);
+  --success-solid-hover: var(--color-green-700);
+  --success-solid-foreground: var(--color-white);
+  --warning-icon: var(--color-amber-500);
+  --warning-description: var(--color-amber-700);
+  --warning-subtle: var(--color-amber-50);
+  --warning-subtle-border: var(--color-amber-200);
+  --destructive-toast: color-mix(in oklab, var(--color-red-50) 95%, transparent);
+  --destructive-toast-accent: var(--color-red-400);
+  --success-toast: color-mix(in oklab, var(--color-green-50) 95%, transparent);
+  --success-toast-accent: var(--color-green-400);
+  --info-toast: color-mix(in oklab, var(--color-blue-50) 95%, transparent);
+  --info-toast-accent: var(--color-blue-400);
+  --warning-toast: color-mix(in oklab, var(--color-amber-50) 95%, transparent);
+  --warning-toast-accent: var(--color-amber-400);
+}
+
+.dark {
+  --background: var(--color-gray-900);
+  --foreground: var(--color-gray-100);
+  --card: var(--color-gray-800);
+  --card-foreground: var(--color-gray-100);
+  --popover: var(--color-gray-800);
+  --popover-foreground: var(--color-gray-100);
+  --popover-ring: color-mix(in oklab, var(--color-white) 10%, transparent);
+  --primary: var(--color-blue-500);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-gray-700);
+  --secondary-foreground: var(--color-gray-100);
+  --muted: var(--color-gray-700);
+  --muted-foreground: var(--color-gray-400);
+  --accent: var(--color-gray-700);
+  --accent-foreground: var(--color-gray-100);
+  --destructive: var(--color-red-400);
+  --destructive-foreground: var(--color-gray-900);
+  --success: var(--color-green-400);
+  --success-foreground: var(--color-gray-900);
+  --warning: var(--color-amber-400);
+  --warning-foreground: var(--color-gray-900);
+  --info: var(--color-blue-400);
+  --info-foreground: var(--color-gray-900);
+  --border: var(--color-gray-700);
+  --input: var(--color-gray-600);
+  --ring: var(--color-blue-400);
+  --primary-hover: var(--color-blue-600);
+  --label: var(--color-gray-300);
+  --input-background: var(--color-gray-700);
+  --placeholder: var(--color-gray-500);
+  --control: var(--color-gray-600);
+  --control-border: var(--color-gray-500);
+  --addon: var(--color-gray-600);
+  --addon-foreground: var(--color-gray-300);
+  --destructive-subtle: color-mix(in oklab, var(--color-red-900) 30%, transparent);
+  --destructive-subtle-border: var(--color-red-800);
+  --destructive-subtle-foreground: var(--color-red-200);
+  --destructive-icon: var(--color-red-500);
+  --destructive-description: var(--color-red-200);
+  --info-icon: var(--color-blue-400);
+  --success-description: var(--color-green-300);
+  --link-hover: var(--color-blue-300);
+  --description: var(--color-gray-300);
+  --caption: var(--color-gray-300);
+  --brand: var(--color-blue-400);
+  --brand-soft: color-mix(in oklab, var(--color-blue-900) 50%, transparent);
+  --subtle: var(--color-gray-700);
+  --subtle-border: var(--color-gray-600);
+  --selected: var(--color-gray-700);
+  --destructive-soft: color-mix(in oklab, var(--color-red-900) 50%, transparent);
+  --success-soft: color-mix(in oklab, var(--color-green-900) 50%, transparent);
+  --success-subtle-foreground: var(--color-green-200);
+  --success-icon: var(--color-green-400);
+  --warning-soft: color-mix(in oklab, var(--color-amber-900) 50%, transparent);
+  --warning-subtle-foreground: var(--color-amber-200);
+  --info-subtle-foreground: var(--color-blue-200);
+  --sidebar: color-mix(in oklab, var(--color-gray-800) 80%, transparent);
+  --sidebar-border: color-mix(in oklab, var(--color-gray-700) 60%, transparent);
+  --sidebar-accent: color-mix(in oklab, var(--color-gray-700) 50%, transparent);
+  --brand-subtle: color-mix(in oklab, var(--color-blue-900) 50%, transparent);
+  --brand-subtle-hover: var(--color-blue-900);
+  --info-subtle: color-mix(in oklab, var(--color-blue-900) 30%, transparent);
+  --info-subtle-border: var(--color-blue-800);
+  --success-subtle: color-mix(in oklab, var(--color-green-900) 30%, transparent);
+  --success-subtle-border: var(--color-green-800);
+  --input-hover: var(--color-gray-600);
+  --destructive-solid: var(--color-red-500);
+  --destructive-solid-hover: var(--color-red-600);
+  --muted-hover-foreground: var(--color-gray-200);
+  --hint: var(--color-gray-400);
+  --icon-muted: var(--color-gray-600);
+  --badge-foreground: var(--color-gray-200);
+  --neutral-soft: var(--color-gray-600);
+  --panel: color-mix(in oklab, var(--color-gray-700) 50%, transparent);
+  --tile: color-mix(in oklab, var(--color-gray-800) 50%, transparent);
+  --tile-hover: color-mix(in oklab, var(--color-gray-700) 50%, transparent);
+  --interactive-hover: color-mix(in oklab, var(--color-blue-900) 20%, transparent);
+  --interactive-hover-border: var(--color-blue-500);
+  --success-solid: var(--color-green-500);
+  --success-solid-hover: var(--color-green-600);
+  --warning-icon: var(--color-amber-400);
+  --warning-description: var(--color-amber-300);
+  --warning-subtle: color-mix(in oklab, var(--color-amber-900) 30%, transparent);
+  --warning-subtle-border: var(--color-amber-800);
+  --destructive-toast: color-mix(in oklab, var(--color-red-900) 90%, transparent);
+  --destructive-toast-accent: var(--color-red-500);
+  --success-toast: color-mix(in oklab, var(--color-green-900) 90%, transparent);
+  --success-toast-accent: var(--color-green-500);
+  --info-toast: color-mix(in oklab, var(--color-blue-900) 90%, transparent);
+  --info-toast-accent: var(--color-blue-500);
+  --warning-toast: color-mix(in oklab, var(--color-amber-900) 90%, transparent);
+  --warning-toast-accent: var(--color-amber-500);
+}
+
+/* Exposes the tokens above as Tailwind utilities (bg-primary, text-muted-foreground, ...) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover-ring: var(--popover-ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary-hover: var(--primary-hover);
+  --color-label: var(--label);
+  --color-input-background: var(--input-background);
+  --color-placeholder: var(--placeholder);
+  --color-control: var(--control);
+  --color-control-border: var(--control-border);
+  --color-addon: var(--addon);
+  --color-addon-foreground: var(--addon-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-subtle-border: var(--destructive-subtle-border);
+  --color-destructive-subtle-foreground: var(--destructive-subtle-foreground);
+  --color-destructive-icon: var(--destructive-icon);
+  --color-destructive-description: var(--destructive-description);
+  --color-info-icon: var(--info-icon);
+  --color-success-description: var(--success-description);
+  --color-link-hover: var(--link-hover);
+  --color-overlay: var(--overlay);
+  --color-description: var(--description);
+  --color-caption: var(--caption);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-link: var(--link);
+  --color-subtle: var(--subtle);
+  --color-subtle-border: var(--subtle-border);
+  --color-selected: var(--selected);
+  --color-selected-foreground: var(--selected-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success-soft: var(--success-soft);
+  --color-success-subtle-foreground: var(--success-subtle-foreground);
+  --color-success-icon: var(--success-icon);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-subtle-foreground: var(--warning-subtle-foreground);
+  --color-info-subtle-foreground: var(--info-subtle-foreground);
+  --color-navbar: var(--navbar);
+  --color-navbar-border: var(--navbar-border);
+  --color-navbar-foreground: var(--navbar-foreground);
+  --color-navbar-muted-foreground: var(--navbar-muted-foreground);
+  --color-navbar-hover-foreground: var(--navbar-hover-foreground);
+  --color-navbar-accent: var(--navbar-accent);
+  --color-navbar-active: var(--navbar-active);
+  --color-navbar-ring: var(--navbar-ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-subtle-hover: var(--brand-subtle-hover);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-subtle-border: var(--info-subtle-border);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-subtle-border: var(--success-subtle-border);
+  --color-input-hover: var(--input-hover);
+  --color-destructive-solid: var(--destructive-solid);
+  --color-destructive-solid-hover: var(--destructive-solid-hover);
+  --color-destructive-solid-foreground: var(--destructive-solid-foreground);
+  --color-muted-hover-foreground: var(--muted-hover-foreground);
+  --color-hint: var(--hint);
+  --color-icon-muted: var(--icon-muted);
+  --color-badge-foreground: var(--badge-foreground);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-panel: var(--panel);
+  --color-tile: var(--tile);
+  --color-tile-hover: var(--tile-hover);
+  --color-interactive-hover: var(--interactive-hover);
+  --color-interactive-hover-border: var(--interactive-hover-border);
+  --color-success-solid: var(--success-solid);
+  --color-success-solid-hover: var(--success-solid-hover);
+  --color-success-solid-foreground: var(--success-solid-foreground);
+  --color-warning-icon: var(--warning-icon);
+  --color-warning-description: var(--warning-description);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-subtle-border: var(--warning-subtle-border);
+  --color-destructive-toast: var(--destructive-toast);
+  --color-destructive-toast-accent: var(--destructive-toast-accent);
+  --color-success-toast: var(--success-toast);
+  --color-success-toast-accent: var(--success-toast-accent);
+  --color-info-toast: var(--info-toast);
+  --color-info-toast-accent: var(--info-toast-accent);
+  --color-warning-toast: var(--warning-toast);
+  --color-warning-toast-accent: var(--warning-toast-accent);
+}
+
+/* Radius scale derived from --radius (default 0.25rem = Tailwind's defaults) */
+@theme {
+  --radius: 0.25rem;
+  --radius-xs: calc(var(--radius) * 0.5);
+  --radius-sm: var(--radius);
+  --radius-md: calc(var(--radius) * 1.5);
+  --radius-lg: calc(var(--radius) * 2);
+  --radius-xl: calc(var(--radius) * 3);
+  --radius-2xl: calc(var(--radius) * 4);
+  --radius-3xl: calc(var(--radius) * 6);
+}
+
+/* Native colors (text selection, scrollbars, form controls) follow the chosen
+   theme, not the system setting: the theme script sets .dark when needed */
+:root {
+  color-scheme: light;
 }
 
 .dark {
   color-scheme: dark;
 }
 
+/* Browser Autofill Styles - Override default browser autofill background */
 .dark input,
 .dark textarea,
 .dark select {
   color-scheme: dark;
-  background-color: #374151 !important;
-  color: #f3f4f6 !important;
+  background-color: var(--input-background) !important;
+  color: var(--foreground) !important;
 }
 
 /* Force dark background on autofilled inputs in Firefox */
@@ -27,8 +365,8 @@
 .dark input:-moz-autofill:hover,
 .dark textarea:-moz-autofill,
 .dark select:-moz-autofill {
-  background-color: #374151 !important;
-  color: #f3f4f6 !important;
+  background-color: var(--input-background) !important;
+  color: var(--foreground) !important;
   filter: none !important;
 }
 
@@ -52,21 +390,31 @@
   @apply text-center;
 }
 
-/* Custom Checkbox with Tailwind utilities to fix firefox default style */
-input[type="checkbox"].custom-checkbox {
-  @apply h-4 w-4 appearance-none rounded border border-gray-300 bg-white cursor-pointer;
-  @apply focus:ring-2 focus:ring-blue-500 focus:ring-offset-0;
-  @apply dark:border-gray-500 dark:bg-gray-600;
+/* Password strength meter (password_strength_controller.ts sets data-score
+   on the controller element and data-active on the leading segments) */
+[data-password-strength-target="segment"] {
+  background-color: var(--color-gray-200);
 }
 
-input[type="checkbox"].custom-checkbox:checked {
-  @apply border-blue-600 bg-blue-600;
-  @apply dark:border-blue-500 dark:bg-blue-500;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0z'/%3E%3C/svg%3E");
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
+.dark [data-password-strength-target="segment"] {
+  background-color: var(--color-gray-600);
 }
+
+[data-password-strength-target="segment"][data-active="true"] {
+  background-color: var(--strength);
+}
+
+[data-score="0"] { --strength: var(--color-red-500); }
+[data-score="1"] { --strength: var(--color-orange-500); }
+[data-score="2"] { --strength: var(--color-yellow-500); }
+[data-score="3"] { --strength: var(--color-green-400); }
+[data-score="4"] { --strength: var(--color-green-600); }
+
+.dark [data-score="0"] { --strength: var(--color-red-400); }
+.dark [data-score="1"] { --strength: var(--color-orange-400); }
+.dark [data-score="2"] { --strength: var(--color-yellow-400); }
+.dark [data-score="3"] { --strength: var(--color-green-500); }
+.dark [data-score="4"] { --strength: var(--color-green-400); }
 
 /* Reduced Motion Support - Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {

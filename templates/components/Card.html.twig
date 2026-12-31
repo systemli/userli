@@ -1,0 +1,6 @@
+{# Card surface for page sections. Padding: 'default' (p-6 sm:p-8) or 'none' (for full-bleed tables). #}
+{% props padding = 'default' %}
+{% set paddings = {default: 'p-6 sm:p-8', none: ''} %}
+<div class="{{ ('rounded-xl border border-border bg-card text-card-foreground shadow-sm ' ~ (paddings[padding] ?? paddings.default) ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+</div>

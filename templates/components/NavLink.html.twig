@@ -1,0 +1,30 @@
+{% props href = null, active = false, icon = null, variant = 'navbar', tone = 'default' %}
+{#
+    Primary navigation link, or a button (type="button") without href.
+    Props: href, active (adds aria-current="page"), icon (ux_icon name),
+    variant: navbar (pill on the dark top bar) | menu (row in the mobile menu card),
+    tone: default | destructive (menu only, e.g. sign out).
+    A custom icon (e.g. one that swaps with the theme) goes into the "icon" block.
+#}
+{% set variants = {
+    navbar: {
+        base: 'navbar-item flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium transition-all duration-300 hover:scale-105',
+        active: 'bg-navbar-active text-navbar-foreground shadow-lg',
+        idle: 'text-navbar-muted-foreground hover:bg-navbar-accent hover:text-navbar-foreground',
+        icon: 'size-4 shrink-0',
+    },
+    menu: {
+        base: 'flex items-center gap-3 rounded-2xl px-3 py-2 text-sm font-medium transition-all duration-300 sm:px-4 sm:py-3 sm:text-base',
+        active: 'bg-selected text-selected-foreground shadow-lg',
+        idle: 'text-label hover:bg-accent hover:text-foreground',
+        icon: 'size-4 shrink-0 sm:size-5',
+        destructive: 'text-destructive hover:bg-destructive-subtle hover:text-destructive-description',
+    },
+} %}
+{% set v = variants[variant] %}
+{% set idle = tone == 'destructive' and v.destructive is defined ? v.destructive : v.idle %}
+{% set tag = href ? 'a' : 'button' %}
+<{{ tag }} {% if href %}href="{{ href }}"{% else %}type="button"{% endif %}{% if active %} aria-current="page"{% endif %} class="{{ (v.base ~ ' ' ~ (active ? v.active : idle) ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class', 'href') }}>
+    {%- block icon %}{% if icon %}{{ ux_icon(icon, {class: v.icon, 'aria-hidden': 'true'}) }}{% endif %}{% endblock -%}
+    <span>{%- block content %}{% endblock -%}</span>
+</{{ tag }}>

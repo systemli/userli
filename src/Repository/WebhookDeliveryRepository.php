@@ -9,6 +9,7 @@ use App\Entity\WebhookEndpoint;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<WebhookDelivery>
@@ -56,7 +57,7 @@ final class WebhookDeliveryRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('d')
             ->where('d.endpoint = :endpoint')
             ->setParameter('endpoint', $endpoint)
-            ->orderBy('d.id', 'DESC')
+            ->orderBy('d.id', SortDirection::Descending)
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 

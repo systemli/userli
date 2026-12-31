@@ -43,6 +43,8 @@ final class MaintenanceController extends AbstractController
     public function run(string $task, Request $request): RedirectResponse
     {
         if (!$this->isCsrfTokenValid('maintenance_'.$task, $request->request->get('_token'))) {
+            $this->addFlash('error', 'flashes.csrf-token-invalid');
+
             return $this->redirectToRoute('admin_maintenance_show');
         }
 

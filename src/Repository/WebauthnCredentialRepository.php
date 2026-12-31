@@ -14,6 +14,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 final class WebauthnCredentialRepository extends ServiceEntityRepository
 {
+    use UserOwnedFilterTrait;
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, WebauthnCredential::class);

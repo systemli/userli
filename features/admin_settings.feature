@@ -17,7 +17,7 @@ Feature: Settings
     Given I am authenticated as "louis@example.org"
     When I am on "/admin/settings"
     Then I should see "Settings"
-    And I should see "Application Settings"
+    And I should see "Application settings"
     And the response status code should be 200
 
   @settings @access @domain-admin
@@ -36,13 +36,13 @@ Feature: Settings
   Scenario: Settings form displays all configured fields
     Given I am authenticated as "louis@example.org"
     When I am on "/admin/settings"
-    Then I should see "Application Name"
+    Then I should see "Application name"
     And I should see "Application URL"
-    And I should see "Project Name"
+    And I should see "Project name"
     And I should see "Project URL"
-    And I should see "Sender Email Address"
-    And I should see "Notification Email Address"
-    And I should see "Save Settings"
+    And I should see "Sender email address"
+    And I should see "Notification email address"
+    And I should see "Save settings"
     And the "settings[app_name]" field should contain "Userli"
 
   @settings @form @update
@@ -51,7 +51,7 @@ Feature: Settings
     When I am on "/admin/settings"
     And I fill in "settings[app_name]" with "My Custom App"
     And I fill in "settings[email_sender_address]" with "sender@example.org"
-    And I press "Save Settings"
+    And I press "Save settings"
     Then I should see "Settings have been updated successfully"
     And the "settings[app_name]" field should contain "My Custom App"
     And the "settings[email_sender_address]" field should contain "sender@example.org"
@@ -62,7 +62,7 @@ Feature: Settings
     When I am on "/admin/settings"
     And I fill in "settings[webauthn_rp_id]" with "http://localhost:8080"
     And I fill in "settings[webauthn_origins]" with "localhost"
-    And I press "Save Settings"
+    And I press "Save settings"
     Then I should see "Enter a domain without scheme, port or path, e.g. example.org."
     And I should see "Enter one origin per line with scheme and without path, e.g. https://login.example.org."
     And I should not see "Settings have been updated successfully"
@@ -73,7 +73,7 @@ Feature: Settings
     When I am on "/admin/settings"
     And I fill in "settings[webauthn_rp_id]" with "example.org"
     And I fill in "settings[webauthn_origins]" with "https://login.example.org"
-    And I press "Save Settings"
+    And I press "Save settings"
     Then I should see "Settings have been updated successfully"
     And the setting "webauthn_rp_id" should be "example.org"
     And the setting "webauthn_origins" should be "https://login.example.org"

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Service;
 
+use App\Entity\Domain;
 use App\Entity\User;
 use App\Entity\WebauthnChallenge;
 use App\Entity\WebauthnCredential;
@@ -70,6 +71,11 @@ class WebauthnServiceTest extends TestCase
             return null;
         });
 
+        $repository->method('countByFilters')->willReturnCallback(fn (): int => count($this->credentials));
+        $repository->method('findPaginatedByFilters')->willReturnCallback(
+            fn (string $search, ?Domain $domain, int $limit, int $offset): array => array_slice($this->credentials, $offset, $limit)
+        );
+
         // Like the DELETE of the repository: only a pending, unexpired challenge of the user is used up
         $challengeRepository = $this->createStub(WebauthnChallengeRepository::class);
         $challengeRepository->method('consume')->willReturnCallback(function (User $user, string $challenge): bool {
@@ -101,6 +107,21 @@ class WebauthnServiceTest extends TestCase
 
         $this->service = new WebauthnService($settings, $repository, $challengeRepository, $manager, $requestStack, new NullLogger());
         $this->user = new User('user@example.org');
+    }
+
+    public function testFindPaginated(): void
+    {
+        foreach (range(1, 21) as $i) {
+            $this->credentials[] = new WebauthnCredential($this->user, 'Key '.$i, 'credential-'.$i, 'public-key', 'user-handle', 0, ['usb'], '00000000-0000-0000-0000-000000000000', 'none', false, false, false);
+        }
+
+        $result = $this->service->findPaginated(2);
+
+        self::assertSame(2, $result->page);
+        self::assertSame(2, $result->totalPages);
+        self::assertSame(21, $result->total);
+        self::assertCount(1, $result->items);
+        self::assertSame('Key 21', $result->items[0]->getName());
     }
 
     public function testRegisterAndAuthenticate(): void

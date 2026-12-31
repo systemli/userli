@@ -16,7 +16,7 @@ Feature: Settings
     And I am on "/admin/webhooks/"
 
     Then the response status code should be 200
-    And I should see text matching "Create Webhook"
+    And I should see text matching "Create webhook"
 
   @webhooks
   Scenario: Users can not list webhooks
@@ -54,7 +54,7 @@ Feature: Settings
 
     When I follow "Edit"
 
-    Then I should see "Edit Webhook"
+    Then I should see "Edit webhook"
 
     When I fill in "webhook_endpoint_url" with "https://example.org/newhook"
     And I fill in "webhook_endpoint_secret" with "newsecret"

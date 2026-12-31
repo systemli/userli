@@ -24,11 +24,6 @@ import type { ZxcvbnResult } from "@zxcvbn-ts/core";
  *   </div>
  */
 
-interface ScoreColor {
-  active: string[];
-  count: number;
-}
-
 type ZxcvbnFunction = (password: string, userInputs?: (string | number)[]) => ZxcvbnResult;
 
 export default class extends Controller<HTMLElement> {
@@ -47,32 +42,6 @@ export default class extends Controller<HTMLElement> {
     minLength: { type: Number, default: 0 },
     minLengthLabel: { type: String, default: "" },
   };
-
-  // Score-to-color mapping for the strength segments
-  static SCORE_COLORS: ScoreColor[] = [
-    { active: ["bg-red-500", "dark:bg-red-400"], count: 1 },
-    { active: ["bg-orange-500", "dark:bg-orange-400"], count: 2 },
-    { active: ["bg-yellow-500", "dark:bg-yellow-400"], count: 3 },
-    { active: ["bg-green-400", "dark:bg-green-500"], count: 4 },
-    { active: ["bg-green-600", "dark:bg-green-400"], count: 4 },
-  ];
-
-  static INACTIVE_CLASSES: string[] = ["bg-gray-200", "dark:bg-gray-600"];
-
-  static ALL_COLOR_CLASSES: string[] = [
-    "bg-red-500",
-    "dark:bg-red-400",
-    "bg-orange-500",
-    "dark:bg-orange-400",
-    "bg-yellow-500",
-    "dark:bg-yellow-400",
-    "bg-green-400",
-    "dark:bg-green-500",
-    "bg-green-600",
-    "dark:bg-green-400",
-    "bg-gray-200",
-    "dark:bg-gray-600",
-  ];
 
   private _zxcvbn: ZxcvbnFunction | null = null;
   private _debounceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -175,41 +144,31 @@ export default class extends Controller<HTMLElement> {
     }
   }
 
+  /**
+   * Publishes the score on the controller root (`data-score`) and marks the
+   * leading segments active (`data-active`). Colors live in app.css.
+   */
   private _updateMeter(score: number): void {
-    const ctor = this.constructor as typeof Controller & {
-      SCORE_COLORS: ScoreColor[];
-      ALL_COLOR_CLASSES: string[];
-      INACTIVE_CLASSES: string[];
-    };
-    const config = ctor.SCORE_COLORS[score] || ctor.SCORE_COLORS[0];
+    // Score 0 lights one segment, 3 and 4 both light all four.
+    const active = Math.min(score + 1, 4);
 
+    this.element.dataset.score = String(score);
     this.segmentTargets.forEach((segment, index) => {
-      ctor.ALL_COLOR_CLASSES.forEach((cls) => segment.classList.remove(cls));
-
-      if (index < config.count) {
-        config.active.forEach((cls) => segment.classList.add(cls));
-      } else {
-        ctor.INACTIVE_CLASSES.forEach((cls) => segment.classList.add(cls));
-      }
+      segment.dataset.active = index < active ? "true" : "false";
     });
   }
 
   private _resetMeter(): void {
-    const ctor = this.constructor as typeof Controller & {
-      ALL_COLOR_CLASSES: string[];
-      INACTIVE_CLASSES: string[];
-    };
-
+    this.element.dataset.score = "0";
     this.segmentTargets.forEach((segment) => {
-      ctor.ALL_COLOR_CLASSES.forEach((cls) => segment.classList.remove(cls));
-      ctor.INACTIVE_CLASSES.forEach((cls) => segment.classList.add(cls));
+      segment.dataset.active = "false";
     });
 
     if (this.hasFeedbackTarget) {
       this.feedbackTarget.textContent = "";
       this.feedbackTarget.classList.add("hidden");
-      this.feedbackTarget.classList.remove("text-green-600", "dark:text-green-400");
-      this.feedbackTarget.classList.add("text-gray-500", "dark:text-gray-400");
+      this.feedbackTarget.classList.remove("text-success");
+      this.feedbackTarget.classList.add("text-muted-foreground");
     }
   }
 
@@ -218,11 +177,11 @@ export default class extends Controller<HTMLElement> {
     el.textContent = text;
 
     if (isStrong) {
-      el.classList.remove("text-gray-500", "dark:text-gray-400");
-      el.classList.add("text-green-600", "dark:text-green-400");
+      el.classList.remove("text-muted-foreground");
+      el.classList.add("text-success");
     } else {
-      el.classList.remove("text-green-600", "dark:text-green-400");
-      el.classList.add("text-gray-500", "dark:text-gray-400");
+      el.classList.remove("text-success");
+      el.classList.add("text-muted-foreground");
     }
 
     if (text) {

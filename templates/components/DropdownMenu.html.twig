@@ -1,0 +1,24 @@
+{% props trigger_class = '', trigger_title = null, menu_class = '' %}
+{#
+    Popover menu driven by the dropdown Stimulus controller.
+    Block "trigger" fills the toggle button (styled with trigger_class), the content block fills the panel.
+    menu_class sets the panel width (e.g. w-48); the panel opens below the trigger, aligned right.
+#}
+<div data-controller="dropdown" class="{{ ('relative ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    <button type="button"
+            data-dropdown-target="button"
+            data-action="dropdown#toggle"
+            aria-expanded="false"
+            aria-haspopup="true"
+            {%- if trigger_title %} title="{{ trigger_title }}"{% endif %}
+            class="{{ trigger_class }}">
+        {%- block trigger %}{% endblock -%}
+    </button>
+    <div data-dropdown-target="menu"
+         data-state="closed"
+         role="menu"
+         aria-orientation="vertical"
+         class="{{ ('absolute right-0 z-50 mt-3 origin-top-right divide-y divide-muted rounded-3xl bg-card shadow-2xl ring-1 ring-popover-ring transition-all duration-300 focus:outline-none data-[state=closed]:pointer-events-none data-[state=closed]:scale-95 data-[state=closed]:opacity-0 data-[state=open]:scale-100 data-[state=open]:opacity-100 ' ~ menu_class)|tailwind_merge }}">
+        {%- block content %}{% endblock -%}
+    </div>
+</div>

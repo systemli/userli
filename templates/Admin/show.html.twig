@@ -7,14 +7,8 @@
 
 {% block admin_content %}
     {# Main content area #}
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
-        <div class="p-6 sm:p-8">
-            {% include 'Admin/_section_header.html.twig' with {
-                icon: 'heroicons:cog-6-tooth',
-                icon_color: 'blue',
-                heading_key: 'admin.form.title',
-                description_key: 'admin.form.description',
-            } %}
+    <twig:Card>
+            <twig:SectionHeader as="h3" class="mb-6" icon="heroicons:cog-6-tooth" title="{{ 'admin.form.title'|trans }}" description="{{ 'admin.form.description'|trans }}" />
             {{ form_start(form, {'attr': {'class': 'space-y-6', 'action': path('admin_settings_update')}}) }}
                 {{ form_errors(form) }}
 
@@ -31,8 +25,21 @@
                     'rfc_addresses': ['postmaster_address', 'abuse_address'],
                 } %}
 
+                {# Anchor navigation; the scrollspy controller highlights the section in view #}
+                <nav class="sticky top-24 z-20 -mx-2 rounded-lg border border-border bg-card/95 px-2 py-2 backdrop-blur" aria-label="{{ 'admin.form.sections'|trans }}" data-controller="scrollspy" data-scrollspy-offset-value="200">
+                    <ul class="flex flex-wrap gap-1">
+                        {% for category in categories|keys %}
+                            <li>
+                                <a href="#settings-{{ category }}" data-scrollspy-target="link" data-action="scrollspy#select" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-accent-foreground">
+                                    {{ ("admin.form.category." ~ category)|trans }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+
                 {% for category, fields in categories %}
-                    <div class="space-y-6 border-b border-gray-200 dark:border-gray-700 pb-8">
+                    <div id="settings-{{ category }}" class="scroll-mt-48 space-y-6 border-b border-border pb-8">
                         <div class="flex items-center mb-6">
                             {% set category_icon = {
                                 'app': 'heroicons:computer-desktop',
@@ -46,10 +53,10 @@
                                 'rfc_addresses': 'heroicons:at-symbol',
                             }[category] %}
 
-                            <div class="w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center mr-3">
-                                {{ ux_icon(category_icon, {class: 'w-4 h-4 text-gray-600 dark:text-gray-300'}) }}
+                            <div class="w-8 h-8 bg-muted rounded-lg flex items-center justify-center mr-3">
+                                {{ ux_icon(category_icon, {class: 'w-4 h-4 text-description'}) }}
                             </div>
-                            <h4 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+                            <h4 class="text-lg font-medium text-foreground">
                                 {{ ("admin.form.category." ~ category)|trans }}
                             </h4>
                         </div>
@@ -61,24 +68,22 @@
                                         <div class="flex items-start md:col-span-2">
                                             <label for="{{ form[fieldName].vars.id }}" class="relative inline-flex items-center cursor-pointer flex-shrink-0 mt-0.5 mr-4">
                                                 {{ form_widget(form[fieldName], {'attr': {'class': 'sr-only peer'}}) }}
-                                                <div class="w-11 h-6 bg-gray-200 dark:bg-gray-600 rounded-full peer peer-checked:bg-blue-600 dark:peer-checked:bg-blue-500 peer-focus:ring-2 peer-focus:ring-blue-500 dark:peer-focus:ring-blue-400 peer-focus:ring-offset-2 dark:peer-focus:ring-offset-gray-800 transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all after:duration-200 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full"></div>
+                                                <twig:Switch:Track />
                                             </label>
                                             <div>
                                                 {{ form_label(form[fieldName], null, {
-                                                    'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer', 'for': form[fieldName].vars.id}
+                                                    'label_attr': {'class': 'cursor-pointer', 'for': form[fieldName].vars.id}
                                                 }) }}
-                                                <p class="mt-1 text-sm text-gray-500 dark:text-gray-300">{{ ("admin.form." ~ fieldName ~ ".help")|trans }}</p>
+                                                <p class="mt-1 text-sm text-caption">{{ ("admin.form." ~ fieldName ~ ".help")|trans }}</p>
                                             </div>
                                             {{ form_errors(form[fieldName]) }}
                                         </div>
                                     {% else %}
                                         <div class="space-y-2">
-                                            {{ form_label(form[fieldName], null, {
-                                                'label_attr': {'class': 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'}
-                                            }) }}
+                                            {{ form_label(form[fieldName]) }}
                                             {{ form_errors(form[fieldName]) }}
                                             {{ form_widget(form[fieldName]) }}
-                                            <p class="mt-2 text-sm text-gray-500 dark:text-gray-300">{{ ("admin.form." ~ fieldName ~ ".help")|trans }}</p>
+                                            <p class="mt-2 text-sm text-caption">{{ ("admin.form." ~ fieldName ~ ".help")|trans }}</p>
                                         </div>
                                     {% endif %}
                                 {% endif %}
@@ -90,11 +95,10 @@
                 {# Submit Button #}
                 <div class="flex justify-end pt-6">
                     {{ form_widget(form.save, {
-                        'attr': {'class': 'inline-flex items-center px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors duration-200'}
+                        'attr': {}
                     }) }}
                 </div>
 
             {{ form_end(form) }}
-        </div>
-    </div>
+    </twig:Card>
 {% endblock %}

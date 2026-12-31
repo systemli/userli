@@ -46,7 +46,7 @@ up. You can use one or several of them:
 ![Security keys](../assets/images/twofactor-security-keys.png){class="screenshot"}
 
 1. Go to **Account settings → Two-Factor Authentication** and click **Add**
-   under *Security Keys*.
+   under *Security keys*.
 2. Enter a **Name** that helps you recognize the key later, for example
    *YubiKey on keychain*, and your password.
 3. Click **Add security key** and follow the instructions of your browser:

@@ -28,7 +28,7 @@ flowchart LR
 ![Recover your account](../assets/images/recovery.png){class="screenshot"}
 
 1. Click **Password forgotten?** on the sign-in page.
-2. Enter your **E-mail** address and your **Recovery token** and click
+2. Enter your **Email** address and your **Recovery token** and click
    **Recover**.
 3. The page shows the date and time when you can continue. Keep your recovery
    token until then.

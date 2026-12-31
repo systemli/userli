@@ -54,7 +54,7 @@ Feature: Admin (App Passwords)
     When I am on "/admin/app-passwords/"
 
     Then the response status code should be 200
-    And I should see "Last Used"
+    And I should see "Last used"
     And I should see "10/19/26"
     And I should see "Never"
 
@@ -79,7 +79,7 @@ Feature: Admin (App Passwords)
     And I am authenticated as "louis@example.org"
     And I set the placeholder "__user_id__" with property "id" for "user@example.org"
     When I am on "/admin/users/__user_id__"
-    And I follow "App Passwords"
+    And I follow "App passwords"
 
     Then the response status code should be 200
     And I should see "iPhone"

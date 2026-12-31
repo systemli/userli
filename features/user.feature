@@ -107,7 +107,7 @@ Feature: User
     And I press "Add"
 
     Then I should be on "/account/alias"
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
     And the response status code should be 200
 
   @fail-to-create-deleted-custom-alias
@@ -119,7 +119,7 @@ Feature: User
     And I press "Add"
 
     Then I should be on "/account/alias"
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
     And the response status code should be 200
 
   @fail-to-create-custom-alias-with-domain
@@ -205,7 +205,7 @@ Feature: User
     When I am authenticated as "user@example.org"
     And I am on "/account/settings"
 
-    When I press "Delete Account"
+    When I press "delete-account-button"
     And I wait for the modal to appear
     And I fill in "password_confirmation[password]" with "asdasd" in the modal
     And I click "Delete account" in the modal
@@ -306,7 +306,7 @@ Feature: User
 
     Then I should be on "/account/twofactor/confirm"
     And I should see text matching "The verification code is not valid."
-    And I set the placeholder "totpCode" from html element "code#totp-secret"
+    And I set the placeholder "totpCode" from html element "#totp-secret code"
     And I generate a TOTP code from "totpCode" and fill to field "twofactor_confirm_code"
     And I press "Verify"
 
@@ -329,11 +329,12 @@ Feature: User
       | password_confirmation_password | asdasd |
     And I press "Set up"
     Then I should be on "/account/twofactor/confirm"
-    And I set the placeholder "totpCode" from html element "code#totp-secret"
+    And I set the placeholder "totpCode" from html element "#totp-secret code"
     And I generate a TOTP code from "totpCode" and fill to field "twofactor_confirm_code"
     And I press "Verify"
     Then I should be on "/account/twofactor"
     And I should see "2 codes left"
+    And I should see "The authenticator app was set up."
 
   @twofactor-auth
   Scenario: Two-factor overview shows security keys
@@ -442,7 +443,7 @@ Feature: User
     When I am authenticated as "user@example.org"
     And I am on "/account"
     Then the response status code should be 200
-    And I should see "Manage your e-mail account"
+    And I should see "Manage your email account"
 
   @account-access
   Scenario: Spammer sees restricted message on account page
@@ -459,7 +460,7 @@ Feature: User
     When I am authenticated as "spam@example.org"
     And I am on "/account"
     Then the response status code should be 200
-    And I should see "To do so, send an e-mail to:"
+    And I should see "To do so, send an email to:"
     And I should see "support@example.org"
 
   @account-settings-access
@@ -484,7 +485,7 @@ Feature: User
     When I am authenticated as "user@example.org"
     And I am on "/account/alias"
     Then the response status code should be 200
-    And I should see "Custom Aliases"
+    And I should see "Custom aliases"
 
   @alias-access
   Scenario: Spammer does not see the alias link in the navigation

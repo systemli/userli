@@ -222,6 +222,7 @@ final class TwofactorController extends AbstractController
             }
 
             $this->manager->flush();
+            $this->addFlash('success', 'flashes.totp-creation-successful');
 
             return $this->redirectToRoute($isFirstFactor ? 'account_twofactor_backup_codes' : 'account_twofactor');
         }
@@ -261,6 +262,7 @@ final class TwofactorController extends AbstractController
             }
 
             $this->manager->flush();
+            $this->addFlash('success', 'flashes.totp-deletion-successful');
 
             return $this->redirectToRoute('account_twofactor');
         }

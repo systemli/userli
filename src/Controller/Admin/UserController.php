@@ -23,6 +23,9 @@ final class UserController extends AbstractController
 {
     use DomainFilterTrait;
 
+    /** Session key for a recovery token created by an admin, shown once on the user page. */
+    private const string SESSION_NEW_TOKEN_KEY = 'admin_new_recovery_token';
+
     public function __construct(
         private readonly UserManager $manager,
         private readonly UserRestoreService $restoreService,
@@ -148,7 +151,7 @@ final class UserController extends AbstractController
             $this->addFlash('success', 'admin.user.edit.success');
 
             if (null !== $recoveryToken) {
-                $this->addFlash('info', sprintf('Recovery Token: %s', $recoveryToken));
+                return $this->redirectToNewRecoveryToken($request, $user, $recoveryToken);
             }
 
             return $this->redirectToRoute('admin_user_index');
@@ -161,13 +164,14 @@ final class UserController extends AbstractController
     }
 
     #[Route('/admin/users/{id}', name: 'admin_user_show', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function show(#[MapEntity] User $user): Response
+    public function show(#[MapEntity] User $user, Request $request): Response
     {
         $this->denyAccessUnlessGranted('view', $user);
 
         return $this->render('Admin/User/show.html.twig', [
             'user' => $user,
             'stats' => $this->manager->getUserStats($user),
+            'recovery_token' => $this->takeNewRecoveryToken($request, $user),
         ]);
     }
 
@@ -207,11 +211,11 @@ final class UserController extends AbstractController
             $recoveryToken = $this->restoreService->restoreUser($user, $form->get('plainPassword')->getData());
             $this->addFlash('success', 'admin.user.restore.success');
 
-            return $this->render('Admin/User/show.html.twig', [
-                'user' => $user,
-                'stats' => $this->manager->getUserStats($user),
-                'recovery_token' => $recoveryToken,
-            ]);
+            if (null !== $recoveryToken) {
+                return $this->redirectToNewRecoveryToken($request, $user, $recoveryToken);
+            }
+
+            return $this->redirectToRoute('admin_user_show', ['id' => $user->getId()]);
         }
 
         return $this->render('Admin/User/restore.html.twig', [
@@ -237,5 +241,33 @@ final class UserController extends AbstractController
         $this->addFlash('success', 'admin.user.delete.success');
 
         return $this->redirectToRoute('admin_user_index');
+    }
+
+    /**
+     * Keeps a new recovery token in the session (out of URLs and flash messages)
+     * and redirects to the user page, which shows it once.
+     */
+    private function redirectToNewRecoveryToken(Request $request, User $user, string $recoveryToken): RedirectResponse
+    {
+        $request->getSession()->set(self::SESSION_NEW_TOKEN_KEY, [
+            'user' => $user->getId(),
+            'token' => $recoveryToken,
+        ]);
+
+        return $this->redirectToRoute('admin_user_show', ['id' => $user->getId()]);
+    }
+
+    private function takeNewRecoveryToken(Request $request, User $user): ?string
+    {
+        $session = $request->getSession();
+        $data = $session->get(self::SESSION_NEW_TOKEN_KEY);
+
+        if (!is_array($data) || ($data['user'] ?? null) !== $user->getId() || !is_string($data['token'] ?? null)) {
+            return null;
+        }
+
+        $session->remove(self::SESSION_NEW_TOKEN_KEY);
+
+        return $data['token'];
     }
 }

@@ -34,7 +34,7 @@ Feature: Admin (Aliases)
     When I am on "/admin/aliases/create"
 
     Then the response status code should be 200
-    And I should see "Create new Alias"
+    And I should see "Create alias"
 
   @aliases
   Scenario: Admin can filter aliases by status
@@ -65,7 +65,7 @@ Feature: Admin (Aliases)
     And I press "Create"
 
     Then the response status code should be 422
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
 
   @aliases
   Scenario: Admin can create an alias with a source already used by another alias
@@ -94,7 +94,7 @@ Feature: Admin (Aliases)
     And I press "Create"
 
     Then the response status code should be 422
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
 
   @aliases
   Scenario: Admin can list existing aliases
@@ -122,7 +122,7 @@ Feature: Admin (Aliases)
     When I follow "Edit"
 
     Then the response status code should be 200
-    And I should see "Edit Alias"
+    And I should see "Edit alias"
 
   @aliases
   Scenario: Admin can edit an alias destination
@@ -132,7 +132,7 @@ Feature: Admin (Aliases)
     And I am authenticated as "louis@example.org"
     When I am on "/admin/aliases/"
     And I follow "Edit"
-    Then I should see "Edit Alias"
+    Then I should see "Edit alias"
 
     When I fill in "alias_admin_destination" with "user@example.org"
     And I press "Save"
@@ -206,7 +206,7 @@ Feature: Admin (Aliases)
     When I am on "/admin/aliases/edit/__alias_id__"
 
     Then the response status code should be 200
-    And I should see "Edit Alias"
+    And I should see "Edit alias"
 
   @aliases
   Scenario: Domain admin cannot edit alias owned by an admin

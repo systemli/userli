@@ -62,3 +62,8 @@ coverage/
 ###> mkdocs ###
 /site/
 ###< mkdocs ###
+
+###> theming ###
+# Operator theme files (APP_THEME_STYLESHEET), see docs/operations/customization.md
+/public/theme/
+###< theming ###

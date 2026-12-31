@@ -1,0 +1,12 @@
+{% props variant = 'neutral' %}
+{% set variants = {
+    neutral: 'bg-muted text-badge-foreground',
+    muted: 'bg-muted text-muted-foreground',
+    brand: 'bg-brand-soft text-info-subtle-foreground',
+    success: 'bg-success-soft text-success-subtle-foreground',
+    warning: 'bg-warning-soft text-warning-subtle-foreground',
+    destructive: 'bg-destructive-soft text-destructive-subtle-foreground',
+} %}
+<span class="{{ ('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium [&_svg]:size-3 [&_svg]:shrink-0 ' ~ (variants[variant] ?? variants.neutral) ~ ' ' ~ attributes.render('class'))|tailwind_merge }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+</span>

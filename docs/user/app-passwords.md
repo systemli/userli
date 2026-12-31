@@ -22,7 +22,7 @@ This makes them safer than using your password everywhere:
 
 ![App passwords card in the account settings](../assets/images/app-passwords-settings.png){class="screenshot"}
 
-1. Go to **Account settings → App Passwords**.
+1. Go to **Account settings → App passwords**.
 2. Enter a **Name** that tells you where you use it, for example
    *Thunderbird on laptop*. Each name can be used only once.
 3. Enter your current password to confirm it's you and click **Generate app
@@ -42,7 +42,7 @@ This makes them safer than using your password everywhere:
 The list shows roughly when each app password was last used, for example
 *last week* or *3 months ago*. Delete the ones you no longer need.
 
-Go to **Account settings → App Passwords**, click the delete button (×) next to
+Go to **Account settings → App passwords**, click the delete button (×) next to
 the app password and confirm. The app using it can't sign in anymore.
 
 Changing your password does not delete your app passwords. If you reset

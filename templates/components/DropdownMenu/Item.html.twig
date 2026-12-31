@@ -1,0 +1,12 @@
+{% props href = null, icon = null, active = false %}
+{# Menu entry: a link when href is given, a button otherwise. #}
+{% set classes = ('group flex items-center gap-3 rounded-2xl px-3 py-3 text-sm transition-all duration-300 ' ~ (active ? 'bg-muted font-medium text-foreground' : 'text-label hover:bg-subtle hover:text-foreground') ~ ' ' ~ attributes.render('class'))|tailwind_merge %}
+{% set inner %}
+    {%- if icon %}{{ ux_icon(icon, {class: 'size-4 text-placeholder group-hover:text-muted-foreground', 'aria-hidden': 'true'}) }}{% endif -%}
+    {%- block content %}{% endblock -%}
+{% endset %}
+{% if href %}
+<a href="{{ href }}" role="menuitem" class="{{ classes }}" {{ attributes.without('class', 'href') }}>{{ inner }}</a>
+{% else %}
+<button type="button" role="menuitem" class="{{ classes }}" {{ attributes.without('class') }}>{{ inner }}</button>
+{% endif %}

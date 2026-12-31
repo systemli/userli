@@ -1,0 +1,19 @@
+{% props label = '', index = 1, state = 'upcoming', first = false, done_label = '' %}
+{% set circles = {
+    complete: 'bg-success-soft text-success-description',
+    current: 'bg-primary text-primary-foreground text-sm font-semibold',
+    upcoming: 'border border-input bg-card text-muted-foreground text-sm',
+} %}
+<li class="relative flex-1 flex flex-col items-center text-center px-1"{% if state == 'current' %} aria-current="step"{% endif %}>
+    {% if not first %}
+        {# Line from the previous circle to this one, drawn behind both circles #}
+        <span class="absolute top-4 right-1/2 w-full h-0.5 -translate-y-1/2 {{ state == 'upcoming' ? 'bg-icon-muted' : 'bg-success-subtle-border' }}" aria-hidden="true"></span>
+    {% endif %}
+    <span class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center {{ circles[state] }}" aria-hidden="true">
+        {%- if state == 'complete' %}{{ ux_icon('heroicons:check', {'class': 'w-4 h-4', 'aria-hidden': 'true'}) }}{% else %}{{ index }}{% endif -%}
+    </span>
+    <span class="mt-2 text-xs {{ state == 'current' ? 'font-semibold text-foreground' : 'text-muted-foreground' }}">
+        {{ label }}
+        {% if state == 'complete' and done_label %}<span class="sr-only">({{ done_label }})</span>{% endif %}
+    </span>
+</li>

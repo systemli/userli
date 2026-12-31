@@ -136,7 +136,14 @@ Three base templates exist:
 | `base_step.html.twig`   | Multi-step flows (registration, recovery)   | `step_icon`, `step_title`, `step_description`, `step_content`, `step_footer` |
 
 Styling uses Tailwind CSS utility classes, with dark mode and mobile-first
-responsive layouts. Icons use [Heroicons](https://heroicons.com/) via Symfony
+responsive layouts. Colors come from semantic tokens such as `bg-card`,
+`text-caption` or `border-destructive-subtle-border`, defined for light and
+dark mode in `assets/css/app.css` and themeable by operators (see
+[Customization](../operations/customization.md)). Raw palette classes such as
+`bg-gray-50` or `dark:text-red-400` fail `tests/Twig/PaletteClassesTest.php`;
+a line that really needs one carries a `ds:allow-palette` comment with the
+reason. Shared building blocks (buttons, cards, tables, badges, toasts, …) are
+Twig components in `templates/components/`. Icons use [Heroicons](https://heroicons.com/) via Symfony
 UX Icons:
 
 ```twig

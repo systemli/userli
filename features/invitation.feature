@@ -46,7 +46,7 @@ Feature: Invitation settings per domain
     When I am authenticated as "user@disabled.org"
     And I am on "/account/voucher"
 
-    Then I should see "Invitations Disabled"
+    Then I should see "Invitations disabled"
 
   @invitation
   Scenario: Registration with voucher from domain with invitations disabled is rejected
@@ -72,10 +72,10 @@ Feature: Invitation settings per domain
     And I follow "Edit"
 
     Then the response status code should be 200
-    And I should see "Enable Invitations"
+    And I should see "Enable invitations"
     And I should see "Number of invite codes per user"
 
     When I fill in "domain_edit[invitationLimit]" with "5"
-    And I press "Save Changes"
+    And I press "Save changes"
 
     Then I should see "Domain settings have been updated successfully"

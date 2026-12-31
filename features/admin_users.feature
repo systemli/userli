@@ -71,7 +71,7 @@ Feature: Settings (Users)
     When I am on "/admin/users/create"
 
     Then the response status code should be 200
-    And I should see "Create new User"
+    And I should see "Create user"
 
   @settings-users
   Scenario: Admin can create a user
@@ -102,7 +102,7 @@ Feature: Settings (Users)
     And I press "Create"
 
     Then the response status code should be 422
-    And I should see "The e-mail address is already taken."
+    And I should see "The email address is already taken."
 
   @settings-users
   Scenario: Admin can create a user with a complex password
@@ -150,7 +150,7 @@ Feature: Settings (Users)
     When I am on "/admin/users/edit/__user_id__"
 
     Then the response status code should be 200
-    And I should see "Edit User"
+    And I should see "Edit user"
 
   @settings-users
   Scenario: Admin can edit user roles
@@ -194,6 +194,59 @@ Feature: Settings (Users)
     Then I should see "User has been updated successfully"
     And the user "totp@example.org" should not have totpConfirmed
 
+  @settings-users
+  Scenario: Admin can disable 2FA for a user with a security key
+    Given the User "user@example.org" has the security key "YubiKey"
+    And I am authenticated as "admin@example.org"
+    And I set the placeholder "__user_id__" with property "id" for "user@example.org"
+    When I am on "/admin/users/edit/__user_id__"
+
+    When I uncheck "user_admin_totpConfirmed"
+    And I press "Save"
+
+    Then I should see "User has been updated successfully"
+    And the User "user@example.org" should have 0 security keys
+
+  @settings-users
+  Scenario: Admin password change turns off 2FA and removes security keys
+    Given the following User exists:
+      | email            | password | roles     | totpConfirmed | totpSecret       |
+      | totp@example.org | asdasd   | ROLE_USER | true          | JBSWY3DPEHPK3PXP |
+    And the User "totp@example.org" has the security key "YubiKey"
+    And I am authenticated as "admin@example.org"
+    And I set the placeholder "__user_id__" with property "id" for "totp@example.org"
+    When I am on "/admin/users/edit/__user_id__"
+
+    When I fill in "user_admin_plainPassword_first" with "newSecurePassword123!"
+    And I fill in "user_admin_plainPassword_second" with "newSecurePassword123!"
+    And I press "Save"
+
+    Then I should see "User has been updated successfully"
+    And the user "totp@example.org" should not have totpConfirmed
+    And the User "totp@example.org" should have 0 security keys
+
+  @settings-users
+  Scenario: Admin reset of a MailCrypt user removes security keys
+    Given the following User exists:
+      | email                 | password | roles     | mailCryptPublicKey | mailCryptSecretBox                                                                                   |
+      | mailcrypt@example.org | asdasd   | ROLE_USER | public-key         | gCBP1rDKiqKk5FKPSZIXjFT4QP19GNwBWdAT6WujwCsQPLwocCpWBwa91udyJuM2BklX2ZSbGvIGUFA4J/XI1hPE+acItA== |
+    And the User "mailcrypt@example.org" has the security key "YubiKey"
+    And I am authenticated as "admin@example.org"
+    And I set the placeholder "__user_id__" with property "id" for "mailcrypt@example.org"
+    When I am on "/admin/users/edit/__user_id__"
+
+    When I fill in "user_admin_plainPassword_first" with "newSecurePassword123!"
+    And I fill in "user_admin_plainPassword_second" with "newSecurePassword123!"
+    And I press "Save"
+
+    Then I should see "User has been updated successfully"
+    And the User "mailcrypt@example.org" should have 0 security keys
+    And I should see "Recovery token for this user"
+    And I should not see "Recovery Token:"
+
+    When I reload the page
+    Then I should not see "Recovery token for this user"
+
   @javascript @settings-users @delete-modal
   Scenario: Admin can delete a user via modal
     Given I am authenticated as "admin@example.org"
@@ -220,10 +273,10 @@ Feature: Settings (Users)
     And I should see "Status"
     And I should see "2FA"
     And I should see "MailCrypt"
-    And I should see "Related Data"
+    And I should see "Related data"
     And I should see "Aliases"
-    And I should see "Invite Codes"
-    And I should see "OpenPGP Keys"
+    And I should see "Invite codes"
+    And I should see "OpenPGP keys"
 
   @settings-users
   Scenario: Show page displays password compromised warning
@@ -326,7 +379,7 @@ Feature: Settings (Users)
 
     Then the response status code should be 200
     And I should see "deleted@example.org"
-    And I should see "Restore User"
+    And I should see "Restore user"
 
   @settings-users
   Scenario: Restore form returns 404 for active user
