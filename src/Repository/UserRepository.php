@@ -6,6 +6,7 @@ namespace App\Repository;
 
 use App\Entity\Domain;
 use App\Entity\User;
+use App\Entity\WebauthnCredential;
 use App\Enum\Roles;
 use DateInterval;
 use DateTimeImmutable;
@@ -23,7 +24,7 @@ use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 final class UserRepository extends ServiceEntityRepository implements PasswordUpgraderInterface
 {
     // Same as User::isTwofactorEnabled(), needs the parameter totpConfirmed set to true
-    private const string TWOFACTOR_ENABLED_DQL = '((u.totpConfirmed = :totpConfirmed AND u.totpSecret IS NOT NULL) OR EXISTS (SELECT w.id FROM App\Entity\WebauthnCredential w WHERE w.user = u))';
+    private const string TWOFACTOR_ENABLED_DQL = '((u.totpConfirmed = :totpConfirmed AND u.totpSecret IS NOT NULL) OR EXISTS (SELECT w.id FROM '.WebauthnCredential::class.' w WHERE w.user = u))';
 
     public function __construct(ManagerRegistry $registry)
     {
